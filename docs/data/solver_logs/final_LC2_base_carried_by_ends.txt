@@ -1,0 +1,18 @@
+[     9s] LC2_base_carried_by_ends mesh 520697 tets; assembling
+[    11s] GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.7s on GPU + 0.3s copy back; GPU memory pool 5.7 GiB
+[    11s] stiffness matrix ready (2652351, 2652351) 199503261
+[    16s] free dofs 2640204, nnz 198344898; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+[    32s]    it 2000 rel res 2.25e-01
+[    45s]    it 4000 rel res 6.14e-02
+[    58s]    it 6000 rel res 4.12e-02
+[    72s]    it 8000 rel res 4.93e-03
+[    85s]    it 10000 rel res 2.65e-04
+[    98s]    it 12000 rel res 8.95e-05
+[   112s]    it 14000 rel res 5.17e-05
+[   125s]    it 16000 rel res 1.21e-05
+[   138s]    it 18000 rel res 1.10e-06
+[   152s]    it 20000 rel res 2.29e-07
+[   165s]    it 22000 rel res 1.54e-07
+[   175s]    it 24000 rel res 2.70e-08
+[   177s] CG done: 24650 it, rel res 9.8e-09, true residual 9.8e-09
+[   183s] {"case": "LC2_base_carried_by_ends", "mesh": "final", "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight", "tets": 520697, "dofs": 2640204, "cg_iters": 24650, "true_rel_res": 9.80653879267303e-09, "applied_N": [0.0, 0.0, -15.340774185701163], "reaction_N": [-2.401108020744225e-09, -4.469486836189418e-09, 15.34077418728139], "vm_max": 0.18461699537762694, "vm_max_at": [-43.5, -54.2, 0.3], "vm_p999": 0.055034222172775926, "vm_max_away_from_supports": 0.0839454964628654, "vm_away_at": [40.9, 53.4, 0.9], "szz_tension_max": 0.04410003617183544, "szz_at": [-16.3, -19.6, 19.4], "szz_tension_max_away": 0.04410003617183544, "szz_away_at": [-16.3, -19.6, 19.4], "disp_max": 0.0030041899432160036, "disp_at": [-0.1, 3.3, 3.0], "seconds": 183}

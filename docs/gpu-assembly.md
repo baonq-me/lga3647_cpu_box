@@ -1,0 +1,73 @@
+# Stiffness-matrix assembly on the GPU
+
+Source: [`src/gpu_assembly.py`](../src/gpu_assembly.py). It builds the linear-elasticity stiffness matrix and the self-weight load vectors for quadratic tetrahedra with CuPy, in the same degree-of-freedom numbering as scikit-fem's `asm(linear_elasticity(lam, mu), Basis(mesh, ElementVector(ElementTetP2())))`, so the rest of the scikit-fem workflow (boundary conditions, surface loads, stress recovery) is unchanged.
+
+## Why
+
+With scikit-fem on 40 CPU cores, assembling one matrix took 324–351 s, and memory traffic stopped rising beyond 20 processes ([memory-bandwidth.md](memory-bandwidth.md)).
+
+## Method
+
+For each batch of 40,000 elements, on the GPU:
+
+1. Jacobian `J`, its inverse and determinant per element (the elements have straight edges, so `J` is constant per element).
+2. Gradients of the 10 scalar shape functions at the 4 points of a quadrature rule that is exact for degree 2: `G[e, q, a, c] = Σ_k dφ_a/dξ_k · J⁻¹[k, c]`.
+3. `S[a,c,b,d] = Σ_q w |det J| ∂φ_a/∂x_c · ∂φ_b/∂x_d`, one matrix product per batch.
+4. Element matrix for basis function (a, c) = scalar function a in direction c:
+   `K[(a,c),(b,d)] = λ S[a,c,b,d] + μ S[a,d,b,c] + μ δ_cd Σ_k S[a,k,b,k]`.
+5. The 30 × 30 entries per element are written as coordinate triplets and converted to CSR by CuPy, which sums duplicates.
+6. Batch matrices are added pairwise, similar sizes first, to keep peak memory down.
+
+The mapping from (scalar function, direction) to scikit-fem's local index is probed from the element at start-up (`local_layout`) and asserted, not hard-coded.
+
+```python
+G = cp.einsum("akq,ekc->eqac", dref, iJ).reshape(E, 4, 30)
+S = (cp.matmul(G.transpose(0, 2, 1), G) * (det * WQ)[:, None, None]).reshape(E, 10, 3, 10, 3)
+tr = cp.einsum("eakbk->eab", S)
+Ke = lam * S + mu * S.transpose(0, 1, 4, 3, 2) + mu * tr[:, :, None, :, None] * eye[None, None, :, None, :]
+Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
+```
+
+## Measurements
+
+| Matrix | Elements | Unknowns | Non-zeros | scikit-fem, 40 processes on 2 × Xeon Gold 6230 | CuPy on RTX 4090 |
+|---|---|---|---|---|---|
+| Lid | 713,281 | 3.4 million | 264 million | 351 s | 2.3 s |
+| Base | about 521,000 | 2.7 million | 200 million | 324 s | 1.7 s |
+
+GPU times are the assembly itself; copying the matrix back to host memory adds 0.3–0.6 s. The CuPy memory pool peaked at 5.7–7.8 GiB.
+
+From the solver logs of the final runs ([`data/solver_logs/`](data/solver_logs/)):
+
+```
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.2s on GPU + 0.5s copy back; GPU memory pool 7.1 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.7s on GPU + 0.3s copy back; GPU memory pool 5.7 GiB
+```
+
+With assembly on the GPU, one load case takes 129–262 s when two run at once on the card, and all 12 cases took 1081 s.
+
+## Verification
+
+[`src/test_gpu_assembly.py`](../src/test_gpu_assembly.py) assembles the same mesh both ways and prints the difference. On a 22,920-element lid mesh:
+
+```
+GPU assembly: 22920 tets, 134373 dofs, nnz 9377919; 0.5s on GPU + 0.0s copy back; GPU memory pool 0.3 GiB
+CPU reference, 1 process: 17.8s
+max |K_gpu - K_cpu| = 4.3655745685100555e-11 ; max |K| = 43863.88913677077 ; rel 9.952547880325613e-16
+self-weight max diff 5.421010862427522e-19 of 0.00016074800425980632 ; symmetric: 3.637978807091713e-12
+```
+
+Two full load cases rerun with GPU assembly on unchanged meshes reproduced the earlier stresses and deflections to six digits.
+
+## Use
+
+```python
+import gpu_assembly
+K, f_z, f_y = gpu_assembly.assemble(mesh, basis, lam, mu, rho_g)   # scipy CSR + two self-weight vectors
+```
+
+`fea_solve.py` uses it by default (`ASM=gpu`) and exits with an error if no GPU is available, so a run cannot silently fall back to CPU assembly. `ASM=cpu` selects scikit-fem assembly or a matrix cached by [`src/cpu_assembly.py`](../src/cpu_assembly.py).
+
+## Scope
+
+Linear elasticity, uniform material, straight-edged 10-node tetrahedra. Other elements or forms need their own element-matrix formula.

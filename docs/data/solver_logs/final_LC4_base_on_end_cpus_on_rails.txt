@@ -1,0 +1,24 @@
+[    10s] LC4_base_on_end_cpus_on_rails mesh 520697 tets; assembling
+[    12s] GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.7s on GPU + 0.4s copy back; GPU memory pool 5.7 GiB
+[    12s] stiffness matrix ready (2652351, 2652351) 199503261
+[    18s] free dofs 2631765, nnz 197562969; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+[    33s]    it 2000 rel res 1.37e+00
+[    46s]    it 4000 rel res 5.16e-01
+[    60s]    it 6000 rel res 2.15e-01
+[    73s]    it 8000 rel res 2.99e-01
+[    86s]    it 10000 rel res 8.72e-02
+[    99s]    it 12000 rel res 8.87e-03
+[   112s]    it 14000 rel res 2.89e-03
+[   126s]    it 16000 rel res 7.53e-04
+[   139s]    it 18000 rel res 9.20e-04
+[   152s]    it 20000 rel res 6.07e-04
+[   165s]    it 22000 rel res 1.86e-04
+[   179s]    it 24000 rel res 2.22e-05
+[   192s]    it 26000 rel res 1.07e-05
+[   205s]    it 28000 rel res 7.08e-06
+[   218s]    it 30000 rel res 7.06e-07
+[   231s]    it 32000 rel res 1.32e-07
+[   245s]    it 34000 rel res 3.59e-08
+[   255s]    it 36000 rel res 1.20e-08
+[   255s] CG done: 36150 it, rel res 9.9e-09, true residual 1.0e-08
+[   262s] {"case": "LC4_base_on_end_cpus_on_rails", "mesh": "final", "note": "box standing on one short end; CPU weight carried by rails/dividers", "tets": 520697, "dofs": 2631765, "cg_iters": 36150, "true_rel_res": 1.0124044147096924e-08, "applied_N": [0.0, 15.340774185701163, 0.0], "reaction_N": [1.4303449952235425e-09, -15.340774187814706, -7.870013252198049e-10], "vm_max": 0.32484212555956105, "vm_max_at": [37.1, -0.7, 46.8], "vm_p999": 0.20907958006879984, "vm_max_away_from_supports": 0.32484212555956105, "vm_away_at": [37.1, -0.7, 46.8], "szz_tension_max": 0.15239448971704084, "szz_at": [-30.7, -40.6, 48.5], "szz_tension_max_away": 0.15239448971704084, "szz_away_at": [-30.7, -40.6, 48.5], "disp_max": 0.042424805908486886, "disp_at": [0.0, -50.8, 59.8], "seconds": 262}

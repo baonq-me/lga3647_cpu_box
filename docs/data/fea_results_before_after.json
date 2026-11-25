@@ -1,0 +1,927 @@
+{
+ "before": {
+  "LC1_base_on_table": {
+   "case": "LC1_base_on_table",
+   "mesh": "baseline",
+   "note": "bottom fully supported; 12 CPUs + self-weight",
+   "tets": 512367,
+   "dofs": 2554329,
+   "cg_iters": 17950,
+   "true_rel_res": 9.706907263405446e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.331614680692802
+   ],
+   "reaction_N": [
+    -6.952247994310157e-09,
+    3.3243082800393786e-09,
+    15.331614683014207
+   ],
+   "vm_max": 0.0014118678671706192,
+   "vm_max_at": [
+    -37.8,
+    -57.1,
+    2.6
+   ],
+   "vm_p999": 0.0012278899089625498,
+   "vm_max_away_from_supports": 0.0014118678671706192,
+   "vm_away_at": [
+    -37.8,
+    -57.1,
+    2.6
+   ],
+   "szz_tension_max": 0.0005248910483742269,
+   "szz_at": [
+    34.7,
+    47.5,
+    3.6
+   ],
+   "szz_tension_max_away": 0.0005248910483742269,
+   "szz_away_at": [
+    34.7,
+    47.5,
+    3.6
+   ],
+   "disp_max": 3.505173186669885e-05,
+   "disp_at": [
+    0.0,
+    -50.8,
+    59.8
+   ],
+   "seconds": 133
+  },
+  "LC2_base_carried_by_ends": {
+   "case": "LC2_base_carried_by_ends",
+   "mesh": "baseline",
+   "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight",
+   "tets": 512367,
+   "dofs": 2614194,
+   "cg_iters": 24700,
+   "true_rel_res": 9.77262724059977e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.331614680692802
+   ],
+   "reaction_N": [
+    1.3514128427427607e-09,
+    6.102307548161434e-09,
+    15.33161467900995
+   ],
+   "vm_max": 0.17800478558660682,
+   "vm_max_at": [
+    -43.5,
+    -54.2,
+    0.3
+   ],
+   "vm_p999": 0.0550691184026527,
+   "vm_max_away_from_supports": 0.0791406392735436,
+   "vm_away_at": [
+    -42.0,
+    53.3,
+    0.9
+   ],
+   "szz_tension_max": 0.044872360300187014,
+   "szz_at": [
+    -16.3,
+    19.6,
+    19.5
+   ],
+   "szz_tension_max_away": 0.044872360300187014,
+   "szz_away_at": [
+    -16.3,
+    19.6,
+    19.5
+   ],
+   "disp_max": 0.003044822495421614,
+   "disp_at": [
+    0.2,
+    3.4,
+    3.0
+   ],
+   "seconds": 183
+  },
+  "LC3_base_held_one_end": {
+   "case": "LC3_base_held_one_end",
+   "mesh": "baseline",
+   "note": "gripped at one short end of the plinth only (25 mm); 12 CPUs + self-weight",
+   "tets": 512367,
+   "dofs": 2600712,
+   "cg_iters": 30550,
+   "true_rel_res": 1.0164409582727841e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.331614680692802
+   ],
+   "reaction_N": [
+    -4.535809727812534e-09,
+    -4.060868974420373e-09,
+    15.331614678316587
+   ],
+   "vm_max": 1.2211416764875536,
+   "vm_max_at": [
+    -44.0,
+    -39.7,
+    21.7
+   ],
+   "vm_p999": 0.29687501920414516,
+   "vm_max_away_from_supports": 0.559967356626235,
+   "vm_away_at": [
+    44.0,
+    -39.0,
+    21.7
+   ],
+   "szz_tension_max": 0.5479284382420961,
+   "szz_at": [
+    -44.0,
+    -39.7,
+    21.7
+   ],
+   "szz_tension_max_away": 0.491914484623474,
+   "szz_away_at": [
+    41.2,
+    -62.1,
+    22.2
+   ],
+   "disp_max": 0.025939637294400478,
+   "disp_at": [
+    1.5,
+    62.2,
+    59.8
+   ],
+   "seconds": 221
+  },
+  "LC4_base_on_end_cpus_on_rails": {
+   "case": "LC4_base_on_end_cpus_on_rails",
+   "mesh": "baseline",
+   "note": "box standing on one short end; CPU weight carried by rails/dividers",
+   "tets": 512367,
+   "dofs": 2605758,
+   "cg_iters": 36400,
+   "true_rel_res": 9.84477920651092e-09,
+   "applied_N": [
+    0.0,
+    15.3316146806928,
+    0.0
+   ],
+   "reaction_N": [
+    7.320492267925971e-10,
+    -15.331614678850345,
+    1.515746417268815e-09
+   ],
+   "vm_max": 0.3128259957724575,
+   "vm_max_at": [
+    -38.3,
+    49.3,
+    46.8
+   ],
+   "vm_p999": 0.2169703414954122,
+   "vm_max_away_from_supports": 0.3128259957724575,
+   "vm_away_at": [
+    -38.3,
+    49.3,
+    46.8
+   ],
+   "szz_tension_max": 0.147953107004434,
+   "szz_at": [
+    30.7,
+    -40.6,
+    48.5
+   ],
+   "szz_tension_max_away": 0.147953107004434,
+   "szz_away_at": [
+    30.7,
+    -40.6,
+    48.5
+   ],
+   "disp_max": 0.04497210420756948,
+   "disp_at": [
+    0.0,
+    -50.8,
+    59.8
+   ],
+   "seconds": 262
+  },
+  "LC5_lid_stack_100N": {
+   "case": "LC5_lid_stack_100N",
+   "mesh": "baseline",
+   "note": "100 N spread on lid top, lid on base shoulder (dividers not counted)",
+   "tets": 611036,
+   "dofs": 2949969,
+   "cg_iters": 13800,
+   "true_rel_res": 1.147357443089503e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -100.88429069326423
+   ],
+   "reaction_N": [
+    -7.171024329899467e-09,
+    4.299758815662358e-08,
+    100.88429068943185
+   ],
+   "vm_max": 4.126356474739685,
+   "vm_max_at": [
+    -41.9,
+    12.8,
+    59.9
+   ],
+   "vm_p999": 2.797692444241311,
+   "vm_max_away_from_supports": 4.126356474739685,
+   "vm_away_at": [
+    -41.9,
+    12.8,
+    59.9
+   ],
+   "szz_tension_max": 2.795255766471876,
+   "szz_at": [
+    -44.0,
+    3.1,
+    59.3
+   ],
+   "szz_tension_max_away": 2.795255766471876,
+   "szz_away_at": [
+    -44.0,
+    3.1,
+    59.3
+   ],
+   "disp_max": 0.5565097518605895,
+   "disp_at": [
+    0.2,
+    -0.7,
+    61.8
+   ],
+   "seconds": 139
+  },
+  "LC6_lid_inverted_cpus": {
+   "case": "LC6_lid_inverted_cpus",
+   "mesh": "baseline",
+   "note": "inverted: 12 CPUs on the lid ceiling, lid held at rim",
+   "tets": 611036,
+   "dofs": 2949969,
+   "cg_iters": 13300,
+   "true_rel_res": 1.1292523463921612e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    13.184640000000002
+   ],
+   "reaction_N": [
+    -3.9695298437170123e-10,
+    -4.4861503400994707e-10,
+    -13.184640002705834
+   ],
+   "vm_max": 0.5219808351935348,
+   "vm_max_at": [
+    -41.9,
+    12.8,
+    59.9
+   ],
+   "vm_p999": 0.36551635356145146,
+   "vm_max_away_from_supports": 0.5219808351935348,
+   "vm_away_at": [
+    -41.9,
+    12.8,
+    59.9
+   ],
+   "szz_tension_max": 0.649065475501713,
+   "szz_at": [
+    -41.8,
+    1.3,
+    60.0
+   ],
+   "szz_tension_max_away": 0.649065475501713,
+   "szz_away_at": [
+    -41.8,
+    1.3,
+    60.0
+   ],
+   "disp_max": 0.07120664829694531,
+   "disp_at": [
+    0.2,
+    -0.7,
+    61.8
+   ],
+   "seconds": 129
+  }
+ },
+ "reinforced_same_height": {
+  "LC1_base_on_table": {
+   "case": "LC1_base_on_table",
+   "mesh": "fea12_reinf",
+   "note": "bottom fully supported; 12 CPUs + self-weight",
+   "tets": 520960,
+   "dofs": 2581464,
+   "cg_iters": 16600,
+   "true_rel_res": 9.845118632133437e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.340774185701164
+   ],
+   "reaction_N": [
+    1.8186203801576206e-10,
+    4.0014809660204875e-09,
+    15.340774185939946
+   ],
+   "vm_max": 0.0013979696596432846,
+   "vm_max_at": [
+    -37.5,
+    -58.7,
+    2.6
+   ],
+   "vm_p999": 0.0012284591653770422,
+   "vm_max_away_from_supports": 0.0013979696596432846,
+   "vm_away_at": [
+    -37.5,
+    -58.7,
+    2.6
+   ],
+   "szz_tension_max": 0.0004887432595615048,
+   "szz_at": [
+    14.1,
+    7.4,
+    3.6
+   ],
+   "szz_tension_max_away": 0.0004887432595615048,
+   "szz_away_at": [
+    14.1,
+    7.4,
+    3.6
+   ],
+   "disp_max": 3.4521316690327794e-05,
+   "disp_at": [
+    0.0,
+    -50.8,
+    59.8
+   ],
+   "seconds": 165
+  },
+  "LC2_base_carried_by_ends": {
+   "case": "LC2_base_carried_by_ends",
+   "mesh": "fea12_reinf",
+   "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight",
+   "tets": 520960,
+   "dofs": 2641320,
+   "cg_iters": 24800,
+   "true_rel_res": 9.872895673992303e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.340774185701164
+   ],
+   "reaction_N": [
+    -4.680909340692985e-10,
+    -6.360621085388374e-09,
+    15.340774186491132
+   ],
+   "vm_max": 0.18001601142330104,
+   "vm_max_at": [
+    -43.5,
+    54.2,
+    0.3
+   ],
+   "vm_p999": 0.05513721004039086,
+   "vm_max_away_from_supports": 0.08455338703421487,
+   "vm_away_at": [
+    -41.2,
+    -53.4,
+    0.8
+   ],
+   "szz_tension_max": 0.044118298259660224,
+   "szz_at": [
+    -16.3,
+    -19.6,
+    19.4
+   ],
+   "szz_tension_max_away": 0.044118298259660224,
+   "szz_away_at": [
+    -16.3,
+    -19.6,
+    19.4
+   ],
+   "disp_max": 0.0030041520863169644,
+   "disp_at": [
+    0.0,
+    3.1,
+    3.0
+   ],
+   "seconds": 179
+  },
+  "LC3_base_held_one_end": {
+   "case": "LC3_base_held_one_end",
+   "mesh": "fea12_reinf",
+   "note": "gripped at one short end of the plinth only (25 mm); 12 CPUs + self-weight",
+   "tets": 520960,
+   "dofs": 2627871,
+   "cg_iters": 29800,
+   "true_rel_res": 1.063250989517125e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.340774185701164
+   ],
+   "reaction_N": [
+    4.0759491337638565e-09,
+    -6.120943751852792e-10,
+    15.340774183094608
+   ],
+   "vm_max": 1.2223836226257372,
+   "vm_max_at": [
+    -44.0,
+    -39.7,
+    21.7
+   ],
+   "vm_p999": 0.28709780355191,
+   "vm_max_away_from_supports": 0.5380392957424445,
+   "vm_away_at": [
+    43.9,
+    -39.2,
+    21.9
+   ],
+   "szz_tension_max": 0.5549064102164145,
+   "szz_at": [
+    44.0,
+    -39.7,
+    21.7
+   ],
+   "szz_tension_max_away": 0.5005716300779706,
+   "szz_away_at": [
+    -41.4,
+    -62.1,
+    23.3
+   ],
+   "disp_max": 0.025182042557085692,
+   "disp_at": [
+    1.5,
+    62.2,
+    58.2
+   ],
+   "seconds": 468
+  },
+  "LC4_base_on_end_cpus_on_rails": {
+   "case": "LC4_base_on_end_cpus_on_rails",
+   "mesh": "fea12_reinf",
+   "note": "box standing on one short end; CPU weight carried by rails/dividers",
+   "tets": 520960,
+   "dofs": 2633001,
+   "cg_iters": 33650,
+   "true_rel_res": 9.372541295104805e-09,
+   "applied_N": [
+    0.0,
+    15.340774185701163,
+    0.0
+   ],
+   "reaction_N": [
+    7.123882594939346e-10,
+    -15.340774183831108,
+    9.298686265424294e-10
+   ],
+   "vm_max": 0.3255764775625948,
+   "vm_max_at": [
+    37.1,
+    -0.7,
+    46.8
+   ],
+   "vm_p999": 0.20953066156785466,
+   "vm_max_away_from_supports": 0.3255764775625948,
+   "vm_away_at": [
+    37.1,
+    -0.7,
+    46.8
+   ],
+   "szz_tension_max": 0.152542426358558,
+   "szz_at": [
+    -30.7,
+    -40.6,
+    48.5
+   ],
+   "szz_tension_max_away": 0.152542426358558,
+   "szz_away_at": [
+    -30.7,
+    -40.6,
+    48.5
+   ],
+   "disp_max": 0.04241197086898573,
+   "disp_at": [
+    0.0,
+    -50.8,
+    59.8
+   ],
+   "seconds": 519
+  },
+  "LC5_lid_stack_100N": {
+   "case": "LC5_lid_stack_100N",
+   "mesh": "fea12_reinf",
+   "note": "100 N spread on lid top, lid on base shoulder (dividers not counted)",
+   "tets": 644269,
+   "dofs": 3062976,
+   "cg_iters": 12750,
+   "true_rel_res": 1.03008533807837e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -100.89995137260445
+   ],
+   "reaction_N": [
+    1.2123528958518648e-08,
+    4.088529648171857e-08,
+    100.89995135194002
+   ],
+   "vm_max": 3.591542173335092,
+   "vm_max_at": [
+    -41.8,
+    -2.4,
+    56.8
+   ],
+   "vm_p999": 2.642554993648915,
+   "vm_max_away_from_supports": 3.591542173335092,
+   "vm_away_at": [
+    -41.8,
+    -2.4,
+    56.8
+   ],
+   "szz_tension_max": 2.6062462937706132,
+   "szz_at": [
+    44.0,
+    2.2,
+    56.2
+   ],
+   "szz_tension_max_away": 2.6062462937706132,
+   "szz_away_at": [
+    44.0,
+    2.2,
+    56.2
+   ],
+   "disp_max": 0.4847915727289782,
+   "disp_at": [
+    -0.2,
+    -0.8,
+    61.3
+   ],
+   "seconds": 1432
+  },
+  "LC6_lid_inverted_cpus": {
+   "case": "LC6_lid_inverted_cpus",
+   "mesh": "fea12_reinf",
+   "note": "inverted: 12 CPUs on the lid ceiling, lid held at rim",
+   "tets": 644269,
+   "dofs": 3062976,
+   "cg_iters": 13450,
+   "true_rel_res": 1.0322432479030107e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    13.184639999999998
+   ],
+   "reaction_N": [
+    1.9977281773275735e-09,
+    1.1549054323989338e-08,
+    -13.184639998582552
+   ],
+   "vm_max": 0.48820927444900536,
+   "vm_max_at": [
+    -41.8,
+    -2.4,
+    56.8
+   ],
+   "vm_p999": 0.3642342857224765,
+   "vm_max_away_from_supports": 0.48820927444900536,
+   "vm_away_at": [
+    -41.8,
+    -2.4,
+    56.8
+   ],
+   "szz_tension_max": 0.5902933091977124,
+   "szz_at": [
+    41.9,
+    1.9,
+    56.9
+   ],
+   "szz_tension_max_away": 0.5902933091977124,
+   "szz_away_at": [
+    41.9,
+    1.9,
+    56.9
+   ],
+   "disp_max": 0.06756366873265077,
+   "disp_at": [
+    -0.2,
+    -0.8,
+    61.3
+   ],
+   "seconds": 1444
+  }
+ },
+ "final": {
+  "LC1_base_on_table": {
+   "case": "LC1_base_on_table",
+   "mesh": "final",
+   "note": "bottom fully supported; 12 CPUs + self-weight",
+   "tets": 520697,
+   "dofs": 2580480,
+   "cg_iters": 17200,
+   "true_rel_res": 8.633120478575445e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.340774185701163
+   ],
+   "reaction_N": [
+    6.997447172044091e-09,
+    -1.9044043633731356e-09,
+    15.340774184183967
+   ],
+   "vm_max": 0.0014194060279031104,
+   "vm_max_at": [
+    38.0,
+    -57.4,
+    2.6
+   ],
+   "vm_p999": 0.0012277093626973346,
+   "vm_max_away_from_supports": 0.0014194060279031104,
+   "vm_away_at": [
+    38.0,
+    -57.4,
+    2.6
+   ],
+   "szz_tension_max": 0.0004904390327156078,
+   "szz_at": [
+    24.4,
+    27.4,
+    3.6
+   ],
+   "szz_tension_max_away": 0.0004904390327156078,
+   "szz_away_at": [
+    24.4,
+    27.4,
+    3.6
+   ],
+   "disp_max": 3.4524364267928325e-05,
+   "disp_at": [
+    0.0,
+    -50.8,
+    59.8
+   ],
+   "seconds": 129
+  },
+  "LC2_base_carried_by_ends": {
+   "case": "LC2_base_carried_by_ends",
+   "mesh": "final",
+   "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight",
+   "tets": 520697,
+   "dofs": 2640204,
+   "cg_iters": 24650,
+   "true_rel_res": 9.80653879267303e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.340774185701163
+   ],
+   "reaction_N": [
+    -2.401108020744225e-09,
+    -4.469486836189418e-09,
+    15.34077418728139
+   ],
+   "vm_max": 0.18461699537762694,
+   "vm_max_at": [
+    -43.5,
+    -54.2,
+    0.3
+   ],
+   "vm_p999": 0.055034222172775926,
+   "vm_max_away_from_supports": 0.0839454964628654,
+   "vm_away_at": [
+    40.9,
+    53.4,
+    0.9
+   ],
+   "szz_tension_max": 0.04410003617183544,
+   "szz_at": [
+    -16.3,
+    -19.6,
+    19.4
+   ],
+   "szz_tension_max_away": 0.04410003617183544,
+   "szz_away_at": [
+    -16.3,
+    -19.6,
+    19.4
+   ],
+   "disp_max": 0.0030041899432160036,
+   "disp_at": [
+    -0.1,
+    3.3,
+    3.0
+   ],
+   "seconds": 183
+  },
+  "LC3_base_held_one_end": {
+   "case": "LC3_base_held_one_end",
+   "mesh": "final",
+   "note": "gripped at one short end of the plinth only (25 mm); 12 CPUs + self-weight",
+   "tets": 520697,
+   "dofs": 2626743,
+   "cg_iters": 29750,
+   "true_rel_res": 1.000647393533405e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.340774185701163
+   ],
+   "reaction_N": [
+    7.768863996560071e-09,
+    9.129710321076345e-10,
+    15.340774184948618
+   ],
+   "vm_max": 1.219934632985783,
+   "vm_max_at": [
+    44.0,
+    -39.7,
+    21.7
+   ],
+   "vm_p999": 0.2898074130812978,
+   "vm_max_away_from_supports": 0.542820608692593,
+   "vm_away_at": [
+    -41.0,
+    -62.3,
+    23.3
+   ],
+   "szz_tension_max": 0.5520243832602424,
+   "szz_at": [
+    -44.0,
+    -39.7,
+    21.7
+   ],
+   "szz_tension_max_away": 0.4930612858646088,
+   "szz_away_at": [
+    -41.4,
+    -62.1,
+    23.3
+   ],
+   "disp_max": 0.02519523627912866,
+   "disp_at": [
+    0.0,
+    62.2,
+    58.2
+   ],
+   "seconds": 219
+  },
+  "LC4_base_on_end_cpus_on_rails": {
+   "case": "LC4_base_on_end_cpus_on_rails",
+   "mesh": "final",
+   "note": "box standing on one short end; CPU weight carried by rails/dividers",
+   "tets": 520697,
+   "dofs": 2631765,
+   "cg_iters": 36150,
+   "true_rel_res": 1.0124044147096924e-08,
+   "applied_N": [
+    0.0,
+    15.340774185701163,
+    0.0
+   ],
+   "reaction_N": [
+    1.4303449952235425e-09,
+    -15.340774187814706,
+    -7.870013252198049e-10
+   ],
+   "vm_max": 0.32484212555956105,
+   "vm_max_at": [
+    37.1,
+    -0.7,
+    46.8
+   ],
+   "vm_p999": 0.20907958006879984,
+   "vm_max_away_from_supports": 0.32484212555956105,
+   "vm_away_at": [
+    37.1,
+    -0.7,
+    46.8
+   ],
+   "szz_tension_max": 0.15239448971704084,
+   "szz_at": [
+    -30.7,
+    -40.6,
+    48.5
+   ],
+   "szz_tension_max_away": 0.15239448971704084,
+   "szz_away_at": [
+    -30.7,
+    -40.6,
+    48.5
+   ],
+   "disp_max": 0.042424805908486886,
+   "disp_at": [
+    0.0,
+    -50.8,
+    59.8
+   ],
+   "seconds": 262
+  },
+  "LC5_lid_stack_100N": {
+   "case": "LC5_lid_stack_100N",
+   "mesh": "final",
+   "note": "100 N spread on lid top, lid on base shoulder (dividers not counted)",
+   "tets": 712564,
+   "dofs": 3340632,
+   "cg_iters": 12650,
+   "true_rel_res": 1.0186697867404664e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -100.98559830209254
+   ],
+   "reaction_N": [
+    8.539296825205156e-09,
+    1.5995252899969614e-08,
+    100.98559837286898
+   ],
+   "vm_max": 2.8849715323065968,
+   "vm_max_at": [
+    -41.9,
+    -3.0,
+    56.9
+   ],
+   "vm_p999": 2.109776873256342,
+   "vm_max_away_from_supports": 2.8849715323065968,
+   "vm_away_at": [
+    -41.9,
+    -3.0,
+    56.9
+   ],
+   "szz_tension_max": 2.0393583941640183,
+   "szz_at": [
+    -44.0,
+    0.1,
+    56.3
+   ],
+   "szz_tension_max_away": 2.0393583941640183,
+   "szz_away_at": [
+    -44.0,
+    0.1,
+    56.3
+   ],
+   "disp_max": 0.33451298030992194,
+   "disp_at": [
+    -0.3,
+    -0.3,
+    61.4
+   ],
+   "seconds": 141
+  },
+  "LC6_lid_inverted_cpus": {
+   "case": "LC6_lid_inverted_cpus",
+   "mesh": "final",
+   "note": "inverted: 12 CPUs on the lid ceiling, lid held at rim",
+   "tets": 712564,
+   "dofs": 3340632,
+   "cg_iters": 13000,
+   "true_rel_res": 1.0522467776507588e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    13.18464
+   ],
+   "reaction_N": [
+    6.144052766554609e-10,
+    -2.1427398744222614e-09,
+    -13.184639999004096
+   ],
+   "vm_max": 0.3949591908962042,
+   "vm_max_at": [
+    -41.9,
+    -3.0,
+    56.9
+   ],
+   "vm_p999": 0.29375390032823356,
+   "vm_max_away_from_supports": 0.3949591908962042,
+   "vm_away_at": [
+    -41.9,
+    -3.0,
+    56.9
+   ],
+   "szz_tension_max": 0.4724507251954431,
+   "szz_at": [
+    41.8,
+    -2.5,
+    56.9
+   ],
+   "szz_tension_max_away": 0.4724507251954431,
+   "szz_away_at": [
+    41.8,
+    -2.5,
+    56.9
+   ],
+   "disp_max": 0.04700978601943468,
+   "disp_at": [
+    -0.3,
+    -0.3,
+    61.4
+   ],
+   "seconds": 135
+  }
+ },
+ "note": "before/final: rerun with GPU assembly on the RTX 4090, meshes regenerated from the current generator. reinforced_same_height: earlier run (3.0 mm lid top with chamfer and gussets)."
+}
