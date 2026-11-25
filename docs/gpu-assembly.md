@@ -30,12 +30,15 @@ Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 
 ## Measurements
 
-| Matrix | Elements | Unknowns | Non-zeros | scikit-fem, 40 processes on 2 × Xeon Gold 6230 | CuPy on RTX 4090 |
+| Matrix | Unknowns | Non-zeros | scikit-fem, 40 processes on 2 × Xeon Gold 6230 | scikit-fem, 24 processes on Threadripper PRO 5965WX | CuPy on RTX 4090 |
 |---|---|---|---|---|---|
-| Lid | 713,281 | 3.4 million | 264 million | 351 s | 2.3 s |
-| Base | about 521,000 | 2.7 million | 200 million | 324 s | 1.7 s |
+| Lid | 3.4 million | 264 million | 351 s | 243 s | 2.2–2.3 s |
+| Base | 2.7 million | 200 million | 324 s | 161 s | 1.7 s |
 
-GPU times are the assembly itself; copying the matrix back to host memory adds 0.3–0.6 s. The CuPy memory pool peaked at 5.7–7.8 GiB.
+- CPU times are from [`src/cpu_assembly.py`](../src/cpu_assembly.py), one process per physical core, and include loading the mesh, which is single-threaded.
+- The 5965WX (24 cores, one socket) was measured on the final meshes: lid 712,564 elements, base 520,697 elements. The Xeon times are from an earlier mesh of the same shapes; its lid had 713,281 elements.
+- GPU times are the assembly itself; copying the matrix back to host memory adds 0.3–0.6 s. The CuPy memory pool peaked at 5.7–7.8 GiB.
+- On the final lid mesh the RTX 4090 is about 110 times faster than the 5965WX (243 s against 2.2 s), and on the base mesh about 95 times (161 s against 1.7 s).
 
 From the solver logs of the final runs ([`data/solver_logs/`](data/solver_logs/)):
 
