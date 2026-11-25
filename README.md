@@ -39,7 +39,7 @@ Six load cases were run on the original shape, the three highest-stress spots we
 
 Safety factor is the lower of yield strength over peak von Mises stress and layer-bond strength over tension across the layers. Peak stress is taken away from the clamped supports.
 
-Lid under 100 N, original shape (left) and final shape (right). Each picture has its own colour scale.
+Lid under 100 N, original shape (left) and final shape (right). Each picture has its own colour scale. Black arrows show the direction of the applied load; magenta cones mark where the part is held.
 
 | Before: peak 4.13 MPa, sag 0.56 mm | After: peak 2.88 MPa, sag 0.33 mm |
 |---|---|

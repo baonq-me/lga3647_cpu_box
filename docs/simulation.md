@@ -58,7 +58,7 @@ In every run the sum of the support reactions equals the applied load to 8 digit
 
 ## Stress pictures, final shape
 
-Colour scales are capped at the 99.9th percentile and differ per picture; deformation is exaggerated.
+Colour scales are capped at the 99.9th percentile and differ per picture; deformation is exaggerated. Black arrows show the direction of the applied load; magenta cones mark where the part is held. Arrows show direction only, their length is not scaled to the force. LC4 and LC6 are drawn with the box top-up, so the arrows show gravity as it acts in those positions.
 
 | | |
 |---|---|
