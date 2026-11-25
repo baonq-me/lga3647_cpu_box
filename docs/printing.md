@@ -22,7 +22,11 @@ Compared with the unreinforced shape: +28 minutes and +3 g.
 
 ## Bambu Lab X2D (Bambu Studio 2.9.1)
 
-[`models/lga3647_cpu_box_base_bambu_x2d_petg.3mf`](../models/lga3647_cpu_box_base_bambu_x2d_petg.3mf) contains the base only. It was built with Bambu Studio's command line by [`src/bambu_make_x2d_project.py`](../src/bambu_make_x2d_project.py) and then sliced with the same command line (`--slice`) as a check; it has not been opened in the Bambu Studio window.
+Two X2D projects exist; only the first is in `models/`.
+
+**Project in the repository.** [`models/lga3647_cpu_box.3mf`](../models/lga3647_cpu_box.3mf) was saved from Bambu Studio 2.9.1 and holds the lid and the base on separate plates. It uses the stock presets without changes: Bambu Lab X2D 0.4 nozzle with High Flow nozzles, 0.20mm Standard @BBL X2D, Generic PETG @BBL X2D 0.4 nozzle, Textured PEI Plate, 2 walls, 5 top / 3 bottom layers, 15% grid infill, automatic brim, prime tower on. No slicing result is recorded for it here.
+
+**Project built by script.** [`src/bambu_make_x2d_project.py`](../src/bambu_make_x2d_project.py) builds a base-only project with Bambu Studio's command line, standard nozzles and the settings in the table below. That project was sliced with the same command line (`--slice`) as a check; it is not stored in the repository and was not opened in the Bambu Studio window.
 
 | Setting | Value | Stock preset value |
 |---|---|---|
@@ -40,7 +44,7 @@ Compared with the unreinforced shape: +28 minutes and +3 g.
 | Brim | off | preset default |
 | Prime tower | off | on |
 
-Slicing result: 5 h 3 m 39 s, 178.9 g, 58.56 m of filament, 299 layers, no errors.
+Slicing result of the script-built project: 5 h 3 m 39 s, 178.9 g, 58.56 m of filament, 299 layers, no errors.
 
 The Bambu Studio command line does not resolve preset inheritance, so [`src/bambu_flatten_presets.py`](../src/bambu_flatten_presets.py) merges each system preset with its parents before it is loaded.
 

@@ -18,6 +18,7 @@ result data, images → `docs/`, one topic per file.
 ```sh
 python3 -m venv venv && venv/bin/pip install -r requirements.txt
 venv/bin/python src/make_lga3647_box.py                    # 14 checks + STLs in models/
+venv/bin/python src/make_lga3647_cpu.py                    # simplified CPU model, models/lga3647_cpu_model.stl
 venv/bin/pip install -r requirements-gpu.txt               # NVIDIA GPU, CUDA 13
 PY=venv/bin/python GPU=0 src/run_all_cases.sh work         # mesh + 12 load cases
 venv/bin/python src/test_gpu_assembly.py work/final/lid.msh compare   # GPU vs CPU matrix, small meshes only

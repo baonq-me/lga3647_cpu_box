@@ -13,6 +13,8 @@ Dimensions from Intel's package mechanical drawing (TMSDG 616776, Appendix B), w
 | Land-side components | up to 1.219 mm high, inside \|x\| < 15 mm and 18–38.5 mm above the lower edge |
 | Mass used for loads | 112 g |
 
+A simplified solid model of one CPU is in [`models/lga3647_cpu_model.stl`](../models/lga3647_cpu_model.stl), written by [`src/make_lga3647_cpu.py`](../src/make_lga3647_cpu.py): 76.0 × 56.5 mm, 5.525 mm from the lands to the top of the heat spreader, land-side components 1.219 mm high, 6.744 mm in total. The heat-spreader outline, the edge notches and the component layout are simplified, and the contact lands are not modelled. It is exported lying flat, heat spreader up.
+
 ## Box
 
 | Parameter | Value |
