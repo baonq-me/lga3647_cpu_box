@@ -38,7 +38,7 @@ A simplified solid model of one CPU is in [`models/lga3647_cpu_model.stl`](../mo
 - The land side touches only rails: a 1.5 mm-high rail along the floor and two short segments near the top, at 21–29 mm from the centre on each side. The contact lands and the land-side components do not touch the wall.
 - Each divider has a window, and the end wall a pocket, over the land-side component area, so the components stay clear when a CPU is tilted during removal.
 - The lid is telescoping: it slides over the upper body and sits on the plinth. Ridges on the base side walls and grooves in the lid form a detent.
-- The base is marked on the plinth with the direction the heat spreaders face; the lid top is marked `LGA3647 x12`.
+- The lid top is marked `LGA3647 x12`. The base carries no lettering.
 
 ![Cutaway of the closed box](images/renders/lga3647_cpu_box_08_closed_cutaway.png)
 

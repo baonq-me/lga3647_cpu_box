@@ -98,7 +98,7 @@ def text_geom(s, size):
     return affinity.translate(g, -(x0 + x1) / 2, -(y0 + y1) / 2)
 
 # ---- base ------------------------------------------------------------------
-def make_base(engrave=True, detent=True):
+def make_base(engrave=True, detent=True):    # engrave is unused: the base carries no lettering
     hx, hy = IN_X / 2, IN_Y / 2
     up = rrect(UP_X, UP_Y, 2.0)
     body = extrude(rrect(OUT_X, OUT_Y, 4.7), 0, SHOULDER)
@@ -138,14 +138,6 @@ def make_base(engrave=True, detent=True):
     for k in range(1, N + 1):
         yB = Y0 + PITCH * (k - 1) + GAP + RAIL
         body -= prism_xz(win, yB - 0.1, yB + (PLATE + 0.1 if k < N else 1.4))
-    if engrave:         # "< IHS" on the +x plinth face: IHS faces the -y end
-        from shapely import affinity
-        g = text_geom("IHS", 9.0)
-        w = g.bounds[2] - g.bounds[0]
-        arrow = Polygon([(-w / 2 - 12, 0), (-w / 2 - 4, 4.5), (-w / 2 - 4, -4.5)])
-        g = affinity.translate(g.union(arrow), 4, 0)
-        m = extrude(g, 0, 1.6).transform([[0, 0, 1, OUT_X / 2 - 0.6], [1, 0, 0, 0], [0, 1, 0, SHOULDER / 2 + 0.5]])
-        body -= m
     return body
 
 # ---- lid (modelled in closed position, exported flipped) --------------------
