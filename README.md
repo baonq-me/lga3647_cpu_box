@@ -82,7 +82,7 @@ Slicer results for PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15% infill, no 
 | Creality Ender-3 V3 SE, Creality Print | Lid | 3 h 34 m | 75 g | 208 |
 | Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 5 h 4 m | 179 g | 299 |
 
-[`models/lga3647_cpu_box.3mf`](models/lga3647_cpu_box.3mf) is a Bambu Studio 2.9.1 project for the X2D with the lid and the base on separate plates, Generic PETG, stock process settings (2 walls, 15% grid infill). The X2D row above was sliced from a project built by [`src/bambu_make_x2d_project.py`](src/bambu_make_x2d_project.py) with 4 walls and 15% gyroid infill; see [docs/printing.md](docs/printing.md).
+[`models/lga3647_cpu_box.3mf`](models/lga3647_cpu_box.3mf) is a Bambu Studio 2.9.1 project for the X2D holding the base only (the lid is not in it), Generic PETG, stock process settings (2 walls, 15% grid infill). The X2D row above was sliced from a project built by [`src/bambu_make_x2d_project.py`](src/bambu_make_x2d_project.py) with 4 walls and 15% gyroid infill; see [docs/printing.md](docs/printing.md).
 
 ## Repository layout
 
