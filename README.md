@@ -10,10 +10,10 @@ Nothing in this repository has been printed or load-tested. All strength numbers
 
 | | |
 |---|---|
-| Capacity | 12 CPUs, standing on edge, 10.0 mm pitch |
-| Closed size | 88.3 × 129.8 × 63.6 mm (0.73 L) |
-| Base | 88.3 × 129.8 × 59.8 mm, 172.3 cm³ |
-| Lid | 88.3 × 129.8 × 41.6 mm, 78.0 cm³ |
+| Capacity | 12 CPUs, standing upright on a short edge (76 mm tall), 10.0 mm pitch |
+| Closed size | 68.8 × 129.8 × 83.1 mm (0.74 L) |
+| Base | 68.8 × 129.8 × 79.3 mm, 175.6 cm³ |
+| Lid | 68.8 × 129.8 × 61.1 mm, 83.7 cm³ |
 | Floor and walls | 3.0 mm; dividers 1.6 mm; lid top 3.6 mm |
 | Bottom | flat |
 | Supports needed | none (sliced with supports off) |
@@ -24,16 +24,40 @@ CPU dimensions are taken from Intel's package mechanical drawing (TMSDG 616776):
 
 ## Simulation
 
+> **Layout changed on 2026-11-27.** The CPUs now stand upright on a short edge (56.5 mm across the slot, 76 mm tall); before, they stood on a long edge. Geometry, STLs, renders and print figures are for the upright layout. The base of the upright layout has been load-tested as printed (next section). The solid-plastic tables, their stress pictures and the HTML report further down are for the earlier layout (closed size 88.3 × 129.8 × 63.6 mm) and were not rerun; the upright lid has not been simulated.
+
+### Upright layout: load test of the printed base
+
+The base of the upright layout was tested as it will be printed: walls, solid skins and sparse infill are read from the sliced G-code (Bambu Lab X2D, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers) on a mesh of the STL. The lid was not tested.
+
+| Case | Peak stress (MPa) | Tension across layers (MPa) | Deflection (mm) | Safety factor | Safety factor, finer mesh |
+|---|---|---|---|---|---|
+| Base on a table, 12 CPUs | 0.003 | 0.001 | 0.000 | 12,921× | not run |
+| Bridged at both short ends | 0.087 | 0.037 | 0.002 | 434× | not run |
+| Held by one short end | 0.742 | 0.299 | 0.029 | 52.6× | 42.3× |
+| Standing on its end | 0.707 | 0.337 | 0.078 | 36.0× | 9.84× |
+| Lying on its long side | 0.283 | 0.126 | 0.007 | 130× | 115× |
+
+- Carrying 12 CPUs, the lowest safety factor is 9.84× (standing on its end, finer mesh). That value sits at a sharp inside corner and still depends on the mesh; 1 to 2 mm away both meshes agree on a stress several times lower.
+- Levering a CPU against a divider is the weak point. 10 N sideways on the top edge of a divider moves the edge 5.5 mm. Going by the stress 1 to 2 mm away from the corners, where both meshes agree, a strength limit is reached at about 10 N (8 N when the load sits on one rail segment); going by the value right at the corner, at about 7 N (6 N). These are linear results for a thin plate and rank shapes; they are not failure loads. A CPU weighs 1.1 N.
+- The loaded, closed box tips over a long edge at a tilt of 40° (geometry only).
+
+Method, checks and all numbers: [docs/as-printed-simulation.md](docs/as-printed-simulation.md). An interactive 3D model in which a CPU can be taken out and put back with the mouse: [docs/lga3647_cpu_box_interactive_3d.html](docs/lga3647_cpu_box_interactive_3d.html) (download and open in a browser).
+
+![Divider levered sideways](docs/images/stress_printed/LC7_base_divider_lever_10N.png)
+
+### Earlier layout: solid-plastic results
+
 Linear-elastic finite-element analysis with quadratic tetrahedra, 2.6 million unknowns for the base and 3.3 million for the lid, mesh size 0.5–0.6 mm at the stress concentrations. Material: PETG, E = 1600 MPa, ν = 0.38, density 1.27 g/cm³, yield 39 MPa, layer-bond strength 16.4 MPa (data-sheet values). Each CPU is counted as 112 g.
 
 Six load cases were run on the original shape, the three highest-stress spots were reinforced, and the six cases were run again on the final shape.
 
 | Load case | Peak stress, MPa (before → after) | Largest deflection, mm (before → after) | Safety factor (before → after) |
 |---|---|---|---|
-| Base flat on a table, 12 CPUs | 0.001 → 0.001 | 0.000 → 0.000 | 27,623× → 27,476× |
-| Base supported only at both short ends | 0.079 → 0.084 | 0.003 → 0.003 | 366× → 372× |
-| Base gripped at one short end | 0.560 → 0.543 | 0.026 → 0.025 | 33× → 33× |
-| Box standing on its end | 0.313 → 0.325 | 0.045 → 0.042 | 111× → 108× |
+| Base flat on a table, 12 CPUs | 0.001 → 0.001 | 0.000 → 0.000 | 28,183× → 27,545× |
+| Base supported only at both short ends | 0.082 → 0.078 | 0.003 → 0.003 | 388× → 391× |
+| Base gripped at one short end | 0.557 → 0.561 | 0.026 → 0.025 | 32× → 33× |
+| Box standing on its end | 0.310 → 0.326 | 0.046 → 0.044 | 111× → 108× |
 | Lid with 100 N spread on top | 4.126 → 2.885 | 0.557 → 0.335 | 5.9× → 8.0× |
 | Box upside-down, 12 CPUs on the lid | 0.522 → 0.395 | 0.071 → 0.047 | 25× → 35× |
 
@@ -86,11 +110,12 @@ Slicer results for PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15% infill, no 
 
 | Printer and slicer | Part | Time | Filament | Layers |
 |---|---|---|---|---|
-| Creality Ender-3 V3 SE, Creality Print | Base | 10 h 51 m | 174 g | 299 |
-| Creality Ender-3 V3 SE, Creality Print | Lid | 3 h 34 m | 75 g | 208 |
-| Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 5 h 4 m | 179 g | 299 |
+| Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 5 h 32 m | 186 g | 397 |
+| Bambu Lab X2D, Bambu Studio 2.9.1 | Lid | 2 h 11 m | 90 g | 305 |
+| Creality Ender-3 V3 SE, Creality Print (earlier layout, not re-sliced) | Base | 10 h 51 m | 174 g | 299 |
+| Creality Ender-3 V3 SE, Creality Print (earlier layout, not re-sliced) | Lid | 3 h 34 m | 75 g | 208 |
 
-[`models/lga3647_cpu_box.3mf`](models/lga3647_cpu_box.3mf) is a Bambu Studio 2.9.1 project for the X2D holding the base only (the lid is not in it), Generic PETG, stock process settings (2 walls, 15% grid infill). The X2D row above was sliced from a project built by [`src/bambu_make_x2d_project.py`](src/bambu_make_x2d_project.py) with 4 walls and 15% gyroid infill; see [docs/printing.md](docs/printing.md).
+[`models/lga3647_cpu_box.3mf`](models/lga3647_cpu_box.3mf) is a Bambu Studio 2.9.1 project for the X2D that still holds the base of the earlier layout (the lid is not in it), Generic PETG, stock process settings (2 walls, 15% grid infill). The X2D rows above were sliced with [`src/slice_print_variants.py`](src/slice_print_variants.py) (4 walls, 5 + 5 solid layers, 15% gyroid infill); see [docs/printing.md](docs/printing.md).
 
 ## Repository layout
 
@@ -103,7 +128,10 @@ Slicer results for PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15% infill, no 
 | `src/fea_mesh.py`, `src/fea_solve.py` | meshing (gmsh) and the load cases |
 | `src/cpu_assembly.py`, `src/test_gpu_assembly.py` | multi-process CPU assembly, GPU-vs-CPU matrix comparison |
 | `src/run_all_cases.sh` | meshes both shapes and runs all 12 cases |
-| `src/` (others) | renders, stress pictures, figures, HTML report, Bambu project |
+| `src/gcode_regions.py`, `src/printed_material.py`, `src/fea_mesh_stl.py`, `src/voxel_fea.py` | as-printed model: G-code reader, direction-dependent material, STL mesher, line-resolved voxel solver |
+| `src/slice_print_variants.py`, `src/run_printed_queue.sh` | slicing of the print-setting variants, resumable job queue |
+| `src/build_interactive_3d.py`, `src/test_interactive_3d.py` | the interactive 3D page and its mouse-interaction tests |
+| `src/` (others) | renders, stress pictures, figures, removal sweep, heat and creep estimates, document and report builders, Bambu project |
 | `docs/` | design, simulation, GPU assembly, printing and memory-bandwidth notes; the HTML report; result data and images |
 
 ## Reproduce
@@ -119,6 +147,7 @@ PY=venv/bin/python src/run_all_cases.sh work         # 12 load cases
 
 - No physical test: fit, the lid's detent and single-CPU removal are untested.
 - Corner stresses depend on mesh size; the same mesh sizes were used before and after.
+- Upright layout: only the base was simulated, as printed, for one set of print settings; the upright lid was not. The solid-plastic tables are for the earlier layout.
 - The model is solid material; a print has 15% infill inside the lid top and the floor.
 - The lid model ignores the 11 dividers, which the lid touches after 0.2 mm of sag.
 - Material values are from Prusament and Ultimaker PETG data sheets. Drops, heat and creep were not simulated.
@@ -127,7 +156,10 @@ PY=venv/bin/python src/run_all_cases.sh work         # 12 load cases
 ## Documents
 
 - [Design](docs/design.md)
-- [Simulation](docs/simulation.md)
+- [Load test of the printed base, upright layout](docs/as-printed-simulation.md)
+- [Load-test plan](docs/load-test-plan.md)
+- [Interactive 3D model](docs/lga3647_cpu_box_interactive_3d.html) (static page with JavaScript, download to view)
+- [Simulation](docs/simulation.md) (earlier layout, solid plastic)
 - [GPU assembly](docs/gpu-assembly.md)
 - [Printing](docs/printing.md)
 - [Memory bandwidth during CPU assembly](docs/memory-bandwidth.md)

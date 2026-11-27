@@ -1,6 +1,6 @@
 # Design
 
-Source: [`src/make_lga3647_box.py`](../src/make_lga3647_box.py). Units are millimetres. Axes: x = CPU long edge, y = stacking direction, z = up.
+Source: [`src/make_lga3647_box.py`](../src/make_lga3647_box.py). Units are millimetres. Axes: x = CPU short edge, y = stacking direction, z = up = CPU long edge. The CPUs stand upright on a short edge.
 
 ## CPU
 
@@ -10,7 +10,7 @@ Dimensions from Intel's package mechanical drawing (TMSDG 616776, Appendix B), w
 |---|---|
 | Substrate | 76.0 × 56.5 mm, +0.07 |
 | Thickness, lands to top of heat spreader | 5.525 ± 0.269 mm |
-| Land-side components | up to 1.219 mm high, inside \|x\| < 15 mm and 18–38.5 mm above the lower edge |
+| Land-side components | up to 1.219 mm high; in the box, inside \|x\| < 10.25 mm and 23–53 mm above the lower edge (a 30 × 20.5 mm zone centred on the package) |
 | Mass used for loads | 112 g |
 
 A simplified solid model of one CPU is in [`models/lga3647_cpu_model.stl`](../models/lga3647_cpu_model.stl), written by [`src/make_lga3647_cpu.py`](../src/make_lga3647_cpu.py): 76.0 × 56.5 mm, 5.525 mm from the lands to the top of the heat spreader, land-side components 1.219 mm high, 6.744 mm in total. The heat-spreader outline, the edge notches and the component layout are simplified, and the contact lands are not modelled. It is exported lying flat, heat spreader up.
@@ -21,22 +21,22 @@ A simplified solid model of one CPU is in [`models/lga3647_cpu_model.stl`](../mo
 |---|---|
 | Slots | 12 |
 | Pitch | 10.0 mm = 6.4 gap + 2.0 rail + 1.6 divider |
-| Slot length | 76.87 mm (0.8 mm longer than the CPU) |
+| Slot length | 57.37 mm (0.8 mm longer than the CPU's short edge) |
 | Clearance on CPU thickness | 0.61 mm at maximum thickness |
 | Floor, walls | 3.0 mm |
-| Side walls | 44.0 mm above the floor, so the CPU ends stay exposed for gripping |
-| Dividers and end walls | 56.8 mm above the floor |
+| Side walls | 60.0 mm above the floor, so the top 16 mm of each CPU's side edges stay exposed for gripping |
+| Dividers and end walls | 76.3 mm above the floor (0.23 mm above the tallest CPU); above the side walls the dividers are 42 mm wide |
 | Plinth (lid seat) | 22.0 mm high |
 | Lid | walls 2.4 mm, top 3.6 mm, 0.3 mm clearance to the base, 0.2 mm gap to the divider tops |
-| Closed size | 88.3 × 129.8 × 63.6 mm, 0.73 L |
+| Closed size | 68.8 × 129.8 × 83.1 mm, 0.74 L |
 
 ![Close-up of the slots](images/renders/lga3647_cpu_box_07_closeup_slots.png)
 
 ## How a CPU is held
 
-- The CPU stands on its long edge. The heat-spreader side rests against the flat face of a divider.
-- The land side touches only rails: a 1.5 mm-high rail along the floor and two short segments near the top, at 21–29 mm from the centre on each side. The contact lands and the land-side components do not touch the wall.
-- Each divider has a window, and the end wall a pocket, over the land-side component area, so the components stay clear when a CPU is tilted during removal.
+- The CPU stands upright on a short edge. The heat-spreader side rests against the flat face of a divider.
+- The land side touches only rails: a 1.5 mm-high rail along the floor and two short segments near the top, at 12.5–19.5 mm from the centre on each side. The contact lands and the land-side components do not touch the wall.
+- Each divider has a window, and the end wall a pocket, over the land-side component area, so the components stay clear when a CPU is tilted during removal. The window is 22.5 mm wide and starts 21 mm above the slot floor; its roof rises at 45° from 58.5 mm to a point at 69.75 mm, so the printer has no bridge to span. A shoulder at 58 mm is the lowest that passes check 7.
 - The lid is telescoping: it slides over the upper body and sits on the plinth. Ridges on the base side walls and grooves in the lid form a detent.
 - The lid top is marked `LGA3647 x12`. The base carries no lettering.
 
@@ -55,7 +55,7 @@ Every run prints 14 checks and exits non-zero if one fails. Solids are intersect
 7. Land-side components against the base with the CPU lifted and tilted fully toward the land side.
 8. Land-side components against the neighbouring CPU through the window, same tilt.
 9. Slot clearance on thickness (0.61 mm).
-10. Component keep-in clear of the top rail segments (6.0 mm).
+10. Component keep-in clear of the top rail segments (2.2 mm).
 11–14. Each STL is watertight, a single body, and fits a 220 mm bed.
 
 ## Reinforcement constants

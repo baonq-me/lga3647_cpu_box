@@ -1,0 +1,1216 @@
+{
+ "baseline": {
+  "LC1_base_on_table": {
+   "case": "LC1_base_on_table",
+   "note": "bottom fully supported; 12 CPUs + self-weight",
+   "tets": 546094,
+   "dofs": 2760954,
+   "cg_iters": 36300,
+   "true_rel_res": 9.534703592650203e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.021132249670506
+   ],
+   "reaction_N": [
+    6.823207901462958e-10,
+    -2.0777485010281538e-09,
+    15.021132253945112
+   ],
+   "vm_max": 0.003018456045538187,
+   "vm_max_at": [
+    11.8,
+    -2.8,
+    2.6
+   ],
+   "vm_p999": 0.0021740635856986046,
+   "vm_max_away_from_supports": 0.003018456045538187,
+   "vm_away_at": [
+    11.8,
+    -2.8,
+    2.6
+   ],
+   "szz_tension_max": 0.0009548531379550695,
+   "szz_at": [
+    -16.2,
+    -52.6,
+    3.6
+   ],
+   "szz_tension_max_away": 0.0009548531379550695,
+   "szz_away_at": [
+    -16.2,
+    -52.6,
+    3.6
+   ],
+   "szz_compression_max_away": 0.004470881074666977,
+   "szz_compression_at": [
+    22.5,
+    33.6,
+    2.2
+   ],
+   "disp_max": 4.647853290589775e-05,
+   "disp_at": [
+    0.3,
+    -40.8,
+    79.3
+   ],
+   "strain_energy_Nmm": 4.724576340014335e-05,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.00017379142232566174,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.003018456045538187,
+   "vm_solid_at": [
+    11.8,
+    -2.8,
+    2.6
+   ],
+   "szz_tension_solid_max_away": 0.0009548531379550695,
+   "szz_solid_at": [
+    -16.2,
+    -52.6,
+    3.6
+   ],
+   "across_bead_tension_max_away": 0.000875354278832674,
+   "across_bead_at": [
+    -20.4,
+    -11.7,
+    4.3
+   ],
+   "infill_zone_vm_max_away": 0.0019289604388177395,
+   "seconds": 1244,
+   "gpu_name": "NVIDIA RTX A3000 Laptop GPU"
+  },
+  "LC2_base_carried_by_ends": {
+   "case": "LC2_base_carried_by_ends",
+   "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight",
+   "tets": 546094,
+   "dofs": 2813961,
+   "cg_iters": 49100,
+   "true_rel_res": 9.77494162656208e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.021132249670506
+   ],
+   "reaction_N": [
+    -7.334373816614281e-09,
+    -2.711401506094724e-09,
+    15.021132248425864
+   ],
+   "vm_max": 0.14872758090496063,
+   "vm_max_at": [
+    34.1,
+    54.5,
+    0.2
+   ],
+   "vm_p999": 0.04908616840839386,
+   "vm_max_away_from_supports": 0.0869750827550888,
+   "vm_away_at": [
+    28.7,
+    -21.7,
+    62.9
+   ],
+   "szz_tension_max": 0.037179380655288696,
+   "szz_at": [
+    -11.4,
+    9.5,
+    24.4
+   ],
+   "szz_tension_max_away": 0.037179380655288696,
+   "szz_away_at": [
+    -11.4,
+    9.5,
+    24.4
+   ],
+   "szz_compression_max_away": 0.05418262258172035,
+   "szz_compression_at": [
+    29.0,
+    -54.7,
+    3.5
+   ],
+   "disp_max": 0.0023924951944937,
+   "disp_at": [
+    -0.2,
+    4.4,
+    3.0
+   ],
+   "strain_energy_Nmm": 0.010525002308255328,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.00017379142232566174,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.0869750827550888,
+   "vm_solid_at": [
+    28.7,
+    -21.7,
+    62.9
+   ],
+   "szz_tension_solid_max_away": 0.037179380655288696,
+   "szz_solid_at": [
+    -11.4,
+    9.5,
+    24.4
+   ],
+   "across_bead_tension_max_away": 0.03775754215894267,
+   "across_bead_at": [
+    28.7,
+    -21.7,
+    62.9
+   ],
+   "infill_zone_vm_max_away": 0.03983650356531143,
+   "seconds": 1281,
+   "gpu_name": "NVIDIA RTX A3000 Laptop GPU"
+  },
+  "LC3_base_held_one_end": {
+   "case": "LC3_base_held_one_end",
+   "note": "gripped at one short end of the plinth only (25 mm); 12 CPUs + self-weight",
+   "tets": 546094,
+   "dofs": 2801727,
+   "cg_iters": 50400,
+   "true_rel_res": 1.7428345059020504e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.021132249670506
+   ],
+   "reaction_N": [
+    3.706988882523632e-11,
+    -8.229572578954958e-10,
+    15.021132247933437
+   ],
+   "vm_max": 1.5053685903549194,
+   "vm_max_at": [
+    -34.3,
+    -39.2,
+    21.7
+   ],
+   "vm_p999": 0.363008052110672,
+   "vm_max_away_from_supports": 0.7416318655014038,
+   "vm_away_at": [
+    34.2,
+    -39.2,
+    20.5
+   ],
+   "szz_tension_max": 0.48449528217315674,
+   "szz_at": [
+    -34.2,
+    -39.7,
+    20.4
+   ],
+   "szz_tension_max_away": 0.2991991341114044,
+   "szz_away_at": [
+    30.2,
+    -61.9,
+    23.0
+   ],
+   "szz_compression_max_away": 0.22875937819480896,
+   "szz_compression_at": [
+    31.6,
+    -40.9,
+    23.2
+   ],
+   "disp_max": 0.02863953576814393,
+   "disp_at": [
+    4.4,
+    62.2,
+    77.7
+   ],
+   "strain_energy_Nmm": 0.07893157107616791,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.00017379142232566174,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.7416318655014038,
+   "vm_solid_at": [
+    34.2,
+    -39.2,
+    20.5
+   ],
+   "szz_tension_solid_max_away": 0.2991991341114044,
+   "szz_solid_at": [
+    30.2,
+    -61.9,
+    23.0
+   ],
+   "across_bead_tension_max_away": 0.2958064160872405,
+   "across_bead_at": [
+    -33.8,
+    -39.3,
+    21.8
+   ],
+   "infill_zone_vm_max_away": 0.23376871645450592,
+   "seconds": 173,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "LC4_base_on_end_cpus_on_rails": {
+   "case": "LC4_base_on_end_cpus_on_rails",
+   "note": "box standing on one short end; CPU weight carried by rails/dividers",
+   "tets": 546094,
+   "dofs": 2809491,
+   "cg_iters": 57650,
+   "true_rel_res": 1.5595211957463835e-08,
+   "applied_N": [
+    0.0,
+    15.021132249670503,
+    0.0
+   ],
+   "reaction_N": [
+    1.7337159485819598e-10,
+    -15.021132249500976,
+    -9.940988587864297e-10
+   ],
+   "vm_max": 0.7890408635139465,
+   "vm_max_at": [
+    -29.3,
+    64.7,
+    21.9
+   ],
+   "vm_p999": 0.3458404839038849,
+   "vm_max_away_from_supports": 0.7067915201187134,
+   "vm_away_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "szz_tension_max": 0.33690452575683594,
+   "szz_at": [
+    -20.8,
+    9.3,
+    65.2
+   ],
+   "szz_tension_max_away": 0.33690452575683594,
+   "szz_away_at": [
+    -20.8,
+    9.3,
+    65.2
+   ],
+   "szz_compression_max_away": 0.6808835864067078,
+   "szz_compression_at": [
+    28.7,
+    30.1,
+    62.8
+   ],
+   "disp_max": 0.07843264811649821,
+   "disp_at": [
+    0.0,
+    -50.8,
+    79.3
+   ],
+   "strain_energy_Nmm": 0.06939223510477312,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.00017379142232566174,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.7067915201187134,
+   "vm_solid_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "szz_tension_solid_max_away": 0.33690452575683594,
+   "szz_solid_at": [
+    -20.8,
+    9.3,
+    65.2
+   ],
+   "across_bead_tension_max_away": 0.4555404633283615,
+   "across_bead_at": [
+    28.7,
+    -28.6,
+    62.8
+   ],
+   "infill_zone_vm_max_away": 0.20795929431915283,
+   "seconds": 251,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "LC4b_base_on_long_side": {
+   "case": "LC4b_base_on_long_side",
+   "note": "base lying on one long side, resting on the plinth's side face only; 12 CPUs on the lower side wall + self-weight",
+   "tets": 546094,
+   "dofs": 2793978,
+   "cg_iters": 44100,
+   "true_rel_res": 9.53646114235483e-09,
+   "applied_N": [
+    -15.021132249670504,
+    0.0,
+    0.0
+   ],
+   "reaction_N": [
+    15.02113224782963,
+    -3.344033661090151e-10,
+    -1.2184635522771714e-09
+   ],
+   "vm_max": 0.324734628200531,
+   "vm_max_at": [
+    -34.0,
+    -60.1,
+    21.3
+   ],
+   "vm_p999": 0.13842304050922394,
+   "vm_max_away_from_supports": 0.2826981544494629,
+   "vm_away_at": [
+    -32.9,
+    -59.3,
+    21.9
+   ],
+   "szz_tension_max": 0.1256822645664215,
+   "szz_at": [
+    -11.4,
+    9.5,
+    24.4
+   ],
+   "szz_tension_max_away": 0.1256822645664215,
+   "szz_away_at": [
+    -11.4,
+    9.5,
+    24.4
+   ],
+   "szz_compression_max_away": 0.15071243047714233,
+   "szz_compression_at": [
+    -31.6,
+    -57.4,
+    22.9
+   ],
+   "disp_max": 0.00732189495559092,
+   "disp_at": [
+    19.5,
+    -19.2,
+    79.3
+   ],
+   "strain_energy_Nmm": 0.015264460347926851,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.00017379142232566174,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.2826981544494629,
+   "vm_solid_at": [
+    -32.9,
+    -59.3,
+    21.9
+   ],
+   "szz_tension_solid_max_away": 0.1256822645664215,
+   "szz_solid_at": [
+    -11.4,
+    9.5,
+    24.4
+   ],
+   "across_bead_tension_max_away": 0.056206328585427685,
+   "across_bead_at": [
+    -32.8,
+    59.1,
+    0.4
+   ],
+   "infill_zone_vm_max_away": 0.07429438829421997,
+   "seconds": 153,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "LC7_base_divider_lever_10N": {
+   "case": "LC7_base_divider_lever_10N",
+   "note": "10 N sideways (+y) on 20 mm of the top edge of the middle divider; bottom supported",
+   "tets": 546094,
+   "dofs": 2760954,
+   "cg_iters": 41700,
+   "true_rel_res": 9.399542732345605e-09,
+   "applied_N": [
+    0.0,
+    10.0,
+    0.0
+   ],
+   "reaction_N": [
+    1.9435761583475042e-08,
+    -10.000000035121737,
+    2.0502198161409524e-08
+   ],
+   "vm_max": 42.78022766113281,
+   "vm_max_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "vm_p999": 13.37150764465332,
+   "vm_max_away_from_supports": 42.78022766113281,
+   "vm_away_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "szz_tension_max": 20.935871124267578,
+   "szz_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "szz_tension_max_away": 20.935871124267578,
+   "szz_away_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "szz_compression_max_away": 23.232219696044922,
+   "szz_compression_at": [
+    -20.8,
+    0.7,
+    65.3
+   ],
+   "disp_max": 5.536489003738383,
+   "disp_at": [
+    0.0,
+    0.8,
+    79.3
+   ],
+   "strain_energy_Nmm": 26.690210297478572,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.00017379142232566174,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 42.78022766113281,
+   "vm_solid_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "szz_tension_solid_max_away": 20.935871124267578,
+   "szz_solid_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "across_bead_tension_max_away": 8.844032317178618,
+   "across_bead_at": [
+    27.7,
+    -0.7,
+    62.9
+   ],
+   "infill_zone_vm_max_away": 0.03524739667773247,
+   "seconds": 1621,
+   "gpu_name": "NVIDIA RTX A3000 Laptop GPU"
+  },
+  "LC8_base_rail_segment_10N": {
+   "case": "LC8_base_rail_segment_10N",
+   "note": "10 N (+y) on the face of one top rail segment of the middle divider; bottom supported",
+   "tets": 546094,
+   "dofs": 2760954,
+   "cg_iters": 41200,
+   "true_rel_res": 1.1612527877600202e-08,
+   "applied_N": [
+    0.0,
+    10.000000000000002,
+    0.0
+   ],
+   "reaction_N": [
+    2.625142805912084e-08,
+    -10.000000042734225,
+    7.589095796234346e-09
+   ],
+   "vm_max": 57.276145935058594,
+   "vm_max_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "vm_p999": 12.651410102844238,
+   "vm_max_away_from_supports": 57.276145935058594,
+   "vm_away_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "szz_tension_max": 25.451539993286133,
+   "szz_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "szz_tension_max_away": 25.451539993286133,
+   "szz_away_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "szz_compression_max_away": 24.672788619995117,
+   "szz_compression_at": [
+    20.8,
+    0.7,
+    65.4
+   ],
+   "disp_max": 4.9771417564637055,
+   "disp_at": [
+    19.5,
+    -2.0,
+    79.3
+   ],
+   "strain_energy_Nmm": 22.7884232348535,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.00017379142232566174,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 57.276145935058594,
+   "vm_solid_at": [
+    28.7,
+    1.1,
+    62.9
+   ],
+   "szz_tension_solid_max_away": 25.451539993286133,
+   "szz_solid_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "across_bead_tension_max_away": 11.248605728149414,
+   "across_bead_at": [
+    28.7,
+    1.3,
+    62.9
+   ],
+   "infill_zone_vm_max_away": 0.050473980605602264,
+   "seconds": 141,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  }
+ },
+ "baseline_fine": {
+  "LC3_base_held_one_end": {
+   "case": "LC3_base_held_one_end",
+   "note": "gripped at one short end of the plinth only (25 mm); 12 CPUs + self-weight",
+   "tets": 1044663,
+   "dofs": 5127708,
+   "cg_iters": 51350,
+   "true_rel_res": 1.5673603998795236e-08,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.016431408733094
+   ],
+   "reaction_N": [
+    -1.6416908388272589e-09,
+    1.2774989954777993e-09,
+    15.01643140988583
+   ],
+   "vm_max": 1.954218864440918,
+   "vm_max_at": [
+    -34.3,
+    -39.8,
+    21.9
+   ],
+   "vm_p999": 0.38169658184051514,
+   "vm_max_away_from_supports": 0.9213383197784424,
+   "vm_away_at": [
+    -34.2,
+    -39.6,
+    21.8
+   ],
+   "szz_tension_max": 0.7456213235855103,
+   "szz_at": [
+    34.3,
+    -39.8,
+    21.4
+   ],
+   "szz_tension_max_away": 0.3373379707336426,
+   "szz_away_at": [
+    -30.7,
+    -61.8,
+    23.2
+   ],
+   "szz_compression_max_away": 0.2579796314239502,
+   "szz_compression_at": [
+    31.6,
+    -41.5,
+    23.1
+   ],
+   "disp_max": 0.028986336015705147,
+   "disp_at": [
+    5.3,
+    62.2,
+    77.7
+   ],
+   "strain_energy_Nmm": 0.07993900954326429,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 186.72695297992786,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.0017793716729701536,
+   "gap_share": 0.00016794146470179677,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.9213383197784424,
+   "vm_solid_at": [
+    -34.2,
+    -39.6,
+    21.8
+   ],
+   "szz_tension_solid_max_away": 0.3373379707336426,
+   "szz_solid_at": [
+    -30.7,
+    -61.8,
+    23.2
+   ],
+   "across_bead_tension_max_away": 0.35179425526436736,
+   "across_bead_at": [
+    -33.8,
+    -39.8,
+    21.9
+   ],
+   "infill_zone_vm_max_away": 0.23395439982414246,
+   "seconds": 358,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "LC4_base_on_end_cpus_on_rails": {
+   "case": "LC4_base_on_end_cpus_on_rails",
+   "note": "box standing on one short end; CPU weight carried by rails/dividers",
+   "tets": 1044663,
+   "dofs": 5139909,
+   "cg_iters": 59500,
+   "true_rel_res": 1.3999517735321748e-08,
+   "applied_N": [
+    0.0,
+    15.01643140873309,
+    0.0
+   ],
+   "reaction_N": [
+    -1.334525268070763e-10,
+    -15.016431409525037,
+    -5.247861589730007e-10
+   ],
+   "vm_max": 1.578538417816162,
+   "vm_max_at": [
+    28.7,
+    -21.5,
+    62.9
+   ],
+   "vm_p999": 0.353201299905777,
+   "vm_max_away_from_supports": 1.578538417816162,
+   "vm_away_at": [
+    28.7,
+    -21.5,
+    62.9
+   ],
+   "szz_tension_max": 1.1896204948425293,
+   "szz_at": [
+    28.7,
+    -29.2,
+    62.9
+   ],
+   "szz_tension_max_away": 1.1896204948425293,
+   "szz_away_at": [
+    28.7,
+    -29.2,
+    62.9
+   ],
+   "szz_compression_max_away": 0.7026009559631348,
+   "szz_compression_at": [
+    28.7,
+    -29.3,
+    62.9
+   ],
+   "disp_max": 0.07853052033439681,
+   "disp_at": [
+    0.0,
+    -50.8,
+    79.3
+   ],
+   "strain_energy_Nmm": 0.06960806420601873,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 186.72695297992786,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.0017793716729701536,
+   "gap_share": 0.00016794146470179677,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 1.578538417816162,
+   "vm_solid_at": [
+    28.7,
+    -21.5,
+    62.9
+   ],
+   "szz_tension_solid_max_away": 1.1896204948425293,
+   "szz_solid_at": [
+    28.7,
+    -29.2,
+    62.9
+   ],
+   "across_bead_tension_max_away": 1.6658249010897066,
+   "across_bead_at": [
+    28.7,
+    -29.2,
+    62.9
+   ],
+   "infill_zone_vm_max_away": 0.23880843818187714,
+   "seconds": 470,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "LC4b_base_on_long_side": {
+   "case": "LC4b_base_on_long_side",
+   "note": "base lying on one long side, resting on the plinth's side face only; 12 CPUs on the lower side wall + self-weight",
+   "tets": 1044663,
+   "dofs": 5114289,
+   "cg_iters": 46600,
+   "true_rel_res": 9.961383101075153e-09,
+   "applied_N": [
+    -15.016431408733096,
+    0.0,
+    0.0
+   ],
+   "reaction_N": [
+    15.016431409980026,
+    -7.110878968985546e-10,
+    6.268687791077809e-10
+   ],
+   "vm_max": 0.42756688594818115,
+   "vm_max_at": [
+    -34.3,
+    -60.2,
+    21.8
+   ],
+   "vm_p999": 0.14464372396469116,
+   "vm_max_away_from_supports": 0.3065354526042938,
+   "vm_away_at": [
+    -32.9,
+    -59.4,
+    21.9
+   ],
+   "szz_tension_max": 0.14214091002941132,
+   "szz_at": [
+    -11.3,
+    9.5,
+    24.2
+   ],
+   "szz_tension_max_away": 0.14214091002941132,
+   "szz_away_at": [
+    -11.3,
+    9.5,
+    24.2
+   ],
+   "szz_compression_max_away": 0.16726666688919067,
+   "szz_compression_at": [
+    -31.6,
+    -59.4,
+    22.9
+   ],
+   "disp_max": 0.007365084028748458,
+   "disp_at": [
+    19.5,
+    -29.2,
+    79.3
+   ],
+   "strain_energy_Nmm": 0.01532669543346028,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 186.72695297992786,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.0017793716729701536,
+   "gap_share": 0.00016794146470179677,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.3065354526042938,
+   "vm_solid_at": [
+    -32.9,
+    -59.4,
+    21.9
+   ],
+   "szz_tension_solid_max_away": 0.14214091002941132,
+   "szz_solid_at": [
+    -11.3,
+    9.5,
+    24.2
+   ],
+   "across_bead_tension_max_away": 0.07131148874759674,
+   "across_bead_at": [
+    -33.1,
+    -58.6,
+    0.3
+   ],
+   "infill_zone_vm_max_away": 0.09103906154632568,
+   "seconds": 328,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "LC7_base_divider_lever_10N": {
+   "case": "LC7_base_divider_lever_10N",
+   "note": "10 N sideways (+y) on 20 mm of the top edge of the middle divider; bottom supported",
+   "tets": 1044663,
+   "dofs": 5065035,
+   "cg_iters": 40550,
+   "true_rel_res": 1.689808438502665e-08,
+   "applied_N": [
+    0.0,
+    10.0,
+    0.0
+   ],
+   "reaction_N": [
+    -8.26087458161151e-09,
+    -9.999999992077383,
+    1.89667086480938e-08
+   ],
+   "vm_max": 77.44710540771484,
+   "vm_max_at": [
+    28.7,
+    0.7,
+    62.9
+   ],
+   "vm_p999": 13.635456085205078,
+   "vm_max_away_from_supports": 77.44710540771484,
+   "vm_away_at": [
+    28.7,
+    0.7,
+    62.9
+   ],
+   "szz_tension_max": 23.33038902282715,
+   "szz_at": [
+    -20.8,
+    -0.6,
+    64.9
+   ],
+   "szz_tension_max_away": 23.33038902282715,
+   "szz_away_at": [
+    -20.8,
+    -0.6,
+    64.9
+   ],
+   "szz_compression_max_away": 22.7625789642334,
+   "szz_compression_at": [
+    -20.8,
+    0.7,
+    65.3
+   ],
+   "disp_max": 5.548667525643246,
+   "disp_at": [
+    0.0,
+    0.8,
+    79.3
+   ],
+   "strain_energy_Nmm": 26.74440810836631,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 186.72695297992786,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.0017793716729701536,
+   "gap_share": 0.00016794146470179677,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 77.44710540771484,
+   "vm_solid_at": [
+    28.7,
+    0.7,
+    62.9
+   ],
+   "szz_tension_solid_max_away": 23.33038902282715,
+   "szz_solid_at": [
+    -20.8,
+    -0.6,
+    64.9
+   ],
+   "across_bead_tension_max_away": 14.733958570056304,
+   "across_bead_at": [
+    28.7,
+    0.9,
+    62.8
+   ],
+   "infill_zone_vm_max_away": 0.03769000247120857,
+   "seconds": 287,
+   "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "LC8_base_rail_segment_10N": {
+   "case": "LC8_base_rail_segment_10N",
+   "note": "10 N (+y) on the face of one top rail segment of the middle divider; bottom supported",
+   "tets": 1044663,
+   "dofs": 5065035,
+   "cg_iters": 41450,
+   "true_rel_res": 1.1633801974015396e-08,
+   "applied_N": [
+    0.0,
+    10.000000000000002,
+    0.0
+   ],
+   "reaction_N": [
+    -1.850301338535143e-08,
+    -10.000000042527981,
+    -5.032091499046487e-08
+   ],
+   "vm_max": 102.89806365966797,
+   "vm_max_at": [
+    28.7,
+    0.7,
+    62.9
+   ],
+   "vm_p999": 12.612167358398438,
+   "vm_max_away_from_supports": 102.89806365966797,
+   "vm_away_at": [
+    28.7,
+    0.7,
+    62.9
+   ],
+   "szz_tension_max": 24.838306427001953,
+   "szz_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "szz_tension_max_away": 24.838306427001953,
+   "szz_away_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "szz_compression_max_away": 25.493709564208984,
+   "szz_compression_at": [
+    20.8,
+    0.7,
+    64.6
+   ],
+   "disp_max": 4.991627722099504,
+   "disp_at": [
+    19.5,
+    -2.0,
+    79.3
+   ],
+   "strain_energy_Nmm": 22.850986959934435,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 186.72695297992786,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.0017793716729701536,
+   "gap_share": 0.00016794146470179677,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 102.89806365966797,
+   "vm_solid_at": [
+    28.7,
+    0.7,
+    62.9
+   ],
+   "szz_tension_solid_max_away": 24.838306427001953,
+   "szz_solid_at": [
+    20.8,
+    -0.7,
+    65.4
+   ],
+   "across_bead_tension_max_away": 20.02298535636953,
+   "across_bead_at": [
+    28.7,
+    0.9,
+    62.8
+   ],
+   "infill_zone_vm_max_away": 0.054237328469753265,
+   "seconds": 1544,
+   "gpu_name": "Tesla T4"
+  }
+ },
+ "cpu_check": {
+  "LC1_base_on_table": {
+   "case": "LC1_base_on_table",
+   "note": "bottom fully supported; 12 CPUs + self-weight",
+   "tets": 546094,
+   "dofs": 2760954,
+   "cg_iters": 555,
+   "true_rel_res": 9.841264561868314e-09,
+   "applied_N": [
+    0.0,
+    0.0,
+    -15.021132249670504
+   ],
+   "reaction_N": [
+    -4.5477566157359206e-11,
+    1.6292613091994923e-11,
+    15.021132249730723
+   ],
+   "vm_max": 0.003018456045538187,
+   "vm_max_at": [
+    11.8,
+    -2.8,
+    2.6
+   ],
+   "vm_p999": 0.0021740635856986046,
+   "vm_max_away_from_supports": 0.003018456045538187,
+   "vm_away_at": [
+    11.8,
+    -2.8,
+    2.6
+   ],
+   "szz_tension_max": 0.0009548531379550695,
+   "szz_at": [
+    -16.2,
+    -52.6,
+    3.6
+   ],
+   "szz_tension_max_away": 0.0009548531379550695,
+   "szz_away_at": [
+    -16.2,
+    -52.6,
+    3.6
+   ],
+   "szz_compression_max_away": 0.004470881074666977,
+   "szz_compression_at": [
+    22.5,
+    33.6,
+    2.2
+   ],
+   "disp_max": 4.6478534610996326e-05,
+   "disp_at": [
+    0.3,
+    -40.8,
+    79.3
+   ],
+   "strain_energy_Nmm": 4.724576337409084e-05,
+   "material": "as printed",
+   "gcode_settings": {
+    "wall_loops": "4",
+    "top_shell_layers": "5",
+    "bottom_shell_layers": "5",
+    "sparse_infill_density": "15%",
+    "sparse_infill_pattern": "gyroid",
+    "layer_height": "0.2"
+   },
+   "stiffness_scale": 1.0,
+   "infill_density": 0.20625697708877128,
+   "model_mass_g": 187.20614165856284,
+   "slicer_mass_g": 186.26,
+   "unlabelled_point_share": 0.002248239314110778,
+   "gap_share": 0.0001737914223256617,
+   "solid_packing": 0.932608048064315,
+   "vm_solid_max_away": 0.003018456045538187,
+   "vm_solid_at": [
+    11.8,
+    -2.8,
+    2.6
+   ],
+   "szz_tension_solid_max_away": 0.0009548531379550695,
+   "szz_solid_at": [
+    -16.2,
+    -52.6,
+    3.6
+   ],
+   "across_bead_tension_max_away": 0.000875354278832674,
+   "across_bead_at": [
+    -20.4,
+    -11.7,
+    4.3
+   ],
+   "infill_zone_vm_max_away": 0.0019289604388177395,
+   "seconds": 2215
+  }
+ }
+}

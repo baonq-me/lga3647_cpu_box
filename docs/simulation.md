@@ -1,5 +1,7 @@
 # Simulation
 
+> **Layout changed on 2026-11-27.** The CPUs now stand upright on a short edge (56.5 mm across the slot, 76 mm tall); before, they stood on a long edge. Geometry, STLs, renders and print figures are for the upright layout. **This document describes the earlier layout** (closed size 88.3 × 129.8 × 63.6 mm, dividers 56.8 mm tall); nothing here has been rerun for the upright layout. Plan: [load-test-plan.md](load-test-plan.md).
+
 Static, linear-elastic finite-element analysis of the base and the lid in PETG. No physical test was done.
 
 ## Method

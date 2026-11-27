@@ -44,7 +44,8 @@ if __name__ == "__main__":
     check("watertight, single body", tm.is_watertight and tm.is_winding_consistent and len(m.decompose()) == 1, f"{len(tm.faces)} tris, {tm.volume / 1000:.2f} cm3")
     check("outline equals the substrate", abs(ext[0] - L) < 1e-6 and abs(ext[1] - W) < 1e-6, f"{ext[0]:.2f} x {ext[1]:.2f} mm")
     check("height = lands-to-top + land-side components", abs(ext[2] - (T + LSC)) < 1e-6, f"{ext[2]:.3f} mm")
-    check("inside the worst-case envelope used for the box checks", L <= B.CPU_L and W <= B.CPU_W and T <= B.CPU_T_MAX and 9.5 + 0.8 <= B.CAP_HALF_X
-          and B.CAP_Z[0] <= CY - 6 - 0.45 and CY + 6 + 0.45 <= B.CAP_Z[1])
+    # the box holds the CPU upright: its long edge is the box's z, its short edge the box's x
+    check("inside the worst-case envelope used for the box checks", L <= B.CPU_L and W <= B.CPU_W and T <= B.CPU_T_MAX
+          and B.CAP_Z[0] <= L / 2 - 9.5 - 0.8 and L / 2 + 9.5 + 0.8 <= B.CAP_Z[1] and 6 + 0.45 <= B.CAP_HALF_X)
     tm.export(os.path.join(out, "lga3647_cpu_model.stl"))
     sys.exit(0 if ok else 1)

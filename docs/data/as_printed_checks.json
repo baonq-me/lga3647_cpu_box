@@ -1,0 +1,120 @@
+{
+ "gpu_assembly_test": {
+  "mesh": "lid from the STL, 42,796 elements (fea_mesh_stl.py lid coarse 4 2)",
+  "isotropic_vs_scikit_fem": 1.43e-15,
+  "per_point_path_isotropic_vs_isotropic_assembly": 4.3e-16,
+  "direction_dependent_constant_vs_scikit_fem": 1.34e-15,
+  "direction_dependent_varying_vs_scikit_fem_higher_order_rule": 0.000953,
+  "mass_matrix_total_vs_element_volumes": [
+   81644.9914,
+   81644.9914
+  ],
+  "source": "src/test_gpu_assembly.py MESH compare, run 2026-11-26 on an RTX A3000"
+ },
+ "labelling_fix": "2026-11-27: printed lines are drawn a whole number of 0.1 mm pixels wide. Before the fix this left one-pixel slits between beads and along the outline (4-6% of the cross-section labelled as gap, solid packing ratio above 1). The drawn area is now grown by one pixel; all as-printed runs were repeated.",
+ "note": "Checks of the as-printed model code, independent of the box layout.",
+ "load_test_run_2026_11_27": {
+  "started": "13:50",
+  "finished": {
+   "RTX 4090 (7 cases)": "14:21",
+   "RTX A3000, first (1 case)": "14:13",
+   "RTX A3000, second (2 cases)": "14:40",
+   "Tesla T4 (1 case, finer mesh)": "14:19",
+   "CPU-only machine (second-solver check)": "14:31"
+  },
+  "note": "Wall-clock times of the queues, from their logs. The plan estimated about 31 minutes; the RTX 4090 and the Tesla T4 kept to it, the second RTX A3000 needed 50 minutes for its two cases."
+ },
+ "near_corner_stress": {
+  "note": "Largest value in solid plastic within 1 mm of the corner, and in the shell from 1 to 2 mm away from it, on the standard and the finer mesh (MPa). layer_tension is taken at the place of the largest tension across layers, peak at the place of the largest von Mises stress.",
+  "cases": {
+   "LC4_base_on_end_cpus_on_rails": {
+    "layer_tension": {
+     "baseline": {
+      "within_1mm": 0.28,
+      "from_1_to_2mm": 0.04
+     },
+     "baseline_fine": {
+      "within_1mm": 1.19,
+      "from_1_to_2mm": 0.1
+     }
+    },
+    "peak": {
+     "baseline": {
+      "within_1mm": 0.63,
+      "from_1_to_2mm": 0.43
+     },
+     "baseline_fine": {
+      "within_1mm": 1.58,
+      "from_1_to_2mm": 0.5
+     }
+    }
+   },
+   "LC7_base_divider_lever_10N": {
+    "layer_tension": {
+     "baseline": {
+      "within_1mm": 20.94,
+      "from_1_to_2mm": 13.86
+     },
+     "baseline_fine": {
+      "within_1mm": 23.33,
+      "from_1_to_2mm": 16.16
+     }
+    },
+    "peak": {
+     "baseline": {
+      "within_1mm": 42.78,
+      "from_1_to_2mm": 36.28
+     },
+     "baseline_fine": {
+      "within_1mm": 77.45,
+      "from_1_to_2mm": 36.47
+     }
+    }
+   },
+   "LC8_base_rail_segment_10N": {
+    "layer_tension": {
+     "baseline": {
+      "within_1mm": 25.45,
+      "from_1_to_2mm": 17.11
+     },
+     "baseline_fine": {
+      "within_1mm": 24.84,
+      "from_1_to_2mm": 17.63
+     }
+    },
+    "peak": {
+     "baseline": {
+      "within_1mm": 57.28,
+      "from_1_to_2mm": 47.89
+     },
+     "baseline_fine": {
+      "within_1mm": 102.9,
+      "from_1_to_2mm": 47.76
+     }
+    }
+   },
+   "LC4b_base_on_long_side": {
+    "layer_tension": {
+     "baseline": {
+      "within_1mm": 0.13,
+      "from_1_to_2mm": 0.1
+     },
+     "baseline_fine": {
+      "within_1mm": 0.14,
+      "from_1_to_2mm": 0.11
+     }
+    },
+    "peak": {
+     "baseline": {
+      "within_1mm": 0.28,
+      "from_1_to_2mm": 0.32
+     },
+     "baseline_fine": {
+      "within_1mm": 0.31,
+      "from_1_to_2mm": 0.43
+     }
+    }
+   }
+  }
+ }
+}

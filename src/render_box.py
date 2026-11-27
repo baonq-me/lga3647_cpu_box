@@ -62,6 +62,7 @@ def Tm(R=np.eye(3), t=(0, 0, 0)):
     M = np.eye(4); M[:3, :3] = R; M[:3, 3] = t; return M
 
 
+R_UP = np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]])     # CPU upright in its slot: its long edge (local x) becomes the box's z, its short edge the box's x
 Rx = lambda a: np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), np.cos(a)]])
 Rz = lambda a: np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
 BOX_COL = "#3a4350"
@@ -84,7 +85,7 @@ def scene(fname, pos, focal, up=(0, 0, 1), mode="open", lifted=6, zoom=1.0, size
         p.add_mesh(pvm(LID_M), **box_kw); lifted = None
     for k in range(1, B.N + 1):
         yA = B.Y0 + B.PITCH * (k - 1) + 0.25
-        add_cpu(p, Tm(t=(0, yA, B.ZF + (30 if k == lifted else 0))))
+        add_cpu(p, Tm(R_UP, t=(28.25, yA, B.ZF + 38 + (30 if k == lifted else 0))))
     floor = pv.Plane(center=(40, -20, -0.05), direction=(0, 0, 1), i_size=1400, j_size=1400)
     p.add_mesh(floor, color="#f4f2ee", pbr=True, metallic=0.0, roughness=0.95)
     for posl, inten in (((300, -350, 500), 1.25), ((-400, -200, 350), 0.8), ((100, 400, 300), 0.55), ((0, -100, 600), 0.55)):
@@ -130,7 +131,7 @@ addpv(BASE, BOX_COL, "base")
 addpv(pvm(LID_M.rotate([180, 0, 0]).translate([0, 0, B.Z_TOTAL]).translate([110, 0, 0])), BOX_COL, "lid")
 cols = ["#1d6b3c", "#aeb3ba", "#4d5157", "#e0b040", "#a98a5c"]
 for k in range(1, B.N + 1):
-    M = Tm(t=(0, B.Y0 + B.PITCH * (k - 1) + 0.25, B.ZF + (30 if k == 6 else 0)))
+    M = Tm(R_UP, t=(28.25, B.Y0 + B.PITCH * (k - 1) + 0.25, B.ZF + 38 + (30 if k == 6 else 0)))
     for j, (mesh, kw) in enumerate(PARTS):
         addpv(mesh.copy().transform(M, inplace=False), cols[j], f"cpu{k}_{j}")
 sc.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))   # z-up -> glTF y-up

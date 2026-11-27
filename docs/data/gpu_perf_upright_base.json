@@ -1,0 +1,70 @@
+{
+ "note": "Performance test of 2026-11-27 for the load-test plan: as-printed model of the upright base (STL mesh, 546,094 elements, 4 walls / 5+5 layers / 15% gyroid), whole bottom supported, 2000 conjugate-gradient iterations timed. Script kept outside the repository.",
+ "single": {
+  "rtx4090_alone": {
+   "gpu": "NVIDIA GeForce RTX 4090",
+   "unknowns": 2760954,
+   "nonzeros": 204781500,
+   "material_sampling_s": 51.1,
+   "assembly_s": 2.3,
+   "system_prep_s": 4.7,
+   "upload_s": 2.1,
+   "ms_per_iteration": 3.01,
+   "gpu_pool_gib": 5.2,
+   "model_mass_g": 187.2,
+   "slicer_g": 186.26,
+   "mesh_load_s": 8.0,
+   "cpu_threads_of_machine": 48
+  },
+  "a3000_alone": {
+   "gpu": "NVIDIA RTX A3000 Laptop GPU",
+   "unknowns": 2760954,
+   "nonzeros": 204781500,
+   "material_sampling_s": 50.9,
+   "assembly_s": 7.9,
+   "system_prep_s": 4.8,
+   "upload_s": 2.1,
+   "ms_per_iteration": 20.78,
+   "gpu_pool_gib": 6.0,
+   "model_mass_g": 187.2,
+   "slicer_g": 186.26,
+   "mesh_load_s": 7.9,
+   "cpu_threads_of_machine": 48
+  },
+  "t4_alone": {
+   "gpu": "Tesla T4",
+   "unknowns": 2760954,
+   "nonzeros": 204781500,
+   "material_sampling_s": 139.5,
+   "assembly_s": 10.4,
+   "system_prep_s": 13.1,
+   "upload_s": 3.3,
+   "ms_per_iteration": 15.16,
+   "gpu_pool_gib": 5.6,
+   "model_mass_g": 187.2,
+   "slicer_g": 186.26,
+   "mesh_load_s": 25.9,
+   "cpu_threads_of_machine": 32
+  }
+ },
+ "rtx4090_shared": {
+  "two_at_once_ms_per_iteration": [
+   7.08,
+   7.08
+  ],
+  "three_at_once_ms_per_iteration": [
+   10.15,
+   10.24,
+   10.32
+  ]
+ },
+ "full_case_rtx4090": {
+  "case": "LC3_base_held_one_end",
+  "iterations": 50450,
+  "solve_s": 156,
+  "total_s": 234,
+  "of_which_material_sampling_s": 61,
+  "note": "timing only: this run used a stale STL copy on the server for the labelling, so its stresses are not valid"
+ },
+ "phases": "Per case: load mesh (CPU), read G-code and label the material (CPU, once per machine and mesh, then cached), assemble (GPU), apply supports (CPU, system_prep_s), copy to the card (upload_s), solve (GPU, iterations x ms_per_iteration), stresses (GPU) and writing results (CPU, about 1 s in the full case)."
+}

@@ -1,0 +1,33 @@
+{
+ "closed, 12 CPUs": {
+  "mass_g": 1620.0,
+  "centre_of_gravity_height_mm": 40.8,
+  "tips_over_a_long_edge_at_deg": 40.2,
+  "tips_over_a_short_edge_at_deg": 57.9
+ },
+ "closed, empty": {
+  "mass_g": 276.0,
+  "centre_of_gravity_height_mm": 39.4,
+  "tips_over_a_long_edge_at_deg": 41.1,
+  "tips_over_a_short_edge_at_deg": 58.7
+ },
+ "base only, 12 CPUs": {
+  "mass_g": 1530.3,
+  "centre_of_gravity_height_mm": 39.5,
+  "tips_over_a_long_edge_at_deg": 41.0,
+  "tips_over_a_short_edge_at_deg": 58.7
+ },
+ "base only, empty": {
+  "mass_g": 186.3,
+  "centre_of_gravity_height_mm": 28.4,
+  "tips_over_a_long_edge_at_deg": 50.5,
+  "tips_over_a_short_edge_at_deg": 66.4
+ },
+ "base only, one CPU in an end slot": {
+  "mass_g": 298.3,
+  "centre_of_gravity_height_mm": 33.1,
+  "tips_over_a_long_edge_at_deg": 46.1,
+  "tips_over_a_short_edge_at_deg": 52.9
+ },
+ "note": "Footprint 68.8 x 129.8 mm (the plinth). Uniform-solid centroids of base and lid; printed parts have sparse infill in the floor and lid top, which shifts these by a few millimetres at most."
+}

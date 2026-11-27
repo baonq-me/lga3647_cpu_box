@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGA-3647 box: as-printed simulation plan</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202b;--t2:#4a5868;--t3:#7a8796;--line:#dfe4ea;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s1b:#e4effb;--s2b:#fdeae2;--s3b:#def5ec;--warn:#8a5a00;--warnb:#fff4d6;--solid:#2b3440;--core:#c9d3df}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--ink:#e8edf2;--t2:#b3bfcc;--t3:#8493a3;--line:#2a3542;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s1b:#16304f;--s2b:#44220f;--s3b:#0f3a2b;--warn:#f1c668;--warnb:#3a2e0d;--solid:#aab6c4;--core:#3a4756}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:20px;margin:38px 0 12px;padding-top:6px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:.5em 0}
+.mut{color:var(--t2)}.small{font-size:14px}
+.status{display:inline-block;background:var(--warnb);color:var(--warn);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;margin:8px 0 4px}
+.lead{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--s1);border-radius:10px;padding:14px 18px;margin:16px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .l{font-size:13px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
+.tile .v{font-size:22px;font-weight:700;margin:2px 0}
+.tile .d{font-size:14px;color:var(--t2)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0;counter-reset:f}
+.flow div{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--s1);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--t2);counter-increment:f}
+.flow div b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.flow div b::before{content:counter(f) ". ";color:var(--s1)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+svg{width:100%;height:auto;display:block}
+svg text{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+svg .t2{fill:var(--t2);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--t2);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+ol.steps{list-style:none;margin:14px 0;padding:0;counter-reset:s}
+ol.steps>li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 62px;margin:0 0 10px;counter-increment:s}
+ol.steps>li::before{content:counter(s);position:absolute;left:16px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--s1);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps>li.zero::before{content:"0";background:var(--s2)}
+ol.steps>li.zero{counter-increment:none}
+ol.steps ul{margin:.3em 0 0;padding-left:1.1em}li{margin:.2em 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:1px}
+.new{background:var(--s2b);color:var(--s2)}.gpu{background:var(--s3b);color:var(--s3)}.geo{background:var(--s1b);color:var(--s1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:14px;background:var(--card)}
+.chip.base{border-color:var(--s1);background:var(--s1b);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+td.k{font-weight:600;white-space:nowrap}
+.basis{font-size:12px;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.b1{background:var(--s3b);color:var(--s3)}.b2{background:var(--s1b);color:var(--s1)}.b3{background:var(--warnb);color:var(--warn)}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.dec div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.dec .set{color:var(--s3);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.dec .def{color:var(--t3);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+footer{margin-top:36px;color:var(--t3);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>LGA-3647 box: as-printed simulation plan</h1>
+<p class="mut">Follow-up simulations for the 12-CPU box, run on a model of the part as the printer builds it, plus a study of the print settings.</p>
+<div class="status">Superseded. This plan was written for the earlier layout (CPUs on their long edge) and was not completed: the layout changed to upright CPUs on 2026-11-27. Current plan: lga3647_cpu_box_upright_load_test_plan.html.</div>
+
+<div class="lead">
+<p><b>What changes:</b> every simulation so far treated the box as solid plastic. The follow-up work replaces that with a model built from the sliced G-code, so walls, solid skins and sparse infill are each represented as the printer lays them down.</p>
+<p><b>What it answers:</b> whether one CPU can be levered out without overloading a divider, how the box behaves with 15% infill, in heat, under long-term load and when dropped, and which print settings are worth their print time.</p>
+</div>
+
+<div class="tiles">
+<div class="tile"><div class="l">Baseline print</div><div class="v">Bambu Lab X2D</div><div class="d">PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 5 + 5 solid layers, 15% gyroid</div></div>
+<div class="tile"><div class="l">Simulation steps</div><div class="v">1 + 6</div><div class="d">one foundation step, then six studies</div></div>
+<div class="tile"><div class="l">Setting variants</div><div class="v">about 12</div><div class="d">one setting changed at a time around the baseline</div></div>
+<div class="tile"><div class="l">Existing results</div><div class="v">kept</div><div class="d">solid-model numbers stay as the reference beside each new result</div></div>
+</div>
+
+<h2>1. From solid model to as-printed model</h2>
+<div class="two">
+<div class="panel">
+<h3>Now: solid</h3>
+<svg viewBox="0 0 440 250" role="img" aria-label="Cross-section of the lid corner modelled as solid plastic">
+<rect x="30" y="40" width="380" height="64" fill="var(--solid)"/>
+<rect x="346" y="40" width="64" height="190" fill="var(--solid)"/>
+<text x="30" y="26">Lid top and wall, cross-section</text>
+<text x="40" y="140" class="t2">one material everywhere</text>
+<text x="40" y="158" class="t2">same stiffness in every direction</text>
+<text x="40" y="176" class="t2">simplified shape: no corner radii,</text>
+<text x="40" y="194" class="t2">detent or lettering</text>
+</svg>
+</div>
+<div class="panel">
+<h3>Planned: as printed</h3>
+<svg viewBox="0 0 440 250" role="img" aria-label="Cross-section of the lid corner modelled as walls, skins and infill">
+<text x="30" y="26">Same cross-section, from the G-code</text>
+<rect x="30" y="40" width="380" height="64" fill="var(--core)"/>
+<g stroke="var(--s2)" stroke-width="3" fill="none"><path d="M34 72 Q46 46 58 72 T82 72 T106 72 T130 72 T154 72 T178 72 T202 72 T226 72 T250 72 T274 72 T298 72 T322 72 T346 72"/></g>
+<rect x="30" y="40" width="380" height="18" fill="var(--s1)"/>
+<rect x="30" y="86" width="316" height="18" fill="var(--s1)"/>
+<rect x="346" y="40" width="64" height="190" fill="var(--s3)"/>
+<g stroke="var(--card)" stroke-width="1.5"><line x1="362" y1="40" x2="362" y2="230"/><line x1="378" y1="40" x2="378" y2="230"/><line x1="394" y1="40" x2="394" y2="230"/></g>
+<g stroke="var(--card)" stroke-width="1"><line x1="30" y1="46" x2="346" y2="46"/><line x1="30" y1="52" x2="346" y2="52"/><line x1="30" y1="92" x2="346" y2="92"/><line x1="30" y1="98" x2="346" y2="98"/></g>
+<text x="40" y="140" class="t2">each region has its own material</text>
+<text x="40" y="158" class="t2">weaker across layers than along lines</text>
+<text x="40" y="176" class="t2">meshed from the STL that is printed</text>
+</svg>
+<div class="legend"><span><span class="sw" style="background:var(--s3)"></span>walls</span><span><span class="sw" style="background:var(--s1)"></span>solid top and bottom skins</span><span><span class="sw" style="background:var(--s2)"></span>sparse infill</span></div>
+</div>
+</div>
+<p class="small mut">Schematic, not to scale. With 4 walls the 3.0 mm and 2.4 mm walls and the 1.6 mm dividers print solid; infill appears only inside the lid top, the floor and the plinth ring.</p>
+
+<h3 style="margin-top:22px">How the as-printed model is built</h3>
+<div class="flow">
+<div><b>Slice</b>The real STLs, with the slicer command line. The G-code is the source of truth.</div>
+<div><b>Read toolpaths</b>Label a fine grid: outer wall, inner wall, solid skin, sparse infill, empty.</div>
+<div><b>Mesh the STL</b>The printed shape itself, with radii, detent and the lid lettering.</div>
+<div><b>Assign materials</b>Printed PETG for walls and skins; infill stiffness from a small simulation of the real pattern.</div>
+<div><b>Check mass</b>Model mass must match the slicer's filament mass within a few percent.</div>
+<div><b>Validate</b>Simulate individual printed lines at the lid corner and a divider root, compare.</div>
+</div>
+<p class="small mut">Simulating every printed line of the whole box is the alternative. Estimated at tens of millions of unknowns per run, which may not fit on the RTX 4090, so it is used only for the two local checks.</p>
+
+<h2>2. Steps, in working order</h2>
+<ol class="steps">
+<li class="zero"><h3>As-printed model <span class="tag new">new code</span></h3>
+<ul><li>G-code reader and region labeller.</li><li>Direction-dependent material per element in the GPU assembly, re-verified against the CPU reference.</li><li>Meshing from the STL.</li></ul></li>
+<li><h3>Rerun the six existing load cases <span class="tag gpu">GPU</span></h3>
+<ul><li>Gives the as-printed baseline beside the solid numbers already published.</li></ul></li>
+<li><h3>Single-CPU removal <span class="tag geo">geometry</span> <span class="tag gpu">GPU</span></h3>
+<ul><li>Removal-path sweep: one CPU lifted and tilted, all 11 neighbours seated, zero overlap required.</li><li>Grip space at the CPU ends above the 44 mm side walls.</li><li>Two new load cases: 10 N sideways on a divider top edge, 10 N on a top rail segment.</li></ul></li>
+<li><h3>Print-settings study <span class="tag gpu">GPU</span></h3>
+<ul><li>Each variant is re-sliced, re-labelled and rerun automatically.</li><li>Three load cases per variant: lid with 100 N, base gripped at one end, divider levering.</li><li>Print time and filament mass from the slicer.</li></ul></li>
+<li><h3>Heat</h3>
+<ul><li>Deflections at 40, 50 and 60 °C from PETG stiffness at temperature.</li><li>Thermal fit of CPU and slot from −20 to 60 °C against the 0.8 mm and 0.61 mm clearances.</li></ul></li>
+<li><h3>Creep <span class="tag gpu">GPU</span></h3>
+<ul><li>Lid sag under a 100 N stack after 1 day, 1 month, 1 year, at 23 and 40 °C.</li><li>Variant with the lid resting on the dividers once the 0.2 mm gap closes.</li><li>Estimate of how much the detent relaxes.</li></ul></li>
+<li><h3>Drops <span class="tag gpu">GPU</span> <span class="tag new">new code</span></h3>
+<ul><li>Screening of all orientations with an equivalent static impact force: bottom, long edge, short edge, corner, lid.</li><li>Transient solve with a rigid floor for the worst two or three.</li></ul></li>
+</ol>
+
+<h2>3. Print-settings study: what is varied</h2>
+<p>The highlighted value is the baseline. One setting changes at a time.</p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Values</th></tr>
+<tr><td class="k">Walls</td><td><div class="chips"><span class="chip">2</span><span class="chip">3</span><span class="chip base">4</span></div></td></tr>
+<tr><td class="k">Top / bottom layers</td><td><div class="chips"><span class="chip">3</span><span class="chip base">5</span><span class="chip">7</span></div></td></tr>
+<tr><td class="k">Infill density</td><td><div class="chips"><span class="chip">10%</span><span class="chip base">15%</span><span class="chip">25%</span><span class="chip">40%</span></div></td></tr>
+<tr><td class="k">Layer height</td><td><div class="chips"><span class="chip">0.16 mm</span><span class="chip base">0.20 mm</span><span class="chip">0.28 mm</span></div></td></tr>
+<tr><td class="k">Extra variant</td><td>The project file now in the repository: 2 walls, 5 top / 3 bottom layers, 15% grid infill.</td></tr>
+</table></div>
+<p class="small mut">Output: one table of setting → lid sag, safety factor, print time, filament mass, and a recommended set with the reason for each value.</p>
+
+<h2>4. Suggested print settings before the study</h2>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Suggested</th><th>Why</th><th>Basis</th></tr>
+<tr><td class="k">Walls</td><td>4</td><td>Walls and dividers print solid, with no infill inside them.</td><td><span class="basis b1">study confirms</span></td></tr>
+<tr><td class="k">Top / bottom layers</td><td>5 / 5 (1.0 mm)</td><td>Lid top and floor carry load by bending; the skins do most of that work.</td><td><span class="basis b1">study confirms</span></td></tr>
+<tr><td class="k">Infill</td><td>15% gyroid</td><td>Fills only the lid top, floor and plinth cores. Gyroid has no crossing lines.</td><td><span class="basis b1">study confirms</span></td></tr>
+<tr><td class="k">Layer height</td><td>0.20 mm</td><td>Balance of time and layer bonding; 0.16 mm if the bond matters more than time.</td><td><span class="basis b1">study confirms</span></td></tr>
+<tr><td class="k">Wall generator</td><td>Arachne</td><td>Fills the 1.6 mm dividers without gaps between perimeters.</td><td><span class="basis b2">slicer behaviour</span></td></tr>
+<tr><td class="k">Nozzle temperature</td><td>Upper half of the filament's range</td><td>Hotter PETG bonds better between layers; layer bond is the weaker strength (16.4 against 39 MPa).</td><td><span class="basis b2">data sheets</span></td></tr>
+<tr><td class="k">Part cooling</td><td>Low to moderate</td><td>Too much cooling weakens the layer bond.</td><td><span class="basis b2">data sheets</span></td></tr>
+<tr><td class="k">Bed</td><td>70–80 °C, textured PEI</td><td>Bambu's range for PETG on that plate.</td><td><span class="basis b2">data sheets</span></td></tr>
+<tr><td class="k">Supports</td><td>Off</td><td>Both parts slice without them.</td><td><span class="basis b2">slicer output</span></td></tr>
+<tr><td class="k">Brim</td><td>Off for the base, optional on the lid</td><td>The lid's thin rim is more likely to lift at the corners.</td><td><span class="basis b3">needs a test print</span></td></tr>
+<tr><td class="k">First-layer compensation</td><td>On, tuned</td><td>The lid has 0.3 mm clearance to the base; a flared first layer can make it bind.</td><td><span class="basis b3">needs a test print</span></td></tr>
+<tr><td class="k">Orientation</td><td>Base upright, lid top-down</td><td>As exported.</td><td><span class="basis b2">design</span></td></tr>
+<tr><td class="k">Filament</td><td>Dry; ESD-safe PETG for long-term storage</td><td>Wet PETG bonds worse; plain PETG is an insulator.</td><td><span class="basis b2">general practice</span></td></tr>
+</table></div>
+
+<h2>5. Decisions</h2>
+<div class="dec">
+<div><div class="set">Decided</div><h3>Baseline print</h3><p class="small">X2D, 4 walls, 5 + 5 layers, 15% gyroid, 0.20 mm. The current project file runs as a variant.</p></div>
+<div><div class="def">Default, change if wanted</div><h3>Drop height</h3><p class="small">0.75 m and 1.0 m, box fully loaded (about 1.6 kg).</p></div>
+<div><div class="def">Default, change if wanted</div><h3>Heat and creep range</h3><p class="small">Up to 60 °C; up to one year under a 100 N stack.</p></div>
+<div><div class="def">Default, change if wanted</div><h3>Drop depth</h3><p class="small">Screening of all orientations, then the transient solve for the worst two or three.</p></div>
+</div>
+
+<h2>6. What each step delivers</h2>
+<ul>
+<li>A script in <code>src/</code>, results in <code>docs/data/</code>, pictures with load arrows, and a section in <code>docs/</code>.</li>
+<li>Each new number shown next to the solid-model number it replaces.</li>
+<li>An updated "Limits" list in the README.</li>
+</ul>
+
+<h2>7. What this still does not cover</h2>
+<ul>
+<li><b>Bond quality</b> between lines and layers comes from data sheets, not from a specific printer and filament.</li>
+<li><b>Print defects</b> such as under-extrusion, warping and wet filament are not modelled.</li>
+<li><b>Creep data</b> for printed PETG is sparse; results will be given as a range.</li>
+<li><b>Drops:</b> the material model is linear, so stress above yield is reported as "exceeds yield here", not as a fracture prediction. Whether the lid pops off on impact gets a hand estimate only.</li>
+<li><b>No physical test.</b> A printed part remains the only check of fit, the detent and how removal feels.</li>
+</ul>
+
+<footer>Plan prepared 2026-11-26 for the lga3647_cpu_box project; status line updated 2026-11-27. Static page, no scripts.</footer>
+</main>
+</body>
+</html>

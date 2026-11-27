@@ -2,7 +2,8 @@
 
 CPU numbers come from Intel's package mechanical drawings (TMSDG 616776,
 Appendix B). Run:  python src/make_lga3647_box.py   -> two STLs in models/ + checks.
-Axes: x = CPU long edge, y = stacking direction, z = up. Units: mm.
+The CPUs stand upright on a short edge: x = CPU short edge (56.5 mm), y = stacking direction,
+z = up = CPU long edge (76 mm). Units: mm.
 """
 import numpy as np, trimesh
 from functools import reduce
@@ -16,24 +17,26 @@ from matplotlib.font_manager import FontProperties
 CPU_L, CPU_W = 76.0 + 0.07, 56.5 + 0.07      # substrate, max
 CPU_T_MAX, CPU_T_MIN = 5.525 + 0.269, 5.525 - 0.269   # lands -> IHS top
 LSC = 1.219                                   # land-side components, max
-CAP_HALF_X, CAP_Z = 15.0, (18.0, 38.5)        # LSC zone = socket centre cavity (~|x|<14.2, z 19-37.5) + margin
+CPU_X, CPU_Z = CPU_W, CPU_L                   # across the slot / standing height: the CPU stands on a short edge
+CAP_HALF_X, CAP_Z = 10.25, (23.0, 53.0)       # LSC zone = socket centre cavity (28.4 x 18.5 mm, centred on the package) + margin
 
 # ---- box parameters --------------------------------------------------------
 N = 12
 FLOOR = 3.0
-SLOT_L = CPU_L + 0.8          # 76.87 slot length (x)
+SLOT_L = CPU_X + 0.8          # 57.37 slot length (x)
 GAP = 6.4                     # IHS-side face -> land-side rails
 RAIL = 2.0                    # rail stand-off, keeps lands/caps off the wall
 PLATE = 1.6                   # divider thickness
 PITCH = GAP + RAIL + PLATE    # 10.0
 WALL = 3.0
-H_SIDE = 44.0                 # x-side walls (lower: CPU ends stay grippable)
-H_PLATE = 56.8                # dividers and y-end walls, above floor
+H_SIDE = 60.0                 # x-side walls (lower: the upper CPU edges stay grippable)
+H_PLATE = 76.3                # dividers and y-end walls, above floor (0.23 mm above the tallest CPU)
+PLATE_UP = 21.0               # half-width of the dividers above the side walls
 RAIL_BOT_H = 1.5              # land-side contact only within 1.5 mm of an edge
-SEG_X = (21.0, 29.0)          # top rail segments, |x| range
+SEG_X = (12.5, 19.5)          # top rail segments, |x| range
 # relief over the land-side components: window through each divider, pocket in the end wall
-WIN = [(-16, 16), (16, 16), (16, 44), (8, 52), (-8, 52), (-16, 44)]   # (x, z above floor), 45 deg roof
-SEG_Z0 = 55.0
+WIN = [(-11.25, 21), (11.25, 21), (11.25, 58.5), (0, 69.75), (-11.25, 58.5)]   # (x, z above floor): 45 deg roof to a point, no bridge (shoulder 58 is the lowest that clears a tilted CPU's components)
+SEG_Z0 = 74.5
 LID_CLR, LID_WALL, LID_TOP = 0.3, 2.4, 3.6      # top 3.6: FEA showed the lid top plate is the weakest member
 SHOULDER = 22.0               # plinth height = natural grip of the base
 CEIL_GAP = 0.2
@@ -112,9 +115,10 @@ def make_base(engrave=True, detent=True):    # engrave is unused: the base carri
         body -= box(xa, xb, -hy, hy, ZF + H_SIDE, Z_TOP_BASE + 1)
     add = []
     e = 0.2             # overlap into walls/floor for clean unions
-    plate_prof = [(-hx - e, -e), (hx + e, -e), (hx + e, H_SIDE), (33, H_SIDE), (31, H_SIDE + 2),
-                  (31, H_PLATE - 1.5), (29.5, H_PLATE), (-29.5, H_PLATE), (-31, H_PLATE - 1.5),
-                  (-31, H_SIDE + 2), (-33, H_SIDE), (-hx - e, H_SIDE)]
+    u = PLATE_UP
+    plate_prof = [(-hx - e, -e), (hx + e, -e), (hx + e, H_SIDE), (u + 2, H_SIDE), (u, H_SIDE + 2),
+                  (u, H_PLATE - 1.5), (u - 1.5, H_PLATE), (-u + 1.5, H_PLATE), (-u, H_PLATE - 1.5),
+                  (-u, H_SIDE + 2), (-u - 2, H_SIDE), (-hx - e, H_SIDE)]
     plate_prof = [(x, z + ZF) for x, z in plate_prof]
     for k in range(1, N + 1):
         yB = Y0 + PITCH * (k - 1) + GAP + RAIL        # land-side wall of slot k
@@ -171,7 +175,7 @@ def cpu(k, toward_lands, dz=0.0, t=CPU_T_MAX, shrink=0.02, dx=0.0):
     return _cpu(y, dz, t, shrink).translate([dx, 0, 0])
 
 def _cpu(y, dz, t, shrink):
-    body = box(-CPU_L / 2 + shrink, CPU_L / 2 - shrink, y + shrink, y + t - shrink, ZF + dz + shrink, ZF + dz + CPU_W)
+    body = box(-CPU_X / 2 + shrink, CPU_X / 2 - shrink, y + shrink, y + t - shrink, ZF + dz + shrink, ZF + dz + CPU_Z)
     caps = box(-CAP_HALF_X, CAP_HALF_X, y + t - shrink, y + t + LSC, ZF + dz + CAP_Z[0], ZF + dz + CAP_Z[1])
     return body + caps
 
@@ -185,7 +189,7 @@ def caps_tilted(k, dz, frac=0.97):
         return None, None
     ang = np.degrees(np.arctan(RAIL / arm)) * frac
     caps = box(-CAP_HALF_X, CAP_HALF_X, yl, yl + LSC, ZF + dz + CAP_Z[0], ZF + dz + CAP_Z[1])
-    body = box(-CPU_L / 2 + .02, CPU_L / 2 - .02, yl - CPU_T_MIN, yl - .02, ZF + dz + .02, ZF + dz + CPU_W)
+    body = box(-CPU_X / 2 + .02, CPU_X / 2 - .02, yl - CPU_T_MIN, yl - .02, ZF + dz + .02, ZF + dz + CPU_Z)
     f = lambda m: m.translate([0, -yl, -zp]).rotate([ang, 0, 0]).translate([0, yl, zp])
     return f(caps), f(body)
 
@@ -207,28 +211,28 @@ if __name__ == "__main__":
     worst = 0.0
     for k in range(1, N + 1):
         for side in (False, True):
-            for dz in np.arange(0, 62, 1.0):          # seated + whole insertion path
+            for dz in np.arange(0, H_PLATE + 6, 1.0):          # seated + whole insertion path
                 worst = max(worst, (base ^ cpu(k, side, dz)).volume())
     check("CPU vs base, all slots, both sides, full insertion sweep", worst < 1e-6, f"max overlap {worst:.6f} mm3")
-    hop = Z_CEIL - ZF - (CPU_W - 0.14)
+    hop = Z_CEIL - ZF - (CPU_Z - 0.14)
     worst = max((lid ^ cpu(k, s, dz)).volume() + (base ^ cpu(k, s, dz)).volume()
-                for k in range(1, N + 1) for s in (False, True) for dz in (0.0, Z_CEIL - ZF - CPU_W - 0.02))
+                for k in range(1, N + 1) for s in (False, True) for dz in (0.0, Z_CEIL - ZF - CPU_Z - 0.02))
     check("CPU vs closed lid + base, seated and lifted to the ceiling", worst < 1e-6, f"max overlap {worst:.6f} mm3")
     check("lid vs base when closed", (lid ^ base).volume() < 0.5 * 2 * DET_LEN, f"{(lid ^ base).volume():.3f} mm3 (detent only)")
     b0, l0 = make_base(False), make_lid(False)
     nodet = (l0 ^ b0).volume()
     strict = (lid ^ make_base(False, detent=False)).volume()
     check("lid vs base without the detent ridges (fillets, chamfers, gussets)", strict < 1e-6, f"{strict:.6f} mm3")
-    slop = (SLOT_L - CPU_L) / 2 - 0.02
+    slop = (SLOT_L - CPU_X) / 2 - 0.02
     worst = max((lid ^ cpu(k, s, dz, dx=d)).volume() + (base ^ cpu(k, s, dz, dx=d)).volume()
-                for k in range(1, N + 1) for s in (False, True) for d in (-slop, slop) for dz in (0.0, Z_CEIL - ZF - CPU_W - 0.02))
+                for k in range(1, N + 1) for s in (False, True) for d in (-slop, slop) for dz in (0.0, Z_CEIL - ZF - CPU_Z - 0.02))
     check("CPU pushed to either slot end vs lid + base, seated and lifted", worst < 1e-6, f"max overlap {worst:.6f} mm3")
     print(f"      detent interference volume {nodet:.3f} mm3")
     print(f"      vertical play closed: {hop:.2f} mm (< bottom rail {RAIL_BOT_H} mm)")
     check("caps clear the land-side wall when seated (bottom edge behind rail)", RAIL - LSC >= 0.7, f"margin {RAIL - LSC:.2f} mm")
     wc = wn = wb = 0.0
     for k in range(1, N + 1):
-        for dz in np.arange(1.5, 52, 0.5):
+        for dz in np.arange(1.5, H_PLATE - 4.8, 0.5):
             caps, body = caps_tilted(k, dz)
             if caps is None: continue
             wc = max(wc, (base ^ caps).volume()); wb = max(wb, (base ^ body).volume())

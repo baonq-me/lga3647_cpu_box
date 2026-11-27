@@ -27,8 +27,9 @@ def draw(ax, g, flipz, **kw):
         ax.add_patch(PathPatch(Path(v, c), **kw))
 ymid = B.Y0 + B.GAP / 2                       # through the first slot (no divider)
 fig, axs = plt.subplots(1, 3, figsize=(14, 4.8), dpi=140)
-views = [("Lid ceiling corner (section across the box)", "xz", (33, 45), (53, 64.5)), ("Plinth step (same section)", "xz", (36, 45.5), (18, 27)),
-         ("Divider-to-side-wall joint (plan view, 30 mm above the floor)", "xy", (31, 42), (B.Y0 + B.GAP - 3, B.Y0 + B.GAP + 8))]
+ox, hx = B.OUT_X / 2, B.IN_X / 2
+views = [("Lid ceiling corner (section across the box)", "xz", (ox - 11.1, ox + 0.9), (B.Z_TOTAL - 10.6, B.Z_TOTAL + 0.9)), ("Plinth step (same section)", "xz", (ox - 8.1, ox + 1.4), (B.SHOULDER - 4, B.SHOULDER + 5)),
+         ("Divider-to-side-wall joint (plan view, 30 mm above the floor)", "xy", (hx - 7.4, hx + 3.6), (B.Y0 + B.GAP - 3, B.Y0 + B.GAP + 8))]
 for ax, (title, kind, xl, yl) in zip(axs, views):
     for (mb, ma), col in ((( before[0], after[0]), "#f2a23a"), ((before[1], after[1]), "#4a90d9")):
         f = (lambda m: sec_xz(m, ymid)) if kind == "xz" else (lambda m: sec_xy(m, B.ZF + 30))

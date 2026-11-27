@@ -38,7 +38,8 @@ if part == "base":
             cut.append(prism([(-ux - 1, s * (uy - c), Zt), (-ux - 1, s * (uy + .5), Zt - c - .5), (-ux - 1, s * (uy + .5), Zt)], (2 * ux + 2, 0, 0)))
     shell, _ = occ.cut(occ.fuse([body[0]], [body[1]])[0], cut)
     HS, HP = B.H_SIDE, B.H_PLATE
-    prof = [(-hx, 0), (hx, 0), (hx, HS), (33, HS), (31, HS + 2), (31, HP - 1.5), (29.5, HP), (-29.5, HP), (-31, HP - 1.5), (-31, HS + 2), (-33, HS), (-hx, HS)]
+    u = B.PLATE_UP
+    prof = [(-hx, 0), (hx, 0), (hx, HS), (u + 2, HS), (u, HS + 2), (u, HP - 1.5), (u - 1.5, HP), (-u + 1.5, HP), (-u, HP - 1.5), (-u, HS + 2), (-u - 2, HS), (-hx, HS)]
     for k in range(1, B.N + 1):
         yB = B.Y0 + B.PITCH * (k - 1) + B.GAP + B.RAIL
         if k < B.N: add.append(prism([(x, yB, z + ZF) for x, z in prof], (0, B.PLATE, 0)))
