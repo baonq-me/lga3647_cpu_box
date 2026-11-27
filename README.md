@@ -59,10 +59,14 @@ The outer footprint and the slots are unchanged; the box is 0.6 mm taller.
 
 The stiffness matrix is assembled on the GPU with CuPy ([`src/gpu_assembly.py`](src/gpu_assembly.py)) and the system is solved on the same GPU with Jacobi-preconditioned conjugate gradients ([`src/fea_solve.py`](src/fea_solve.py)).
 
-| | 40 CPU cores (2 × Xeon Gold 6230) | 24 CPU cores (Threadripper PRO 5965WX) | RTX 4090 |
-|---|---|---|---|
-| Lid matrix, 3.4 million unknowns | 351 s | 243 s | 2.2–2.3 s |
-| Base matrix, 2.7 million unknowns | 324 s | 161 s | 1.7 s |
+| Matrix assembly | Lid, 3.4 million unknowns | Base, 2.7 million unknowns |
+|---|---|---|
+| 40 CPU cores (2 × Xeon Gold 6230) | 351 s | 324 s |
+| 24 CPU cores (Threadripper PRO 5965WX) | 243 s | 161 s |
+| 56 CPU cores (Arm Neoverse-N1, 64-core machine) | 134 s | 99 s |
+| 1 × RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s |
+| 1 × Tesla T4 | 8.8 s | 6.1 s |
+| RTX 4090 | 2.2–2.3 s | 1.7 s |
 
 On a 22,920-element mesh the GPU matrix differs from the scikit-fem CPU matrix by 1e-15 relative. All 12 runs (6 cases × 2 shapes) took 1081 s on one RTX 4090, two at a time. Solver logs for the 12 runs are in [`docs/data/solver_logs/`](docs/data/solver_logs/).
 

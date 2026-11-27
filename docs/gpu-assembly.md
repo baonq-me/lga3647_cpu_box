@@ -30,14 +30,19 @@ Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 
 ## Measurements
 
-| Matrix | Unknowns | Non-zeros | scikit-fem, 40 processes on 2 × Xeon Gold 6230 | scikit-fem, 24 processes on Threadripper PRO 5965WX | CuPy on RTX 4090 |
-|---|---|---|---|---|---|
-| Lid | 3.4 million | 264 million | 351 s | 243 s | 2.2–2.3 s |
-| Base | 2.7 million | 200 million | 324 s | 161 s | 1.7 s |
+| Machine | Lid matrix (3.4 million unknowns, 264 million non-zeros) | Base matrix (2.7 million unknowns, 200 million non-zeros) |
+|---|---|---|
+| scikit-fem, 40 processes on 2 × Xeon Gold 6230 | 351 s | 324 s |
+| scikit-fem, 24 processes on Threadripper PRO 5965WX | 243 s | 161 s |
+| scikit-fem, 56 processes on a 64-core Arm Neoverse-N1 machine | 134 s | 99 s |
+| CuPy on one RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s |
+| CuPy on one Tesla T4 | 8.8 s | 6.1 s |
+| CuPy on RTX 4090 | 2.2–2.3 s | 1.7 s |
 
 - CPU times are from [`src/cpu_assembly.py`](../src/cpu_assembly.py), one process per physical core, and include loading the mesh, which is single-threaded.
 - The 5965WX (24 cores, one socket) was measured on the final meshes: lid 712,564 elements, base 520,697 elements. The Xeon times are from an earlier mesh of the same shapes; its lid had 713,281 elements.
-- GPU times are the assembly itself; copying the matrix back to host memory adds 0.3–0.6 s. The CuPy memory pool peaked at 5.7–7.8 GiB.
+- The Neoverse-N1, RTX A3000 and Tesla T4 rows were measured on 2026-11-27 on the same two meshes as the 5965WX and RTX 4090 rows (lid 712,564 elements, base 520,697 elements). The Neoverse-N1 run used 56 of the machine's 64 cores and peaked at 44 GB of memory.
+- GPU times are the assembly itself; copying the matrix back to host memory adds 0.3–0.6 s on the RTX 4090 and RTX A3000 and 1.3–1.7 s on the Tesla T4. The CuPy memory pool peaked at 5.7–7.8 GiB.
 - On the final lid mesh the RTX 4090 is about 110 times faster than the 5965WX (243 s against 2.2 s), and on the base mesh about 95 times (161 s against 1.7 s).
 
 From the solver logs of the final runs ([`data/solver_logs/`](data/solver_logs/)):
@@ -45,6 +50,17 @@ From the solver logs of the final runs ([`data/solver_logs/`](data/solver_logs/)
 ```
 GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.2s on GPU + 0.5s copy back; GPU memory pool 7.1 GiB
 GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.7s on GPU + 0.3s copy back; GPU memory pool 5.7 GiB
+```
+
+Assembly lines of the added machines:
+
+```
+assembled (3351420, 3351420) nnz 263355079 on 56 processes in 134s          (Neoverse-N1, lid)
+assembled (2652351, 2652351) nnz 198950215 on 56 processes in 99s           (Neoverse-N1, base)
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 9.4s on GPU + 0.4s copy back; GPU memory pool 6.8 GiB     (RTX A3000)
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 6.4s on GPU + 0.3s copy back; GPU memory pool 5.7 GiB     (RTX A3000)
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 8.8s on GPU + 1.7s copy back; GPU memory pool 7.2 GiB     (Tesla T4)
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 6.1s on GPU + 1.3s copy back; GPU memory pool 5.7 GiB     (Tesla T4)
 ```
 
 With assembly on the GPU, one load case takes 129–262 s when two run at once on the card, and all 12 cases took 1081 s.
