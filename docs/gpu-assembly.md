@@ -30,14 +30,16 @@ Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 
 ## Measurements
 
-| Machine | Lid matrix (3.4 million unknowns, 264 million non-zeros) | Base matrix (2.7 million unknowns, 200 million non-zeros) |
-|---|---|---|
-| scikit-fem, 40 processes on 2 × Xeon Gold 6230 | 351 s | 324 s |
-| scikit-fem, 24 processes on Threadripper PRO 5965WX | 243 s | 161 s |
-| scikit-fem, 56 processes on a 64-core Arm Neoverse-N1 machine | 134 s | 99 s |
-| CuPy on one RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s |
-| CuPy on one Tesla T4 | 8.8 s | 6.1 s |
-| CuPy on RTX 4090 | 2.2–2.3 s | 1.7 s |
+| Machine | Lid matrix (3.4 million unknowns, 264 million non-zeros) | Base matrix (2.7 million unknowns, 200 million non-zeros) | Peak GPU memory (lid / base) | Peak system RAM (lid / base) |
+|---|---|---|---|---|
+| scikit-fem, 40 processes on 2 × Xeon Gold 6230 | 351 s | 324 s | – | not measured |
+| scikit-fem, 24 processes on Threadripper PRO 5965WX | 243 s | 161 s | – | 31 / 19 GiB |
+| scikit-fem, 56 processes on a 64-core Arm Neoverse-N1 machine | 134 s | 99 s | – | 44 GB (whole run) |
+| CuPy on one RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB |
+| CuPy on one Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB |
+| CuPy on RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB | 11.2 / 8.4 GiB |
+
+Peak GPU memory is what nvidia-smi reported for the process, CUDA context and CuPy's cached memory pool included (the pool alone peaked at 5.5–7.9 GiB); it varies by 1–2 GiB between runs. Peak system RAM is the resident memory of the process for the GPU rows, and the rise in used system memory during assembly for the CPU rows (all processes together). The RTX 4090 row was rerun on 2026-11-27.
 
 - CPU times are from [`src/cpu_assembly.py`](../src/cpu_assembly.py), one process per physical core, and include loading the mesh, which is single-threaded.
 - The 5965WX (24 cores, one socket) was measured on the final meshes: lid 712,564 elements, base 520,697 elements. The Xeon times are from an earlier mesh of the same shapes; its lid had 713,281 elements.
@@ -61,6 +63,13 @@ GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 9.4s on GPU + 0.4s copy 
 GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 6.4s on GPU + 0.3s copy back; GPU memory pool 5.7 GiB     (RTX A3000)
 GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 8.8s on GPU + 1.7s copy back; GPU memory pool 7.2 GiB     (Tesla T4)
 GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 6.1s on GPU + 1.3s copy back; GPU memory pool 5.7 GiB     (Tesla T4)
+```
+
+Memory rerun of the 5965WX, 2026-11-27. The base took 246 s in this run against 161 s before; the cause was not looked into, and the table keeps the earlier times:
+
+```
+lid: assembled (3351420, 3351420) nnz 263293869 on 24 processes in 243s | peak system RAM increase 31.3 GiB
+base: assembled (2652351, 2652351) nnz 198569051 on 24 processes in 246s | peak system RAM increase 19.1 GiB
 ```
 
 With assembly on the GPU, one load case takes 129–262 s when two run at once on the card, and all 12 cases took 1081 s.
