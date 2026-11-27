@@ -11,10 +11,10 @@ Nothing in this repository has been printed or load-tested. All strength numbers
 | | |
 |---|---|
 | Capacity | 12 CPUs, standing upright on a short edge (76 mm tall), 10.0 mm pitch |
-| Closed size | 68.8 × 129.8 × 83.1 mm (0.74 L) |
-| Base | 68.8 × 129.8 × 79.3 mm, 175.6 cm³ |
-| Lid | 68.8 × 129.8 × 61.1 mm, 83.7 cm³ |
-| Floor and walls | 3.0 mm; dividers 1.6 mm; lid top 3.6 mm |
+| Closed size | 66.4 × 127.4 × 82.1 mm (0.69 L) |
+| Base | 66.4 × 127.4 × 78.3 mm, 136.9 cm³ |
+| Lid | 66.4 × 127.4 × 60.1 mm, 79.1 cm³ |
+| Floor and walls | floor 2.0 mm, walls 1.8 mm; dividers 1.6 mm; lid top 3.6 mm |
 | Bottom | flat |
 | Supports needed | none (sliced with supports off) |
 
@@ -24,27 +24,27 @@ CPU dimensions are taken from Intel's package mechanical drawing (TMSDG 616776):
 
 ## Simulation
 
-> **Layout changed on 2026-11-27.** The CPUs now stand upright on a short edge (56.5 mm across the slot, 76 mm tall); before, they stood on a long edge. Geometry, STLs, renders and print figures are for the upright layout. The base of the upright layout has been load-tested as printed (next section). The solid-plastic tables, their stress pictures and the HTML report further down are for the earlier layout (closed size 88.3 × 129.8 × 63.6 mm) and were not rerun; the upright lid has not been simulated.
+> **Layout changed on 2026-11-27.** The CPUs now stand upright on a short edge (56.5 mm across the slot, 76 mm tall); before, they stood on a long edge. Geometry, STLs, renders and print figures are for the upright layout. The base of the upright layout has been load-tested as printed (next section), with 3.0 mm walls and again, together with two other variants, with the thinner walls of 2026-11-28. The solid-plastic tables, their stress pictures and the HTML report further down are for the earlier layout (closed size 88.3 × 129.8 × 63.6 mm) and were not rerun; the upright lid has not been simulated.
 
 ### Upright layout: load test of the printed base
 
-The base of the upright layout was tested as it will be printed: walls, solid skins and sparse infill are read from the sliced G-code (Bambu Lab X2D, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers) on a mesh of the STL. The lid was not tested.
+On 2026-11-28 the floor went from 3.0 to 2.0 mm and the walls from 3.0 to 1.8 mm, the lightest of three thinner variants that were load-tested as printed (see below): **241 g of filament for base and lid instead of 276 g (35 g, 13% less)**. The base was tested as it will be printed: walls, solid skins and sparse infill are read from the sliced G-code (Bambu Lab X2D, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers) on a mesh of the STL. The lid was not tested.
 
-| Case | Peak stress (MPa) | Tension across layers (MPa) | Deflection (mm) | Safety factor | Safety factor, finer mesh |
-|---|---|---|---|---|---|
-| Base on a table, 12 CPUs | 0.003 | 0.001 | 0.000 | 12,921× | not run |
-| Bridged at both short ends | 0.087 | 0.037 | 0.002 | 434× | not run |
-| Held by one short end | 0.742 | 0.299 | 0.029 | 52.6× | 42.3× |
-| Standing on its end | 0.707 | 0.337 | 0.078 | 36.0× | 9.84× |
-| Lying on its long side | 0.283 | 0.126 | 0.007 | 130× | 115× |
+| Case | Peak stress (MPa) | Tension across layers (MPa) | Deflection (mm) | Safety factor at the peak | Same, finer mesh | Safety factor 1–2 mm from the peak (both meshes) |
+|---|---|---|---|---|---|---|
+| Base on a table, 12 CPUs | 0.001 | 0.001 | 0.000 | 27,291× | not run | 35,455× |
+| Bridged at both short ends | 0.111 | 0.041 | 0.003 | 350× | not run | 472× |
+| Held by one short end | 0.716 | 0.344 | 0.032 | 47.7× | 39.2× | 51.3× |
+| Standing on its end | 0.629 | 0.323 | 0.081 | 50.8× | 40.8× | 67.7× |
+| Lying on its long side | 0.243 | 0.130 | 0.007 | 126× | 120× | 166× |
 
-- Carrying 12 CPUs, the lowest safety factor is 9.84× (standing on its end, finer mesh). That value sits at a sharp inside corner and still depends on the mesh; 1 to 2 mm away both meshes agree on a stress several times lower.
-- Levering a CPU against a divider is the weak point. 10 N sideways on the top edge of a divider moves the edge 5.5 mm. Going by the stress 1 to 2 mm away from the corners, where both meshes agree, a strength limit is reached at about 10 N (8 N when the load sits on one rail segment); going by the value right at the corner, at about 7 N (6 N). These are linear results for a thin plate and rank shapes; they are not failure loads. A CPU weighs 1.1 N.
+- Carrying 12 CPUs, the lowest safety factor is 51.3× where both meshes agree (held by one end, at the plinth shoulder) and 39.2× at the sharpest corner value; the box with 3.0 mm walls had 50.0×. Thinner walls change these little: the highest stresses sit in the plinth shoulder and where a divider meets the top of the side wall, not in the walls.
+- Levering a CPU against a divider is the weak point. 10 N sideways on the top edge of a divider moves the edge 5.7 mm. A strength limit is reached at about 10 N going by the stress 1 to 2 mm from the corner (9 N when the load sits on one rail segment), at about 8 N (7 N) going by the corner value; with 3.0 mm walls it was 10 N (8 N). The difference is within the mesh dependence. These are linear results for a thin plate and rank shapes; they are not failure loads. A CPU weighs 1.1 N.
 - The loaded, closed box tips over a long edge at a tilt of 40° (geometry only).
 
-Method, checks and all numbers: [docs/as-printed-simulation.md](docs/as-printed-simulation.md). An interactive 3D model in which a CPU can be taken out and put back with the mouse: [docs/lga3647_cpu_box_interactive_3d.html](docs/lga3647_cpu_box_interactive_3d.html) (download and open in a browser).
+Comparison of the variants, method and checks: [docs/lga3647_cpu_box_thinner_walls_report.html](docs/lga3647_cpu_box_thinner_walls_report.html) (static page), data in [`docs/data/thinner_walls_comparison.json`](docs/data/thinner_walls_comparison.json). The full load test of the base with 3.0 mm walls: [docs/as-printed-simulation.md](docs/as-printed-simulation.md). An interactive 3D model in which a CPU can be taken out and put back with the mouse: [docs/lga3647_cpu_box_interactive_3d.html](docs/lga3647_cpu_box_interactive_3d.html) (download and open in a browser).
 
-![Divider levered sideways](docs/images/stress_printed/LC7_base_divider_lever_10N.png)
+![Divider levered sideways](docs/images/stress_printed_thin_walls/LC7_base_divider_lever_10N.png)
 
 ### Earlier layout: solid-plastic results
 
@@ -110,12 +110,12 @@ Slicer results for PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15% infill, no 
 
 | Printer and slicer | Part | Time | Filament | Layers |
 |---|---|---|---|---|
-| Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 5 h 32 m | 186 g | 397 |
-| Bambu Lab X2D, Bambu Studio 2.9.1 | Lid | 2 h 11 m | 90 g | 305 |
+| Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 4 h 46 m | 156 g | 392 |
+| Bambu Lab X2D, Bambu Studio 2.9.1 | Lid | 2 h 5 m | 85 g | 300 |
 | Creality Ender-3 V3 SE, Creality Print (earlier layout, not re-sliced) | Base | 10 h 51 m | 174 g | 299 |
 | Creality Ender-3 V3 SE, Creality Print (earlier layout, not re-sliced) | Lid | 3 h 34 m | 75 g | 208 |
 
-[`models/lga3647_cpu_box.3mf`](models/lga3647_cpu_box.3mf) is a Bambu Studio 2.9.1 project for the X2D that still holds the base of the earlier layout (the lid is not in it), Generic PETG, stock process settings (2 walls, 15% grid infill). The X2D rows above were sliced with [`src/slice_print_variants.py`](src/slice_print_variants.py) (4 walls, 5 + 5 solid layers, 15% gyroid infill); see [docs/printing.md](docs/printing.md).
+[`models/lga3647_cpu_box.3mf`](models/lga3647_cpu_box.3mf) is a Bambu Studio 2.9.1 project for the X2D with the base (the lid is not in it), Generic PETG, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers. The X2D rows above were sliced with [`src/slice_print_variants.py`](src/slice_print_variants.py) (4 walls, 5 + 5 solid layers, 15% gyroid infill); see [docs/printing.md](docs/printing.md).
 
 ## Repository layout
 
@@ -130,6 +130,8 @@ Slicer results for PETG, 0.4 mm nozzle, 0.20 mm layers, 4 walls, 15% infill, no 
 | `src/run_all_cases.sh` | meshes both shapes and runs all 12 cases |
 | `src/gcode_regions.py`, `src/printed_material.py`, `src/fea_mesh_stl.py`, `src/voxel_fea.py` | as-printed model: G-code reader, direction-dependent material, STL mesher, line-resolved voxel solver |
 | `src/slice_print_variants.py`, `src/run_printed_queue.sh` | slicing of the print-setting variants, resumable job queue |
+| `src/compare_printed_variants.py` | safety factors of several shapes from their as-printed runs (peak and 1–2 mm from it) |
+| `Dockerfile` | container with the as-printed GPU load test (CUDA 13) |
 | `src/build_interactive_3d.py`, `src/test_interactive_3d.py` | the interactive 3D page and its mouse-interaction tests |
 | `src/` (others) | renders, stress pictures, figures, removal sweep, heat and creep estimates, document and report builders, Bambu project |
 | `docs/` | design, simulation, GPU assembly, printing and memory-bandwidth notes; the HTML report; result data and images |
@@ -147,7 +149,7 @@ PY=venv/bin/python src/run_all_cases.sh work         # 12 load cases
 
 - No physical test: fit, the lid's detent and single-CPU removal are untested.
 - Corner stresses depend on mesh size; the same mesh sizes were used before and after.
-- Upright layout: only the base was simulated, as printed, for one set of print settings; the upright lid was not. The solid-plastic tables are for the earlier layout.
+- Upright layout: only the base was simulated, as printed, for one set of print settings; the upright lid was not, and its corner gussets shrank with the walls (about 4.5 g of the filament saving is in the lid). The solid-plastic tables are for the earlier layout.
 - The model is solid material; a print has 15% infill inside the lid top and the floor.
 - The lid model ignores the 11 dividers, which the lid touches after 0.2 mm of sag.
 - Material values are from Prusament and Ultimaker PETG data sheets. Drops, heat and creep were not simulated.
@@ -156,7 +158,8 @@ PY=venv/bin/python src/run_all_cases.sh work         # 12 load cases
 ## Documents
 
 - [Design](docs/design.md)
-- [Load test of the printed base, upright layout](docs/as-printed-simulation.md)
+- [Thinner walls: comparison and load test of the current base](docs/lga3647_cpu_box_thinner_walls_report.html) (static HTML)
+- [Load test of the printed base with 3.0 mm walls](docs/as-printed-simulation.md)
 - [Load-test plan](docs/load-test-plan.md)
 - [Interactive 3D model](docs/lga3647_cpu_box_interactive_3d.html) (static page with JavaScript, download to view)
 - [Simulation](docs/simulation.md) (earlier layout, solid plastic)

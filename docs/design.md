@@ -23,12 +23,12 @@ A simplified solid model of one CPU is in [`models/lga3647_cpu_model.stl`](../mo
 | Pitch | 10.0 mm = 6.4 gap + 2.0 rail + 1.6 divider |
 | Slot length | 57.37 mm (0.8 mm longer than the CPU's short edge) |
 | Clearance on CPU thickness | 0.61 mm at maximum thickness |
-| Floor, walls | 3.0 mm |
+| Floor, walls | floor 2.0 mm, walls 1.8 mm (3.0 mm each until 2026-11-28; see the thinner-walls report) |
 | Side walls | 60.0 mm above the floor, so the top 16 mm of each CPU's side edges stay exposed for gripping |
 | Dividers and end walls | 76.3 mm above the floor (0.23 mm above the tallest CPU); above the side walls the dividers are 42 mm wide |
 | Plinth (lid seat) | 22.0 mm high |
 | Lid | walls 2.4 mm, top 3.6 mm, 0.3 mm clearance to the base, 0.2 mm gap to the divider tops |
-| Closed size | 68.8 × 129.8 × 83.1 mm, 0.74 L |
+| Closed size | 66.4 × 127.4 × 82.1 mm, 0.69 L |
 
 ![Close-up of the slots](images/renders/lga3647_cpu_box_07_closeup_slots.png)
 

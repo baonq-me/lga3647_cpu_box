@@ -1,0 +1,7 @@
+*
+!src/
+!models/lga3647_cpu_box_base.stl
+!models/lga3647_cpu_box_lid.stl
+!docs/data/printed_petg_material.json
+**/__pycache__
+**/*.pyc

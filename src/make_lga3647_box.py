@@ -22,13 +22,13 @@ CAP_HALF_X, CAP_Z = 10.25, (23.0, 53.0)       # LSC zone = socket centre cavity 
 
 # ---- box parameters --------------------------------------------------------
 N = 12
-FLOOR = 3.0
+FLOOR = 2.0                   # 10 layers of 0.2 mm (thinner-wall comparison, docs/data/thinner_walls_comparison.json)
 SLOT_L = CPU_X + 0.8          # 57.37 slot length (x)
 GAP = 6.4                     # IHS-side face -> land-side rails
 RAIL = 2.0                    # rail stand-off, keeps lands/caps off the wall
 PLATE = 1.6                   # divider thickness
 PITCH = GAP + RAIL + PLATE    # 10.0
-WALL = 3.0
+WALL = 1.8                    # thinnest of the compared walls; carrying safety factor still about 50x as printed
 H_SIDE = 60.0                 # x-side walls (lower: the upper CPU edges stay grippable)
 H_PLATE = 76.3                # dividers and y-end walls, above floor (0.23 mm above the tallest CPU)
 PLATE_UP = 21.0               # half-width of the dividers above the side walls
@@ -46,7 +46,7 @@ BED = 220.0
 # reinforcement of the stress concentrations found by FEA (0 switches a feature off)
 LID_CHAMFER = 1.5             # 45 deg fillet, lid ceiling -> lid walls, all round
 BASE_TOP_CHAMFER = 1.6        # matching chamfer on the top outer edge of the base end walls
-LID_GUSSET = 3.0              # deeper 45 deg gusset along the two long ceiling corners (above the low side walls)
+LID_GUSSET = WALL              # deeper 45 deg gusset along the two long ceiling corners (above the low side walls)
 SHOULDER_FILLET = 1.0         # 45 deg fillet where the upper walls rise from the plinth shoulder
 LEAD_IN = 1.2                 # lid rim lead-in chamfer (must clear SHOULDER_FILLET)
 ROOT_FILLET = 1.2             # fillet joining each divider to the side walls, land side only
