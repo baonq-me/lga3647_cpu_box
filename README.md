@@ -66,9 +66,11 @@ The stiffness matrix is assembled on the GPU with CuPy ([`src/gpu_assembly.py`](
 | 56 CPU cores (Arm Neoverse-N1, 64-core machine) | 134 s | 99 s | – | 44 GB (whole run) |
 | 1 × RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB |
 | 1 × Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB |
+| RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB | 11.3–11.6 / 8.5 GiB |
 | RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB | 11.2 / 8.4 GiB |
+| RTX 5090 | 1.5–2.2 s | 1.1–1.4 s | 7.7–14.1 / 6.4–7.1 GiB | 10.9–11.7 / 8.5–8.6 GiB |
 
-Peak GPU memory is what nvidia-smi reported for the process, CUDA context and CuPy's cached memory pool included (the pool alone peaked at 5.5–7.9 GiB); it varies by 1–2 GiB between runs. Peak system RAM is the resident memory of the process for the GPU rows, and the rise in used system memory during assembly for the CPU rows (all processes together). The RTX 4090 row was rerun on 2026-11-27.
+Peak GPU memory is what nvidia-smi reported for the process, CUDA context and CuPy's cached memory pool included (the pool alone peaked at 5.5–7.9 GiB); it varies by 1–2 GiB between runs (up to 6 GiB on the RTX 5090). Peak system RAM is the resident memory of the process for the GPU rows, and the rise in used system memory during assembly for the CPU rows (all processes together). The RTX 4090 row was rerun on 2026-11-27. The RTX 5090 and RTX 3090 rows were measured on 2026-11-28 in rented containers (a cloud provider); the RTX 5090 row combines two rented containers, three runs per mesh in each. On each card the first run on the lid included compiling the CuPy kernels (10.0 s and 6.2 s on the two RTX 5090 containers, 10.2 s on the RTX 3090) and is left out of the times; the memory columns include it. Copying the matrix back to host memory took 4.6–21 s and 4.6–7.3 s in the two RTX 5090 containers and 0.4–0.6 s on the RTX 3090, against 0.3–0.6 s on the RTX 4090.
 
 On a 22,920-element mesh the GPU matrix differs from the scikit-fem CPU matrix by 1e-15 relative. All 12 runs (6 cases × 2 shapes) took 1081 s on one RTX 4090, two at a time. Solver logs for the 12 runs are in [`docs/data/solver_logs/`](docs/data/solver_logs/).
 
