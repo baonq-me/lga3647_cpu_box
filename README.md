@@ -90,7 +90,7 @@
 | GB300 (Arm) | 0.9 s | 0.7 s | 9.7–13.1 / 6.6–6.7 GiB |
 
 - Stiffness-matrix assembly of the same two meshes on each machine; CuPy on NVIDIA cards, MLX on the Apple M4, scikit-fem on CPUs.
-- The Apple M4 computes in float32 (Metal has no float64); its memory columns share one 24 GB unified memory.
+- The Apple M4 computes in float32 (Metal has no float64); its GPU memory is part of the 24 GB it shares with the CPU.
 - The GB10 and GB300 are Arm machines; the GB10's GPU shares 128 GB with its CPU, so nvidia-smi reports no GPU memory use (the column shows CuPy's pool).
 - 13 GPUs added on 2026-11-28; on all of them the mesh files, element counts and non-zero counts match the other rows.
 - How each row was measured, raw output, first-run and copy-back times: [docs/gpu-assembly.md](docs/gpu-assembly.md).

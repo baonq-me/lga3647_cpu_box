@@ -32,32 +32,32 @@ Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 
 ![Stiffness-matrix assembly time per machine](images/solver_benchmark.png)
 
-| Matrix assembly | Lid, 3.4 million unknowns | Base, 2.7 million unknowns | Peak GPU memory (lid / base) | Peak system RAM (lid / base) |
-|---|---|---|---|---|
-| 40 CPU cores (2 × Xeon Gold 6230) | 351 s | 324 s | – | not measured |
-| 24 CPU cores (Threadripper PRO 5965WX) | 243 s | 161 s | – | 31 / 19 GiB |
-| 56 CPU cores (Arm Neoverse-N1, 64-core machine) | 134 s | 99 s | – | 44 GB (whole run) |
-| Apple M4 (10-core GPU, MLX, float32) | 25.4–26.2 s | 16.0–16.5 s | 23.5 / 19.7 GiB | 12.6–19.8 / 14.5 GiB |
-| 1 × RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB |
-| 1 × Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB |
-| GB10 (Arm, 128 GB unified memory) | 7.6–8.0 s | 5.7–5.9 s | n/a (unified); CuPy pool 6.8–7.2 / 5.7 GiB | 11.3–11.6 / 8.5 GiB |
-| RTX 3080 20 GB (memory-modified) | 5.1–5.3 s | 3.5–3.6 s | 11.0–11.6 / 6.9–7.5 GiB | 11.3–11.6 / 8.5 GiB |
-| A40 | 5.1–5.2 s | 3.7–4.2 s | 9.9–12.5 / 7.0–7.1 GiB | 11.2–11.5 / 8.4 GiB |
-| RTX 5060 Ti 16 GB | 3.8–3.9 s | 2.8 s | 9.8–13.5 / 7.0–7.4 GiB | 11.4–11.7 / 8.6 GiB |
-| RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB | 11.3–11.6 / 8.5 GiB |
-| RTX 4070 Ti SUPER | 2.8–2.9 s | 2.0–2.1 s | 11.0–13.1 / 7.0–7.1 GiB | 11.2–11.5 / 8.4 GiB |
-| RTX PRO 4000 Blackwell | 2.8 s | 2.1 s | 9.7–13.9 / 7.1–8.1 GiB | 11.4–11.7 / 8.6 GiB |
-| RTX 4080 | 2.7 s | 2.0 s | 8.6–9.9 / 6.9–7.1 GiB | 11.2–11.5 / 8.4 GiB |
-| CMP 170HX (40 GB reported) | 2.5 s | 1.9–2.0 s | 8.1–9.9 / 6.9–7.9 GiB | 11.3–11.6 / 8.5 GiB |
-| RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB | 11.2 / 8.4 GiB |
-| A100 PCIe 40 GB | 1.9 s | 1.5 s | 8.0–10.2 / 7.1–9.1 GiB | 11.2–11.5 / 8.4 GiB |
-| RTX 5090 | 1.5–2.2 s | 1.1–1.4 s | 7.7–14.1 / 6.4–7.1 GiB | 10.9–11.7 / 8.5–8.6 GiB |
-| RTX 5080 | 1.8–1.9 s | 1.3 s | 8.4–13.1 / 6.9–7.5 GiB | 11.4–11.7 / 8.6 GiB |
-| H100 PCIe 80 GB | 1.5 s | 1.1–1.3 s | 7.4–10.0 / 7.2–7.8 GiB | 11.3–11.6 / 8.5–8.6 GiB |
-| RTX PRO 6000 Blackwell Workstation | 1.2 s | 0.9 s | 7.7–8.8 / 7.4 GiB | 11.3–11.6 / 8.5 GiB |
-| GB300 (Arm) | 0.9 s | 0.7 s | 9.7–13.1 / 6.6–6.7 GiB | 11.4–11.8 / 8.6–8.7 GiB |
+| Matrix assembly | Lid, 3.4 million unknowns | Base, 2.7 million unknowns | Peak GPU memory (lid / base) |
+|---|---|---|---|
+| 40 CPU cores (2 × Xeon Gold 6230) | 351 s | 324 s | – |
+| 24 CPU cores (Threadripper PRO 5965WX) | 243 s | 161 s | – |
+| 56 CPU cores (Arm Neoverse-N1, 64-core machine) | 134 s | 99 s | – |
+| Apple M4 (10-core GPU, MLX, float32) | 25.4–26.2 s | 16.0–16.5 s | 23.5 / 19.7 GiB |
+| 1 × RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB |
+| 1 × Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB |
+| GB10 (Arm, 128 GB unified memory) | 7.6–8.0 s | 5.7–5.9 s | n/a (unified); CuPy pool 6.8–7.2 / 5.7 GiB |
+| RTX 3080 20 GB (memory-modified) | 5.1–5.3 s | 3.5–3.6 s | 11.0–11.6 / 6.9–7.5 GiB |
+| A40 | 5.1–5.2 s | 3.7–4.2 s | 9.9–12.5 / 7.0–7.1 GiB |
+| RTX 5060 Ti 16 GB | 3.8–3.9 s | 2.8 s | 9.8–13.5 / 7.0–7.4 GiB |
+| RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB |
+| RTX 4070 Ti SUPER | 2.8–2.9 s | 2.0–2.1 s | 11.0–13.1 / 7.0–7.1 GiB |
+| RTX PRO 4000 Blackwell | 2.8 s | 2.1 s | 9.7–13.9 / 7.1–8.1 GiB |
+| RTX 4080 | 2.7 s | 2.0 s | 8.6–9.9 / 6.9–7.1 GiB |
+| CMP 170HX (40 GB reported) | 2.5 s | 1.9–2.0 s | 8.1–9.9 / 6.9–7.9 GiB |
+| RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB |
+| A100 PCIe 40 GB | 1.9 s | 1.5 s | 8.0–10.2 / 7.1–9.1 GiB |
+| RTX 5090 | 1.5–2.2 s | 1.1–1.4 s | 7.7–14.1 / 6.4–7.1 GiB |
+| RTX 5080 | 1.8–1.9 s | 1.3 s | 8.4–13.1 / 6.9–7.5 GiB |
+| H100 PCIe 80 GB | 1.5 s | 1.1–1.3 s | 7.4–10.0 / 7.2–7.8 GiB |
+| RTX PRO 6000 Blackwell Workstation | 1.2 s | 0.9 s | 7.7–8.8 / 7.4 GiB |
+| GB300 (Arm) | 0.9 s | 0.7 s | 9.7–13.1 / 6.6–6.7 GiB |
 
-Peak GPU memory is what nvidia-smi reported for the process, CUDA context and CuPy's cached memory pool included (the pool alone peaked at 5.5–7.9 GiB); it varies by 1–2 GiB between runs (up to 6 GiB on the RTX 5090). Peak system RAM is the resident memory of the process for the GPU rows, and the rise in used system memory during assembly for the CPU rows (all processes together). The RTX 4090 row was rerun on 2026-11-27. The RTX 5090 and RTX 3090 rows were measured on 2026-11-28, as were 13 more GPUs (section below); the RTX 5090 row combines two machines, three runs per mesh on each. On each card the first run on the lid included compiling the CuPy kernels (10.0 s and 6.2 s on the two RTX 5090 machines, 10.2 s on the RTX 3090) and is left out of the times; the memory columns include it. Copying the matrix back to host memory took 4.6–21 s and 4.6–7.3 s in the two RTX 5090 machines and 0.4–0.6 s on the RTX 3090, against 0.3–0.6 s on the RTX 4090.
+Peak GPU memory is what nvidia-smi reported for the process, CUDA context and CuPy's cached memory pool included (the pool alone peaked at 5.5–7.9 GiB); it varies by 1–2 GiB between runs (up to 6 GiB on the RTX 5090). The RTX 4090 row was rerun on 2026-11-27. The RTX 5090 and RTX 3090 rows were measured on 2026-11-28, as were 13 more GPUs (section below); the RTX 5090 row combines two machines, three runs per mesh on each. On each card the first run on the lid included compiling the CuPy kernels (10.0 s and 6.2 s on the two RTX 5090 machines, 10.2 s on the RTX 3090) and is left out of the times; the memory columns include it. Copying the matrix back to host memory took 4.6–21 s and 4.6–7.3 s in the two RTX 5090 machines and 0.4–0.6 s on the RTX 3090, against 0.3–0.6 s on the RTX 4090.
 
 - CPU times are from [`src/cpu_assembly.py`](../src/cpu_assembly.py), one process per physical core, and include loading the mesh, which is single-threaded.
 - The 5965WX (24 cores, one socket) was measured on the final meshes: lid 712,564 elements, base 520,697 elements. The Xeon times are from an earlier mesh of the same shapes; its lid had 713,281 elements.
