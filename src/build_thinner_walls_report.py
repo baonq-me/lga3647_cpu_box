@@ -5,8 +5,8 @@ import os, io, json, base64, html
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); DOCS = os.path.join(ROOT, "docs")
 D = json.load(open(os.path.join(DOCS, "data", "thinner_walls_comparison.json"))); V = D["variants"]
-ORDER = ["current", "A", "A+", "A++"]; WIN = "A++"; TARGET = 30.0
-LABEL = {"current": "Before (3.0 mm)", "A": "A", "A+": "A+", "A++": "A++ (chosen)"}
+ORDER = ["current", "A", "A+", "A++", "final"]; WIN = "final"; TARGET = 30.0
+LABEL = {"current": "Before (3.0 mm)", "A": "A", "A+": "A+", "A++": "A++ (end-wall hole)", "final": "Final (chosen)"}
 CASES = [("LC1_base_on_table", "On a table"), ("LC2_base_carried_by_ends", "Bridged at both ends"), ("LC3_base_held_one_end", "Held by one end"),
          ("LC4_base_on_end_cpus_on_rails", "Standing on its end"), ("LC4b_base_on_long_side", "Lying on its long side"),
          ("LC7_base_divider_lever_10N", "Divider levered, 10 N"), ("LC8_base_rail_segment_10N", "One rail segment, 10 N")]
@@ -30,7 +30,7 @@ tiles = [(f"−{f['saved_g']:.1f} g", f"filament for base and lid ({f['saved_pct
 vrows = ""
 for n in ORDER:
     v = V[n]; fl = v["filament"]; sm = v["summary"]
-    vrows += (f"<tr class='{'win' if n == WIN else ''}'><td><b>{e(LABEL[n])}</b></td><td>{v['floor_mm']:.1f} / {v['wall_mm']:.1f}</td>"
+    vrows += (f"<tr class='{'win' if n == WIN else ''}'><td><b>{e(LABEL[n])}</b></td><td>{v['floor_mm']:.1f} / {v['wall_mm']:.1f} / {v['end_wall_mm']:.1f}</td>"
               f"<td>{bar(fl['total_g'], 290, 'acc', f'{fl['total_g']:.1f} g')}</td><td>{fl['base_g']:.1f} + {fl['lid_g']:.1f}</td>"
               f"<td>{'–' if n == 'current' else f'−{fl['saved_g']:.1f} g ({fl['saved_pct']:.1f}%)'}</td><td>{fl['base_print_time']} + {fl['lid_print_time']}</td>"
               f"<td>{' × '.join(f'{x:.1f}' for x in v['closed_box_mm'])}</td></tr>")
@@ -52,7 +52,7 @@ for n in ORDER:
 
 import re
 def card(label, case):           # the card that ran a case, from its solver log
-    f = os.path.join(DOCS, "data", "solver_logs", "thinner_walls", "A-plus-plus", f"{label}_{case}.txt")
+    f = os.path.join(DOCS, "data", "solver_logs", "thinner_walls", "final", f"{label}_{case}.txt")
     m = re.search(r"moving to GPU \d+ \((.+?)\)", open(f).read()) if os.path.exists(f) else None
     return m.group(1).replace("NVIDIA ", "").replace("GeForce ", "").replace(" Laptop GPU", "") if m else "–"
 
@@ -93,18 +93,19 @@ ul{{margin:6px 0;padding-left:20px}} code{{font-size:13px}}
 </style></head><body><main>
 <h1>Thinner walls for the LGA-3647 CPU box</h1>
 <p class="sub">Report, {e(D['date'])}. {e(D['goal'])}</p>
-<div class="hero"><div class="card"><p><b>Result.</b> The floor goes from 3.0 to {w['floor_mm']:.1f} mm and the walls from 3.0 to {w['wall_mm']:.1f} mm. Of the three thinner variants this is the lightest, and as printed it still carries 12 CPUs with a safety factor of {sf(s['carrying_sf_agreed_min'])} where both meshes agree, against about {TARGET:.0f}× wanted. Against levering a CPU on a divider it is no weaker than before within what the meshes can tell apart. The generator, STLs, renders, 3D page and X2D project in the repository now have these walls.</p>
+<div class="hero"><div class="card"><p><b>Result.</b> Floor 3.0 → {w['floor_mm']:.1f} mm, side walls 3.0 → {w['wall_mm']:.1f} mm, end walls kept at {w['end_wall_mm']:.1f} mm. As printed the base carries 12 CPUs with a safety factor of {sf(s['carrying_sf_agreed_min'])} where both meshes agree, against about {TARGET:.0f}× wanted, and against levering a CPU on a divider it is no weaker than before. The generator, STLs, renders, 3D page and X2D project in the repository have these walls.</p>
+<p class="sub">Of the three thinner variants, A++ (1.8 mm everywhere) was the lightest, but its G-code showed a window through one end wall: the last slot's relief recess left 0.4 mm there, thinner than one printed line. The final box keeps A++'s floor and side walls and has 3.0 mm end walls; it was load-tested again in full.</p>
 <p class="sub">Thinner walls change the safety factors little: the highest stresses sit in the plinth shoulder and where a divider meets the top of the side wall, not in the walls. Getting closer to {TARGET:.0f}× would need material taken from elsewhere (plinth, print settings).</p></div>
-<figure><img src="{render}" alt="The box with the thinner walls"><figcaption>The box with {w['floor_mm']:.1f} mm floor and {w['wall_mm']:.1f} mm walls ({' × '.join(f'{x:.1f}' for x in w['closed_box_mm'])} mm closed)</figcaption></figure></div>
+<figure><img src="{render}" alt="The box with the thinner walls"><figcaption>The box with {w['floor_mm']:.1f} mm floor, {w['wall_mm']:.1f} mm side walls and {w['end_wall_mm']:.1f} mm end walls ({' × '.join(f'{x:.1f}' for x in w['closed_box_mm'])} mm closed)</figcaption></figure></div>
 <div class="tiles">{''.join(f'<div class="tile"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in tiles)}</div>
 
 <h2>1. Variants and filament</h2>
-<div class="card scroll"><table><tr><th>Design</th><th>Floor / walls (mm)</th><th>Filament, base + lid</th><th>Base + lid (g)</th><th>Saved</th><th>Print time, base + lid</th><th>Closed box (mm)</th></tr>{vrows}</table>
+<div class="card scroll"><table><tr><th>Design</th><th>Floor / side / end walls (mm)</th><th>Filament, base + lid</th><th>Base + lid (g)</th><th>Saved</th><th>Print time, base + lid</th><th>Closed box (mm)</th></tr>{vrows}</table>
 <p class="sub">{e(D['print_settings'])} {e(D['change'])}</p></div>
 
 <h2>2. Carrying 12 CPUs: safety factor</h2>
 <div class="card scroll"><table><tr><th>Design</th><th>Lowest, 1–2 mm from the peak (both meshes)</th><th>Lowest, at the peak</th><th>By case, 1–2 mm from the peak</th></tr>{sfrows}</table>
-<p class="sub">Dashed line: the {TARGET:.0f}× target. {e(D['safety_factor'])} The value at the peak is not comparable between the designs: it is the same sharp corner sampled by different meshes (the "before" 9.84× and the 39× of A++ are not a real difference). Rank on the first column.</p></div>
+<p class="sub">Dashed line: the {TARGET:.0f}× target. {e(D['safety_factor'])} The value at the peak is not comparable between the designs: it is the same sharp corner sampled by different meshes (where a divider meets the top of the side wall). Rank on the first column.</p></div>
 
 <h2>3. Levering a CPU against a divider</h2>
 <div class="card scroll"><table><tr><th>Design</th><th>LC7 limit, 1–2 mm from the corner</th><th>LC7 at the corner</th><th>LC8 limit, 1–2 mm</th><th>LC8 at the corner</th><th>Movement under 10 N (LC7)</th></tr>{lvrows}</table>
@@ -117,15 +118,15 @@ ul{{margin:6px 0;padding-left:20px}} code{{font-size:13px}}
 
 <h2>5. Checks</h2>
 <div class="card"><ul>
-<li>{ck['runs']} runs (24 for the comparison, 4 more for the chosen base). Model mass within {ck['largest_mass_deviation_pct']:.2f}% of the slicer's filament mass in every run; largest share of points outside the sliced part {ck['largest_unlabelled_point_share'] * 100:.2f}%.</li>
+<li>{ck['runs']} runs (24 for the comparison of A, A+ and A++, 4 more for A++, 12 for the final box). Model mass within {ck['largest_mass_deviation_pct']:.2f}% of the slicer's filament mass in every run; largest share of points outside the sliced part {ck['largest_unlabelled_point_share'] * 100:.2f}%.</li>
 <li>Largest true relative residual {ck['largest_true_relative_residual']:.1e}; support reactions equal the applied load to {ck['largest_reaction_mismatch_N']:.0e} N.</li>
 <li>All 14 geometry checks of the generator pass for every variant; the STLs in the repository are byte-identical to the ones that were tested.</li>
 <li>{e(D['computing'])}</li></ul></div>
 
 <h2>6. Notes and limits</h2>
 <div class="card"><ul>{''.join(f'<li>{e(n)}</li>' for n in D['notes'])}
-<li>The thinner walls leave smaller infill zones, so the measured infill density in those zones is higher: {max(w['infill_zone_density']):.2f} for A++ against {max(cur['infill_zone_density']):.2f} before. Above 0.39, the top of the infill table, its stiffness is extrapolated. The infill zones are a small share of the volume and the stresses above are taken in solid plastic.</li>
-<li>The lid was not load-tested. Its inner corner gussets follow the wall thickness so the CPUs stay clear; about 4.5 g of the saving is in the lid.</li>
+<li>Thinner walls leave smaller infill zones, so the measured infill density in them rises: {max(V['A++']['infill_zone_density']):.2f} for A++, {max(w['infill_zone_density']):.2f} for the final box, against {max(cur['infill_zone_density']):.2f} before. Above 0.39, the top of the infill table, its stiffness is extrapolated (A++ only). The stresses above are taken in solid plastic.</li>
+<li>The lid was not load-tested. Its inner corner gussets follow the side-wall thickness so the CPUs stay clear; {cur['filament']['lid_g'] - w['filament']['lid_g']:.1f} g of the saving is in the lid.</li>
 <li>Nothing has been printed or physically tested.</li></ul></div>
 <p class="sub">Data: <code>docs/data/thinner_walls_comparison.json</code>; solver logs: <code>docs/data/solver_logs/thinner_walls/</code>; built by <code>src/build_thinner_walls_report.py</code>.</p>
 </main></body></html>"""

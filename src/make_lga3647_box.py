@@ -28,7 +28,10 @@ GAP = 6.4                     # IHS-side face -> land-side rails
 RAIL = 2.0                    # rail stand-off, keeps lands/caps off the wall
 PLATE = 1.6                   # divider thickness
 PITCH = GAP + RAIL + PLATE    # 10.0
-WALL = 1.8                    # thinnest of the compared walls; carrying safety factor still about 50x as printed
+WALL = 1.8                    # x-side walls: thinnest of the compared walls; carrying safety factor still about 50x as printed
+END_WALL = 3.0                # y-end walls: the last slot's relief recess goes END_RECESS deep into one of them
+END_RECESS = 1.4              # caps relief of slot N in the end wall (same outline as the divider windows)
+MIN_PRINTED = 0.85            # thinnest wall the slicer still prints: two 0.42 mm lines
 H_SIDE = 60.0                 # x-side walls (lower: the upper CPU edges stay grippable)
 H_PLATE = 76.3                # dividers and y-end walls, above floor (0.23 mm above the tallest CPU)
 PLATE_UP = 21.0               # half-width of the dividers above the side walls
@@ -54,7 +57,7 @@ ROOT_FILLET = 1.2             # fillet joining each divider to the side walls, l
 IN_X = SLOT_L
 IN_Y = N * (GAP + RAIL) + (N - 1) * PLATE          # 118.4
 Y0 = -IN_Y / 2
-UP_X, UP_Y = IN_X + 2 * WALL, IN_Y + 2 * WALL        # upper body outer
+UP_X, UP_Y = IN_X + 2 * WALL, IN_Y + 2 * END_WALL    # upper body outer
 OUT_X, OUT_Y = UP_X + 2 * (LID_CLR + LID_WALL), UP_Y + 2 * (LID_CLR + LID_WALL)
 ZF = FLOOR
 Z_TOP_BASE = ZF + H_PLATE
@@ -141,7 +144,7 @@ def make_base(engrave=True, detent=True):    # engrave is unused: the base carri
     win = [(x, z + ZF) for x, z in WIN]
     for k in range(1, N + 1):
         yB = Y0 + PITCH * (k - 1) + GAP + RAIL
-        body -= prism_xz(win, yB - 0.1, yB + (PLATE + 0.1 if k < N else 1.4))
+        body -= prism_xz(win, yB - 0.1, yB + (PLATE + 0.1 if k < N else END_RECESS))
     return body
 
 # ---- lid (modelled in closed position, exported flipped) --------------------
@@ -242,6 +245,8 @@ if __name__ == "__main__":
     print(f"      (tilted body vs base overlap {wb:.4f} mm3 - confirms the tilt reaches the wall)")
     check("slot clearance on thickness", GAP - CPU_T_MAX >= 0.5, f"{GAP - CPU_T_MAX:.2f} mm")
     check("caps keep-in clear of top rail segments", SEG_X[0] - CAP_HALF_X >= 2, f"{SEG_X[0] - CAP_HALF_X:.1f} mm")
+    thin = min(WALL, END_WALL - END_RECESS, FLOOR)
+    check("thinnest wall printable (side wall, end wall behind the relief recess, floor)", thin >= MIN_PRINTED, f"{thin:.2f} mm (at least {MIN_PRINTED} mm)")
 
     for name, m, flip in (("lga3647_cpu_box_base.stl", base, False), ("lga3647_cpu_box_lid.stl", lid, True)):
         if flip:

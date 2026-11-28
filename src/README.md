@@ -1,0 +1,39 @@
+# src
+
+Scripts, flat; they import their siblings. Run them through the venv from the repository root (commands in [CLAUDE.md](../CLAUDE.md) and the docstring of each script).
+
+| File | Content |
+|---|---|
+| `make_lga3647_box.py` | generator: all dimensions, the geometry (manifold3d), 14 checks, STLs in `models/` |
+| `make_lga3647_cpu.py` | simplified CPU model, `models/lga3647_cpu_model.stl` |
+| `fea_mesh.py` | gmsh meshes rebuilt from the generator's constants (solid-plastic study) |
+| `fea_mesh_stl.py` | tetrahedral mesh of a part taken from its STL (as-printed study); rejects flat tetrahedra |
+| `fea_solve.py` | load cases, supports, GPU conjugate-gradient solve, stresses; `GCODE=` switches to the as-printed material |
+| `gpu_assembly.py` | stiffness-matrix assembly on NVIDIA GPUs with CuPy, same numbering as scikit-fem |
+| `mlx_assembly.py` | the same assembly on an Apple GPU with MLX (float32), benchmark only |
+| `cpu_assembly.py` | multi-process scikit-fem assembly (timing comparison, CPU fallback) |
+| `test_gpu_assembly.py` | GPU assembly against scikit-fem on a small mesh |
+| `gcode_regions.py` | reads sliced G-code: solid (with bead direction), infill or gap at any point |
+| `printed_material.py` | stiffness of printed PETG at a point from what the G-code puts there |
+| `voxel_fea.py` | line-resolved voxel simulations of printed plastic (infill unit cells, lid strip) |
+| `slice_print_variants.py` | slices the parts for each print-setting variant with Bambu Studio's command line |
+| `bambu_flatten_presets.py` | resolves Bambu Studio preset inheritance so the command line can load presets |
+| `bambu_make_x2d_project.py` | builds the X2D project `models/lga3647_cpu_box.3mf` |
+| `run_all_cases.sh` | meshes both solid-plastic shapes and runs the six load cases on one GPU |
+| `run_printed_queue.sh` | resumable job queue for the as-printed runs, one worker per GPU |
+| `collect_printed_results.py` | gathers as-printed run results into `docs/data/as_printed_results.json` |
+| `compare_printed_variants.py` | safety factors of several shapes from their as-printed runs (at the peak and 1–2 mm from it) |
+| `drop_transient.py` | drop impact in time (written, never run at full size) |
+| `heat_creep_estimates.py` | heat, creep and thermal-fit estimates (written for the earlier layout's lid) |
+| `removal_sweep.py` | single-CPU removal check: lift and tilt one CPU while the other 11 stay seated |
+| `tip_over_angle.py` | tilt at which the box tips over, from footprint and centre of gravity |
+| `stress_images.py` | stress pictures from the solver's field files |
+| `reinforcement_sections_figure.py` | before/after cross-sections of the reinforced spots |
+| `memory_bandwidth_plot.py` | plot of the memory-bandwidth recording during CPU assembly |
+| `printed_study_figures.py` | figures of the as-printed print-settings study (earlier layout) |
+| `render_box.py` | renders in `docs/images/renders/` and the GLB in `models/` |
+| `build_as_printed_doc.py` | writes `docs/as-printed-simulation.md` from `docs/data` |
+| `build_thinner_walls_report.py` | writes `docs/lga3647_cpu_box_thinner_walls_report.html` from `docs/data/thinner_walls_comparison.json` |
+| `build_visual_report.py` | writes the static HTML report of the solid-plastic study |
+| `build_interactive_3d.py` | writes the interactive 3D page `docs/lga3647_cpu_box_interactive_3d.html` |
+| `test_interactive_3d.py` | mouse-interaction tests of the 3D page through a real browser |

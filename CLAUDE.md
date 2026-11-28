@@ -12,8 +12,9 @@ Nothing here has been printed or load-tested.
 The layout changed on 2026-11-27 from CPUs lying on a long edge to CPUs upright
 on a short edge. Geometry, models and renders are upright; the base was
 load-tested as printed on 2026-11-27 (`docs/as-printed-simulation.md`, 3.0 mm
-floor and walls). On 2026-11-28 the floor became 2.0 mm and the walls 1.8 mm,
-the lightest of three variants load-tested as printed
+floor and walls). On 2026-11-28 the floor became 2.0 mm and the side walls 1.8 mm
+(end walls stay 3.0 mm: the last slot's relief recess goes into one), from
+three variants load-tested as printed
 (`docs/data/thinner_walls_comparison.json`, built into
 `docs/lga3647_cpu_box_thinner_walls_report.html` by
 `src/build_thinner_walls_report.py`); `docs/as-printed-simulation.md` stays the
@@ -163,6 +164,10 @@ outside the repository, never in it.
 - Scratch and throwaway code, meshes and run output stay outside this
   repository.
 - File names say what the file holds; no version suffixes.
+- Every folder has a `README.md` with one row per file or subfolder. Add,
+  rename or remove a file → update that README in the same change. The top
+  `README.md` holds numbers, short bullets, pictures and links only, and its
+  repository layout lists folders only; explanations go to `docs/`.
 - No host names, IP addresses, user names, machine paths or access tokens in
   files or commit messages. Hardware model names are fine.
 - Git: commit message describes the change only, no co-author or tool

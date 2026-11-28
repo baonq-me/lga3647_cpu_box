@@ -10,10 +10,10 @@
 |---|---|---|
 | | ![Upright version](docs/images/renders/lga3647_cpu_box_01_front_right.png) | ![Earlier layout](docs/images/renders/earlier_layout/lga3647_cpu_box_01_front_right.png) |
 | CPU orientation | standing on a short edge (76 mm tall) | standing on a long edge (56.5 mm tall) |
-| Closed size | 66.4 × 127.4 × 82.1 mm (0.69 L) | 88.3 × 129.8 × 63.6 mm (0.73 L) |
-| Base / lid volume | 136.9 / 79.1 cm³ | 172.3 / 78.0 cm³ |
-| Floor / walls | 2.0 / 1.8 mm | 3.0 / 3.0 mm |
-| Filament, X2D (base + lid) | 156 + 85 g | 179 g + lid not sliced on the X2D |
+| Closed size | 66.4 × 129.8 × 82.1 mm (0.71 L) | 88.3 × 129.8 × 63.6 mm (0.73 L) |
+| Base / lid volume | 148.7 / 80.4 cm³ | 172.3 / 78.0 cm³ |
+| Floor / walls | floor 2.0, side walls 1.8, end walls 3.0 mm | 3.0 / 3.0 mm |
+| Filament, X2D (base + lid) | 167 + 86 g | 179 g + lid not sliced on the X2D |
 | Simulation | base load-tested as printed (G-code material) | solid plastic, base and lid, before/after reinforcement |
 | Files | [`models/`](models/): base STL, lid STL, X2D project | [`models/earlier_layout/`](models/earlier_layout/): base STL, lid STL, X2D project (base only) |
 
@@ -24,33 +24,33 @@
 | | |
 |---|---|
 | Capacity | 12 CPUs, standing upright on a short edge (76 mm tall), 10.0 mm pitch |
-| Closed size | 66.4 × 127.4 × 82.1 mm (0.69 L) |
-| Base | 66.4 × 127.4 × 78.3 mm, 136.9 cm³ |
-| Lid | 66.4 × 127.4 × 60.1 mm, 79.1 cm³ |
-| Floor and walls | floor 2.0 mm, walls 1.8 mm; dividers 1.6 mm; lid top 3.6 mm |
+| Closed size | 66.4 × 129.8 × 82.1 mm (0.71 L) |
+| Base | 66.4 × 129.8 × 78.3 mm, 148.7 cm³ |
+| Lid | 66.4 × 129.8 × 60.1 mm, 80.4 cm³ |
+| Floor and walls | floor 2.0 mm, side walls 1.8 mm, end walls 3.0 mm; dividers 1.6 mm; lid top 3.6 mm |
 | Bottom | flat |
 | Supports needed | none (sliced with supports off) |
 
 - CPU: substrate 76.0 × 56.5 mm, 5.525 ± 0.269 mm thick, land-side components up to 1.219 mm (Intel TMSDG 616776).
-- 14 geometric checks on every build, all passing. Details: [docs/design.md](docs/design.md).
+- 15 geometric checks on every build, all passing (including: every wall at least two printed lines thick). Details: [docs/design.md](docs/design.md).
 
 ![Nine views of the box](docs/images/renders/lga3647_cpu_box_all_angles.png)
 
 ## Load test of the printed base
 
-- Floor 2.0 mm, walls 1.8 mm since 2026-11-28 (were 3.0 / 3.0 mm): **241 g filament for base and lid instead of 276 g (−35 g, −13%)**.
+- Since 2026-11-28: floor 2.0 mm, side walls 1.8 mm, end walls 3.0 mm (were all 3.0 mm): **254 g filament for base and lid instead of 276 g (−22 g, −8%)**.
 - Model: material read from the sliced G-code (X2D, 4 walls, 5 + 5 solid layers, 15% gyroid, 0.20 mm) on a mesh of the STL. Lid not tested.
 
 | Case | Peak stress (MPa) | Tension across layers (MPa) | Deflection (mm) | Safety factor at the peak | Same, finer mesh | Safety factor 1–2 mm from the peak (both meshes) |
 |---|---|---|---|---|---|---|
-| Base on a table, 12 CPUs | 0.001 | 0.001 | 0.000 | 27,291× | not run | 35,455× |
-| Bridged at both short ends | 0.111 | 0.041 | 0.003 | 350× | not run | 472× |
-| Held by one short end | 0.716 | 0.344 | 0.032 | 47.7× | 39.2× | 51.3× |
-| Standing on its end | 0.629 | 0.323 | 0.081 | 50.8× | 40.8× | 67.7× |
-| Lying on its long side | 0.243 | 0.130 | 0.007 | 126× | 120× | 166× |
+| Base on a table, 12 CPUs | 0.002 | 0.001 | 0.000 | 21,859× | not run | 41,000× |
+| Bridged at both short ends | 0.286 | 0.050 | 0.003 | 136× | not run | 915× |
+| Held by one short end | 0.911 | 0.330 | 0.033 | 42.8× | 37.2× | 51.6× |
+| Standing on its end | 2.831 | 1.091 | 0.081 | 11.1× | 5.56× | 69.9× |
+| Lying on its long side | 0.249 | 0.123 | 0.007 | 134× | 123× | 153× |
 
-- Lowest carrying safety factor: **51.3×** 1–2 mm from the peak (both meshes), 39.2× at the peak; 3.0 mm walls: 50.0×.
-- Levering a CPU against a divider, limit force: 9.7 N (one rail segment 9.4 N); 3.0 mm walls: 10.1 N (8.1 N). A CPU weighs 1.1 N.
+- Lowest carrying safety factor: **51.6×** 1–2 mm from the peak (both meshes); 3.0 mm walls: 50.0×. The lowest peak value, 5.56×, sits at the sharp corner where a divider meets the top of the side wall and changes with the mesh.
+- Levering a CPU against a divider, limit force: 10.8 N (one rail segment 8.4 N); 3.0 mm walls: 10.1 N (8.1 N). A CPU weighs 1.1 N.
 - Tip-over of the loaded, closed box: 39.7° over a long edge.
 - Variant comparison, method, checks: [thinner-walls report](docs/lga3647_cpu_box_thinner_walls_report.html), [data](docs/data/thinner_walls_comparison.json). Load test with 3.0 mm walls: [docs/as-printed-simulation.md](docs/as-printed-simulation.md).
 - [Interactive 3D model](docs/lga3647_cpu_box_interactive_3d.html): take a CPU out and put it back with the mouse (download and open).
@@ -102,8 +102,8 @@
 
 | Printer and slicer | Part | Time | Filament | Layers |
 |---|---|---|---|---|
-| Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 4 h 46 m | 156 g | 392 |
-| Bambu Lab X2D, Bambu Studio 2.9.1 | Lid | 2 h 5 m | 85 g | 300 |
+| Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 5 h 3 m | 167 g | 392 |
+| Bambu Lab X2D, Bambu Studio 2.9.1 | Lid | 2 h 6 m | 86 g | 300 |
 | Creality Ender-3 V3 SE, Creality Print (earlier layout, not re-sliced) | Base | 10 h 51 m | 174 g | 299 |
 | Creality Ender-3 V3 SE, Creality Print (earlier layout, not re-sliced) | Lid | 3 h 34 m | 75 g | 208 |
 
@@ -111,23 +111,15 @@
 
 ## Repository layout
 
-| Path | Content |
+| Folder | Content |
 |---|---|
-| `models/` | `lga3647_cpu_box_base.stl`, `lga3647_cpu_box_lid.stl`, `lga3647_cpu_model.stl` (simplified CPU), the X2D project, a GLB of the box with CPUs |
-| `models/earlier_layout/` | base and lid STLs and the X2D project of the earlier layout (CPUs on a long edge) |
-| `src/make_lga3647_box.py` | generator: parameters, geometry, checks, STL export |
-| `src/make_lga3647_cpu.py` | simplified CPU model, STL export |
-| `src/gpu_assembly.py`, `src/mlx_assembly.py` | stiffness-matrix assembly on the GPU: CuPy (CUDA), MLX (Apple GPU, benchmark only) |
-| `src/fea_mesh.py`, `src/fea_solve.py` | meshing (gmsh) and the load cases |
-| `src/cpu_assembly.py`, `src/test_gpu_assembly.py` | multi-process CPU assembly, GPU-vs-CPU matrix comparison |
-| `src/run_all_cases.sh` | meshes both shapes and runs all 12 cases |
-| `src/gcode_regions.py`, `src/printed_material.py`, `src/fea_mesh_stl.py`, `src/voxel_fea.py` | as-printed model: G-code reader, direction-dependent material, STL mesher, line-resolved voxel solver |
-| `src/slice_print_variants.py`, `src/run_printed_queue.sh` | slicing of the print-setting variants, resumable job queue |
-| `src/compare_printed_variants.py` | safety factors of several shapes from their as-printed runs (peak and 1–2 mm from it) |
-| `Dockerfile` | container with the as-printed GPU load test (CUDA 13) |
-| `src/build_interactive_3d.py`, `src/test_interactive_3d.py` | the interactive 3D page and its mouse-interaction tests |
-| `src/` (others) | renders, stress pictures, figures, removal sweep, heat and creep estimates, document and report builders, Bambu project |
-| `docs/` | design, simulation, GPU assembly, printing and memory-bandwidth notes; the HTML report; result data and images |
+| [`models/`](models/README.md) | current box: base and lid STLs, X2D project, GLB, CPU model |
+| [`models/earlier_layout/`](models/earlier_layout/README.md) | earlier version: base and lid STLs, X2D project |
+| [`src/`](src/README.md) | generator, meshing, solver, GPU assembly, figures, report builders |
+| [`docs/`](docs/README.md) | documents, reports, plans, interactive 3D page |
+| [`docs/data/`](docs/data/README.md) | result data |
+| [`docs/data/solver_logs/`](docs/data/solver_logs/README.md) | solver logs |
+| [`docs/images/`](docs/images/README.md) | renders, stress pictures, figures |
 
 ## Reproduce
 

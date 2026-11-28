@@ -6,7 +6,7 @@ Source: [`src/make_lga3647_box.py`](../src/make_lga3647_box.py). Units are milli
 
 Two versions are in the repository; both hold 12 CPUs at 10.0 mm pitch with the same slot cross-section and lid fit.
 
-- **Upright (current)**, `models/lga3647_cpu_box_base.stl`, `models/lga3647_cpu_box_lid.stl`, `models/lga3647_cpu_box.3mf`: CPUs stand on a short edge, so the box is narrower (66.4 mm) and taller (82.1 mm). Side walls are 60 mm high so the top 16 mm of each CPU's side edges stay free to grip; floor 2.0 mm and walls 1.8 mm since 2026-11-28 (3.0 mm before). This is what `src/make_lga3647_box.py` builds. The base was load-tested as printed ([as-printed-simulation.md](as-printed-simulation.md), thinner-walls report).
+- **Upright (current)**, `models/lga3647_cpu_box_base.stl`, `models/lga3647_cpu_box_lid.stl`, `models/lga3647_cpu_box.3mf`: CPUs stand on a short edge, so the box is narrower (66.4 mm) and taller (82.1 mm). Side walls are 60 mm high so the top 16 mm of each CPU's side edges stay free to grip. Since 2026-11-28: floor 2.0 mm, side walls 1.8 mm, end walls 3.0 mm (all 3.0 mm before). The end walls stayed at 3.0 mm because the last slot's 1.4 mm relief recess goes into one of them: at 1.8 mm it left 0.4 mm, thinner than one printed line, and the slicer printed a hole there. This is what `src/make_lga3647_box.py` builds. The base was load-tested as printed ([as-printed-simulation.md](as-printed-simulation.md), thinner-walls report).
 - **Earlier layout**, `models/earlier_layout/`: CPUs stand on a long edge (88.3 × 129.8 × 63.6 mm closed), 3.0 mm floor and walls, with the reinforcement described below. Simulated in solid plastic only ([simulation.md](simulation.md)); the X2D project holds the base with Bambu Studio's stock settings (2 walls, 15% grid infill). The files are those of commit `81d0be7`; `git checkout 81d0be7 -- src/make_lga3647_box.py` restores the generator that builds them.
 
 ## CPU
@@ -30,12 +30,12 @@ A simplified solid model of one CPU is in [`models/lga3647_cpu_model.stl`](../mo
 | Pitch | 10.0 mm = 6.4 gap + 2.0 rail + 1.6 divider |
 | Slot length | 57.37 mm (0.8 mm longer than the CPU's short edge) |
 | Clearance on CPU thickness | 0.61 mm at maximum thickness |
-| Floor, walls | floor 2.0 mm, walls 1.8 mm (3.0 mm each until 2026-11-28; see the thinner-walls report) |
+| Floor, walls | floor 2.0 mm, side walls 1.8 mm, end walls 3.0 mm (all 3.0 mm until 2026-11-28; see the thinner-walls report) |
 | Side walls | 60.0 mm above the floor, so the top 16 mm of each CPU's side edges stay exposed for gripping |
 | Dividers and end walls | 76.3 mm above the floor (0.23 mm above the tallest CPU); above the side walls the dividers are 42 mm wide |
 | Plinth (lid seat) | 22.0 mm high |
 | Lid | walls 2.4 mm, top 3.6 mm, 0.3 mm clearance to the base, 0.2 mm gap to the divider tops |
-| Closed size | 66.4 × 127.4 × 82.1 mm, 0.69 L |
+| Closed size | 66.4 × 129.8 × 82.1 mm, 0.71 L |
 
 ![Close-up of the slots](images/renders/lga3647_cpu_box_07_closeup_slots.png)
 

@@ -1,0 +1,13 @@
+# docs/images
+
+Figures used by the README and the documents.
+
+| File | Content |
+|---|---|
+| `reinforcement_before_after_sections.png` | cross-sections of the three reinforced spots, before and after |
+| `removal_sweep.png` | single-CPU removal sweep of the upright layout |
+| `lab_machine_memory_bandwidth_intel_pcm.png` | memory bandwidth during multi-process CPU assembly |
+| `renders/` | renders of the box ([README](renders/README.md)) |
+| `stress/` | stress pictures, solid plastic, earlier layout ([README](stress/README.md)) |
+| `stress_printed/` | stress pictures, as printed, upright base with 3.0 mm walls ([README](stress_printed/README.md)) |
+| `stress_printed_thin_walls/` | stress pictures, as printed, the current box (1.8 mm side walls, 3.0 mm end walls) ([README](stress_printed_thin_walls/README.md)) |
