@@ -178,6 +178,10 @@ outside the repository, never in it.
   repository layout lists folders only; explanations go to `docs/`.
 - No host names, IP addresses, user names, machine paths or access tokens in
   files or commit messages. Hardware model names are fine.
+- Local secrets (Telegram, GitHub, a cloud provider) live in `.env` at the repository
+  root, which is git-ignored and outside the Docker build context. Read them
+  from there; never copy them into a tracked file, a command line that is
+  logged, or a commit message.
 - `docs/` holds markdown files led by figures and tables (charts, pictures);
   a text-only document does not belong there. HTML pages go in `docs/html/`.
 - Every change gets a bullet in `changelog/YYYY-MM-DD.md` for the day it is
