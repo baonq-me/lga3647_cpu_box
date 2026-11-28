@@ -18,7 +18,7 @@ for i, r in enumerate(rows):
     ax.barh(i, l, left=d, height=0.56, color=ORANGE, edgecolor=SURFACE, linewidth=2, zorder=3)
     lo, hi = tot["range"]
     ax.text(d + l + top * 0.012, i, f"{tot['median']:.1f} s  (range {lo:.1f}–{hi:.1f} s, {r['rounds_used']} rounds)", va="center", ha="left", fontsize=9.5, color=TEXT, zorder=5)
-ax.set_yticks(range(len(rows))); ax.set_yticklabels([r["machine"].replace(" (", "\n(").replace(", one", "\none") for r in rows], color=TEXT)
+ax.set_yticks(range(len(rows))); ax.set_yticklabels([r["machine"].replace(" (", "\n(").replace(", one", "\none").replace("V2, 4", "V2,\n4") for r in rows], color=TEXT)
 ax.set_xlim(0, top * 1.55); ax.set_ylim(-0.6, len(rows) - 0.4)
 ax.grid(axis="x", color=GRID, lw=0.8, zorder=0); ax.tick_params(length=0, colors=TEXT2); ax.tick_params(axis="y", colors=TEXT)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)

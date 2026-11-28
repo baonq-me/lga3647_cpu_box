@@ -84,7 +84,7 @@
 
 ![Label points from the G-code on one CPU core per machine](docs/images/label_points_benchmark.png)
 
-- The step that labels the 30.3 million points from the G-code (12% of the run above), alone, on one CPU core: Apple M4 35.9 s, GB10 (Cortex-X925 core) 38.6 s, Threadripper PRO 5965WX 49.2 s, Neoverse-V2 53.6 s (medians).
+- The step that labels the 30.3 million points from the G-code (12% of the run above), alone, on one CPU core: Apple M4 35.9 s, GB10 (Cortex-X925 core) 38.6 s, Threadripper PRO 5965WX 49.2 s, Google Axion (Neoverse-V2) 53.6 s (medians).
 - Drawing the 392 layers takes about three quarters of it; the labels are identical on all four machines.
 - GB10: its first round took 107 s and is left out (the machine's memory was largely in use by another job). Details: [docs/gpu-assembly.md](docs/gpu-assembly.md#labelling-points-from-the-g-code-one-cpu-core).
 

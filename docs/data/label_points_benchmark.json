@@ -1,5 +1,5 @@
 {
- "what": "Time of the 'Label points from the G-code' step of fea_solve.py on one CPU core: the as-printed base on the fine mesh, 30,301,728 sample points (8 per corner cell, seed 0), 392 G-code layers; split into drawing the layers (Regions.layer: PIL lines + SciPy filters) and looking the points up. Same script (src/label_points_benchmark.py), Python 3.12, numpy 2.5.5, scipy 1.18.1, pillow 13.0.0, trimesh 5.2.2 on every machine, 2026-11-28 (Neoverse-V2: 2026-11-29). The label checksum is the same on every machine and round.",
+ "what": "Time of the 'Label points from the G-code' step of fea_solve.py on one CPU core: the as-printed base on the fine mesh, 30,301,728 sample points (8 per corner cell, seed 0), 392 G-code layers; split into drawing the layers (Regions.layer: PIL lines + SciPy filters) and looking the points up. Same script (src/label_points_benchmark.py), Python 3.12, numpy 2.5.5, scipy 1.18.1, pillow 13.0.0, trimesh 5.2.2 on every machine, 2026-11-28 (Google Axion: 2026-11-29). The label checksum is the same on every machine and round.",
  "gcode_layers": 392,
  "points": 30301728,
  "gb10_pinning": "taskset -c 7 (a Cortex-X925 core)",
@@ -113,7 +113,7 @@
    ]
   },
   {
-   "machine": "Neoverse-V2 (4 cores)",
+   "machine": "Google Axion (Neoverse-V2, 4 cores)",
    "cpu": "Neoverse-V2",
    "arch": "aarch64",
    "python": "3.12.3",
