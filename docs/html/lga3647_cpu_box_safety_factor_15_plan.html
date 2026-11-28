@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety Factor 15 Plan</title><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#c9c6bd;--card:#fff;--line:#e4e1d8;--acc:#257de0;--acc2:#f47230;--ok:#3f8f5a;--bad:#c0503a;--soft:#6b6f76;--gpu:#257de0;--cpu:#d49a3a;--setup:#9aa0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--setup:#6c7178}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--setup:#6c7178}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px 16px}
+main{max-width:1040px;margin:auto} h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:30px 0 8px} .sub{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle} th{color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto} .num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:22px;min-width:160px} .bar span{position:absolute;left:0;top:3px;height:16px;border-radius:0 4px 4px 0} .bar span.l{background:var(--acc2)} .bar span.b{background:var(--acc)} .bar b{position:absolute;top:2px;font-size:12.5px;font-weight:600;white-space:nowrap} .wide .bar{min-width:330px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px} .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px} .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px} .tile b{display:block;font-size:22px} .tile small{color:var(--soft)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .step{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:13.5px;max-width:200px} .step b{display:block} .arrow{color:var(--soft);font-size:18px}
+.rec{border-left:4px solid var(--acc)} .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--fg)}
+ul{margin:6px 0;padding-left:20px} code{font-size:13px}
+.pro li::marker{content:"+  ";color:var(--ok)} .con li::marker{content:"–  ";color:var(--bad)}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+.gantt{min-width:720px} .grow{display:flex;align-items:center;margin:6px 0} .glab{width:160px;flex:none;font-size:13px;font-weight:600} .glab small{display:block;font-weight:400;color:var(--soft)}
+.gtrack{position:relative;flex:1;height:28px;background:color-mix(in srgb,var(--muted) 25%,transparent);border-radius:5px}
+.seg{position:absolute;top:3px;height:22px;border-radius:4px;color:#fff;font-size:11px;line-height:22px;padding:0 4px;overflow:hidden;white-space:nowrap;box-sizing:border-box;border-right:1px solid var(--card)} .seg.gpu{background:var(--gpu)} .seg.cpu{background:var(--cpu)} .seg.setup{background:var(--setup)}
+.ticks{position:relative;height:18px;margin-left:160px;font-size:11px;color:var(--soft)} .ticks span{position:absolute;transform:translateX(-50%)}
+</style></head><body><main>
+<h1>Thinner again: safety factor about 15×</h1>
+<p class="sub">Plan, 2026-11-28. Goal: less filament. The printed base may drop from a carrying safety factor of 51.6× to about 15×. Same method as the last comparison: three variants, built, sliced, load-tested as printed on two meshes, the lightest one that passes wins.</p>
+
+<h2>1. Where the box stands now</h2>
+<div class="tiles">
+<div class="tile"><small>Lowest carrying safety factor (1–2 mm from the peak, both meshes)</small><b>51.6×</b><small>LC3, held by one end; target now about 15×</small></div>
+<div class="tile"><small>Levering limit, divider (LC7) / rail (LC8)</small><b>10.8 / 8.4 N</b><small>one CPU weighs 1.1 N</small></div>
+<div class="tile"><small>Lid, 100 N on top (solid plastic)</small><b>12.8×</b><small>already below 15×: the lid top stays 3.6 mm</small></div>
+<div class="tile"><small>Filament, base + lid</small><b>253.6 g</b><small>167.2 + 86.4 g</small></div>
+</div>
+<div class="card"><b>What the last comparison showed</b>
+<ul><li>Thinning the side walls from 3.0 to 1.8 mm barely moved the carrying safety factor (50.0× → 51.6×). The largest stresses sit in the <b>plinth shoulder</b> (LC3) and at the <b>divider / side-wall corner</b> (LC4, LC7, LC8), not in the walls.</li>
+<li>So walls alone will not bring the box near 15×, and they no longer hold much filament. The big filament holders are the 11 <b>dividers</b> (1.6 mm, 76 mm tall) and the <b>lid walls</b> (2.4 mm), which also make the plinth.</li>
+<li>Rule from the end-wall window: every wall at least two printed lines (0.85 mm) after the last slot's 1.4 mm relief recess; every new variant's G-code is checked against its STL for holes.</li></ul></div>
+
+<h2>2. Single changes, measured on the generator (STL volume)</h2>
+<div class="card scroll"><table><tr><th>Change from today's box</th><th class="num">Base cm³</th><th class="num">Lid cm³</th><th>Base + lid saved</th><th>Checks</th></tr>
+<tr><td>none (today)</td><td class="num">148.7</td><td class="num">80.4</td><td><div class="bar"><b style="left:0">–</b></div></td><td>15 / 15</td></tr>
+<tr><td>dividers 1.6 → 1.2 mm (box 4.4 mm shorter, pitch 9.6 mm, same CPU gap)</td><td class="num">132.8</td><td class="num">78.1</td><td><div class="bar"><span class="b" style="width:52px"></span><b style="left:58px">18.2 cm³</b></div></td><td>15 / 15</td></tr>
+<tr><td>lid walls 2.4 → 1.8 mm (also narrows the plinth)</td><td class="num">143.5</td><td class="num">66.3</td><td><div class="bar"><span class="b" style="width:55px"></span><b style="left:61px">19.3 cm³</b></div></td><td>15 / 15</td></tr>
+<tr><td>side walls 1.8 → 1.2 mm</td><td class="num">139.2</td><td class="num">79.4</td><td><div class="bar"><span class="b" style="width:30px"></span><b style="left:36px">10.5 cm³</b></div></td><td>15 / 15</td></tr>
+<tr><td>end walls 3.0 → 2.4 mm (1.0 mm left behind the recess)</td><td class="num">142.8</td><td class="num">79.7</td><td><div class="bar"><span class="b" style="width:19px"></span><b style="left:25px">6.6 cm³</b></div></td><td>15 / 15</td></tr>
+<tr><td>lid top 3.6 → 3.0 mm</td><td class="num">148.7</td><td class="num">75.2</td><td><div class="bar"><span class="b" style="width:15px"></span><b style="left:21px">5.2 cm³</b></div></td><td>15 / 15, but lid would fall below 12.8×: <b>not used</b></td></tr>
+<tr><td>floor 2.0 → 1.6 mm</td><td class="num">145.6</td><td class="num">80.0</td><td><div class="bar"><span class="b" style="width:10px"></span><b style="left:16px">3.5 cm³</b></div></td><td><b>fails</b> single-body check (sliver at the rails): <b>not used</b></td></tr>
+<tr><td>side walls 0.9 mm (two lines)</td><td class="num">107.4*</td><td class="num">62.5*</td><td>–</td><td><b>fails</b>: a CPU pushed to a slot end touches the lid: <b>not used</b></td></tr>
+</table><p class="sub">Generator runs of 2026-11-28 with only the named constants changed (<code>PLATE</code>, <code>LID_WALL</code>, <code>WALL</code>, <code>END_WALL</code>, <code>LID_TOP</code>, <code>FLOOR</code>). * together with the B2 changes below. Bars to scale.</p></div>
+
+<h2>3. Three variants</h2>
+<div class="card scroll wide"><table><tr><th>Variant</th><th>Side / end walls</th><th>Dividers</th><th>Lid walls</th><th class="num">Base / lid cm³</th><th>Filament estimate, base + lid</th><th>Closed box</th></tr>
+<tr><td><b>Today</b></td><td>1.8 / 3.0</td><td>1.6</td><td>2.4</td><td class="num">148.7 / 80.4</td><td><div class="bar"><span class="b" style="width:125px"></span><span class="l" style="left:125px;width:65px"></span><b style="left:196px">254 g</b></div></td><td>66.4 × 129.8 × 82.1</td></tr>
+<tr><td><b>B1</b> walls only</td><td>1.2 / 2.4</td><td>1.6</td><td>1.8</td><td class="num">128.3 / 64.9</td><td><div class="bar"><span class="b" style="width:108px"></span><span class="l" style="left:108px;width:52px"></span><b style="left:166px">214 g (−40 g, −16%)</b></div></td><td>64.0 × 127.4 × 82.1</td></tr>
+<tr><td><b>B2</b> + thinner dividers</td><td>1.2 / 2.4</td><td>1.2</td><td>1.8</td><td class="num">112.8 / 63.0</td><td><div class="bar"><span class="b" style="width:95px"></span><span class="l" style="left:95px;width:51px"></span><b style="left:152px">195 g (−59 g, −23%)</b></div></td><td>64.0 × 123.0 × 82.1</td></tr>
+<tr><td><b>B3</b> + thin lid walls</td><td>1.2 / 2.4</td><td>1.2</td><td>1.2</td><td class="num">107.9 / 49.6</td><td><div class="bar"><span class="b" style="width:91px"></span><span class="l" style="left:91px;width:40px"></span><b style="left:137px">175 g (−79 g, −31%)</b></div></td><td>62.8 × 121.8 × 82.1</td></tr>
+</table><p class="legend sub"><span style="background:var(--acc)"></span>base<span style="background:var(--acc2)"></span>lid · All in mm; floor 2.0, lid top 3.6, plinth 22 mm, side-wall height 60 mm unchanged; all 15 generator checks pass for B1–B3. Filament estimated from today's grams per cm³ of STL (base 1.12, lid 1.08); step 2 replaces it with the slicer's figure.</p></div>
+
+<div class="grid3">
+<div class="card"><b>B1: walls only</b>
+<ul class="pro"><li>Dividers unchanged: levering stays close to today's 10.8 N</li><li>Smallest risk; −40 g</li></ul>
+<ul class="con"><li>Walls carry little: probably stays far above 15×, so filament is left on the table</li></ul></div>
+<div class="card rec"><b>B2: + 1.2 mm dividers</b><span class="tag">expected winner</span>
+<ul class="pro"><li>Takes the largest single holder of filament; box 6.8 mm shorter; −59 g</li><li>CPU gap per slot unchanged (only the pitch shrinks)</li></ul>
+<ul class="con"><li>Levering limit falls roughly with thickness² (estimate 10.8 → about 6 N); dividers flex about 2.4× more per newton</li></ul></div>
+<div class="card"><b>B3: + 1.2 mm lid walls</b>
+<ul class="pro"><li>Lightest: −79 g (−31%)</li><li>Thins the plinth, where LC3 peaks: most likely to land near 15×</li></ul>
+<ul class="con"><li>Lid walls 1.2 mm and a narrower plinth: lid LC5 may drop below 10×; lid must be retested</li><li>Lid rim fit (lead-in, detents) to be checked on a print</li></ul></div></div>
+
+<h2>4. Pass rules (open choice, defaults proposed)</h2>
+<div class="card"><ul>
+<li><b>Base, carrying</b> (LC3, LC4, LC4b): lowest safety factor 1–2 mm from the peak, both meshes, <b>≥ 15×</b>. The peak at the sharp divider corner stays reported but does not decide (it changes with the mesh, today 5.56×).</li>
+<li><b>Base, levering</b> (LC7, LC8): limit force <b>≥ 5 N</b> (4.5 × one CPU's weight), same metric.</li>
+<li><b>Lid</b> (solid plastic, as before): LC5 (100 N on top) <b>≥ 10×</b>, LC6 (upside down, 12 CPUs) <b>≥ 15×</b>.</li>
+<li><b>Print</b>: no hole in the G-code that the STL does not have (<code>gcode_holes.py</code>), no slicer errors, no supports.</li>
+<li>Winner: the variant with the least filament that passes everything. If none passes, keep today's box; if B3 passes the base but not the lid, B3's base with B2's lid walls is built and checked.</li></ul></div>
+
+<h2>5. Steps</h2>
+<div class="card"><div class="flow">
+<div class="step"><b>1. Build</b>B1–B3 from the generator (constants only); 15 checks; Fable subagent for the model work</div><span class="arrow">→</span>
+<div class="step"><b>2. Slice</b>X2D, 4 walls, 5 + 5 solid, 15% gyroid; filament and time; G-code hole check</div><span class="arrow">→</span>
+<div class="step"><b>3. Mesh</b>STL meshes, standard 1.5 / 0.6 and finer 1.2 / 0.45 mm (on the Mac)</div><span class="arrow">→</span>
+<div class="step"><b>4. Solve</b>30 base runs as printed + 6 lid runs solid</div><span class="arrow">→</span>
+<div class="step"><b>5. Compare</b><code>compare_printed_variants.py</code>, pick winner, run its LC1 / LC2</div><span class="arrow">→</span>
+<div class="step"><b>6. Publish</b>models, renders, 3D page, X2D project, charts, report, README, changelog; commit and push</div></div></div>
+<div class="card scroll"><table><tr><th>Case</th><th>B1 std</th><th>B1 fine</th><th>B2 std</th><th>B2 fine</th><th>B3 std</th><th>B3 fine</th></tr>
+<tr><td>LC3 held by one end</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>LC4 standing on its end</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>LC4b lying on its long side</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>LC7 divider levered</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>LC8 one rail segment</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+<tr><td>Lid LC5, LC6 (solid)</td><td colspan="2">● ●</td><td colspan="2">● ●</td><td colspan="2">● ●</td></tr>
+</table><p class="sub">LC1 (on a table) and LC2 (bridged) were at 915× and more; they run only for the winner. 36 runs, then 2–4 for the winner.</p></div>
+
+<h2>6. Machines</h2>
+<div class="grid2">
+<div class="card rec"><b>Own GPUs + one rented 4 × RTX 4090 node</b><span class="tag">recommended</span>
+<ul class="pro"><li>About 40 minutes to all results, renting included</li><li>Under $2 at the rates seen on 2026-11-28 ($1.28–1.87 per hour for 4 cards)</li></ul>
+<ul class="con"><li>Rental may fail to boot (3-minute rule, try the next offer); results copied back through the T4 machine as last time</li></ul></div>
+<div class="card"><b>Own GPUs only</b> (RTX 4090, 2 × RTX A3000, Tesla T4)
+<ul class="pro"><li>No rental, no copy-back, no cost</li></ul>
+<ul class="con"><li>About 2 to 2.5 hours: the RTX 4090 takes every finer mesh, the slower cards one standard-mesh case each</li><li>The RTX 4090 is shared with another user's jobs</li></ul></div></div>
+<div class="card scroll"><div class="gantt">
+<div class="ticks"><span style="left:0%">0</span><span style="left:20%">10 min</span><span style="left:40%">20</span><span style="left:60%">30</span><span style="left:80%">40</span><span style="left:100%">50</span></div>
+<div class="grow"><div class="glab">Mac<small>build, slice, mesh</small></div><div class="gtrack"><span class="seg cpu" style="left:0;width:36%">build + slice + mesh 6 meshes</span></div></div>
+<div class="grow"><div class="glab">Rented 4090 × 4<small>finer meshes</small></div><div class="gtrack"><span class="seg setup" style="left:0;width:14%">rent</span><span class="seg setup" style="left:36%;width:6%">upload</span><span class="seg gpu" style="left:42%;width:52%">15 finer-mesh runs, 4 cards</span></div></div>
+<div class="grow"><div class="glab">Own RTX 4090<small>standard meshes</small></div><div class="gtrack"><span class="seg gpu" style="left:36%;width:50%">10 standard runs</span></div></div>
+<div class="grow"><div class="glab">A3000 × 2, T4<small>standard + lid</small></div><div class="gtrack"><span class="seg gpu" style="left:36%;width:60%">5 standard runs + 6 lid runs</span></div></div>
+</div><p class="legend sub"><span style="background:var(--cpu)"></span>Mac<span style="background:var(--setup)"></span>renting / upload<span style="background:var(--gpu)"></span>solves · Times from the runs of 2026-11-28 (RTX 4090: standard 2.4–4.2 min, finer 4.8–7.8 min per case); the thinner bases have fewer elements, so this is an upper estimate. Total from start to published result: about 1.5 hours.</p></div>
+
+<h2>7. Risks</h2>
+<div class="card"><ul>
+<li><b>Levering:</b> 1.2 mm dividers are the likeliest failure of the 5 N rule; if B2 fails only there, a B2 with 1.4 mm dividers is the fallback (one more variant, 10 runs).</li>
+<li><b>Holes in the print:</b> 1.2 mm walls are about three lines; the end wall keeps 1.0 mm behind the relief recess (two lines). The G-code check runs before any solve.</li>
+<li><b>Tip-over:</b> the footprint narrows from 66.4 to 64.0 / 62.8 mm; the tip-over angle (today 39.7°) is recomputed.</li>
+<li><b>Fit:</b> lid walls and plinth change together; the generator's lid, detent and removal checks cover the shape, not the print tolerance.</li>
+<li><b>Mesher:</b> gmsh on STLs can fail or make flat tetrahedra; retry with another <code>SUBDIV</code> as before.</li></ul></div>
+
+<h2>8. Recommendation</h2>
+<div class="card rec">Run all three variants in one go, own GPUs plus one rented 4 × RTX 4090 node. Expected winner <b>B2</b> (−59 g) if the levering rule holds; <b>B3</b> (−79 g) wins if its lid passes. Decisions needed before starting: the pass rules in section 4 (15× carrying, 5 N levering, lid ≥ 10× / 15×) and whether to rent.</div>
+<p class="sub">Volumes from the generator; filament is an estimate until step 2; strength numbers come only from the runs.</p>
+</main></body></html>
