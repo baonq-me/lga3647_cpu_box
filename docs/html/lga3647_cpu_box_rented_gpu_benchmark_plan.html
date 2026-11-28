@@ -22,8 +22,8 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 @media (max-width:640px){.blab{width:118px;font-size:12px}.btrack{min-width:0}.btrack b{font-size:11px}.step{max-width:none;flex:1 1 100%}.arrow{display:none}.grid3{grid-template-columns:1fr}}
 </style></head><body><main>
 
-<h1>Benchmark plan: rented A30, A100, H100 and CMP 170HX</h1>
-<p class="sub">Plan, 2026-11-28 (widened from A100 and 170HX to four cards). Goal: add rows to the solver benchmark, which times the stiffness-matrix assembly of the same lid and base meshes. The method is the one used for the RTX 3090 and RTX 5090 rows. When the runs are done: update <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the data and the chart, then commit and push.</p>
+<h1>Benchmark plan: rented A40, A100, H100, CMP 170HX, GB10 and RTX PRO 4000</h1>
+<p class="sub">Plan, 2026-11-28 (widened from A100 and 170HX to six cards; A40 in place of the A30, which a cloud provider does not offer; GB10 and RTX PRO 4000 added). Goal: add rows to the solver benchmark, which times the stiffness-matrix assembly of the same lid and base meshes. The method is the one used for the RTX 3090 and RTX 5090 rows. When the runs are done: update <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the data and the chart, then commit and push.</p>
 
 <h2>1. Where the benchmark stands</h2>
 <div class="card">
@@ -40,11 +40,13 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <div class="brow"><div class="blab">RTX 5090</div><div class="btrack"><span style="width:9%"></span><b style="left:10%">1.5–2.2 s</b></div></div>
 <div class="brow"><div class="blab"><b>H100 (new)</b></div><div class="btrack"><span class="new" style="width:10%"></span><b style="left:11%">to measure</b></div></div>
 <div class="brow"><div class="blab"><b>A100 (new)</b></div><div class="btrack"><span class="new" style="width:16%"></span><b style="left:17%">to measure</b></div></div>
-<div class="brow"><div class="blab"><b>A30 (new, if offered)</b></div><div class="btrack"><span class="new" style="width:22%"></span><b style="left:23%">to measure</b></div></div>
+<div class="brow"><div class="blab"><b>A40 (new)</b></div><div class="btrack"><span class="new" style="width:22%"></span><b style="left:23%">to measure</b></div></div>
+<div class="brow"><div class="blab"><b>RTX PRO 4000 (new)</b></div><div class="btrack"><span class="new" style="width:20%"></span><b style="left:21%">to measure</b></div></div>
+<div class="brow"><div class="blab"><b>GB10 (new)</b></div><div class="btrack"><span class="new" style="width:26%"></span><b style="left:27%">to measure</b></div></div>
 <div class="brow"><div class="blab"><b>CMP 170HX (new)</b></div><div class="btrack"><span class="new" style="width:30%"></span><b style="left:31%">to measure</b></div></div>
 </div>
-<p class="sub" style="margin-bottom:0">Source: <code>docs/data/solver_benchmark.json</code>. The new cards are all data-centre or mining parts. The CuPy assembly runs in float64, which consumer cards run at a small fraction of their speed, so these rows show what full FP64 and HBM memory bring to this step. Three of them use the GA100 chip:</p>
-<ul class="sub"><li><b>A100</b>: full FP64, 40 GB.</li><li><b>A30</b>: half an A100, 24 GB.</li><li><b>CMP 170HX</b>: mining part, 8 GB, reduced FP64 and FMA throughput, narrow PCIe link.</li><li><b>H100</b>: the next generation (GH100), 80 GB.</li></ul>
+<p class="sub" style="margin-bottom:0">Source: <code>docs/data/solver_benchmark.json</code>. The new cards are data-centre, mining, workstation and desktop parts. The CuPy assembly runs in float64, which consumer cards run at a small fraction of their speed, so these rows show what full FP64 and HBM memory bring to this step, the A40 shows a data-centre card without them, the GB10 shows a desktop chip whose GPU shares one memory with its Arm CPU, and the RTX PRO 4000 shows a current single-slot workstation card:</p>
+<ul class="sub"><li><b>A100</b>: GA100, full FP64, 40 GB HBM2.</li><li><b>A40</b>: GA102, the RTX 3090's chip, 48 GB GDDR6, FP64 at the consumer rate: a direct pair with the RTX 3090 row.</li><li><b>CMP 170HX</b>: GA100 mining part, 8 GB, reduced FP64 and FMA throughput, narrow PCIe link.</li><li><b>H100</b>: the next generation (GH100), 80 GB.</li><li><b>GB10</b>: Grace Blackwell desktop chip (DGX Spark class): 20 Arm cores and a Blackwell GPU sharing 128 GB LPDDR5X, FP64 at the consumer rate. Comparable with the Apple M4 row: also unified memory, but CUDA and float64.</li><li><b>RTX PRO 4000</b>: Blackwell workstation card (GB203), 24 GB GDDR7, single slot, FP64 at the consumer rate. The same generation as the RTX 5090, at a fraction of its size and power.</li></ul>
 </div>
 
 <h2>2. What is on offer (a cloud provider snapshot)</h2>
@@ -52,33 +54,33 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <p style="margin-top:0">Taken 2026-11-28 with the filters of the existing rental script: one GPU, CUDA ≥ 13, reliability ≥ 0.98, network ≥ 300/200 Mbit/s, ≥ 24 GB RAM, ≥ 40 GB disk, direct SSH port, offers in China left out. Prices are per hour and change by the minute.</p>
 <div class="scroll"><table>
 <tr><th>Card</th><th class="num">Cheapest</th><th>Verified host</th><th>PCIe to host</th><th>Host RAM</th><th class="num">Next offers</th></tr>
-<tr><td><b>A30 24 GB</b> <span class="tag no">none listed</span></td><td class="num">–</td><td>–</td><td>–</td><td>–</td><td class="num">0 offers, even with every filter removed</td></tr>
+<tr><td><b>A40 48 GB</b></td><td class="num">$0.469</td><td>yes</td><td>3.0 x16, 11.7 GB/s</td><td>126 GB</td><td class="num">$0.602, $0.682</td></tr>
 <tr><td><b>A100 SXM4 40 GB</b></td><td class="num">$0.442</td><td>yes</td><td>4.0 x16, 11.7 GB/s</td><td>83 GB</td><td class="num">$0.522 (80 GB), $0.669</td></tr>
 <tr><td>A100 PCIe 40 GB</td><td class="num">$0.602</td><td>yes</td><td>4.0 x16, 24.4 GB/s</td><td>126 GB</td><td class="num">$0.605, $0.615</td></tr>
 <tr><td><b>H100 SXM 80 GB</b></td><td class="num">$2.336</td><td>yes</td><td>5.0 x16, 54.7 GB/s</td><td>123 GB</td><td class="num">only offer</td></tr>
 <tr><td>H100 PCIe 80 GB</td><td class="num">$2.430</td><td>yes</td><td>4.0 x16, 27.0 GB/s</td><td>286 GB</td><td class="num">$2.738, $2.847</td></tr>
 <tr><td>H100 NVL 94 GB</td><td class="num">$4.046</td><td>yes</td><td>5.0 x16, 54.9 GB/s</td><td>94 GB</td><td class="num">only offer</td></tr>
+<tr><td><b>RTX PRO 4000 24 GB</b></td><td class="num">$0.245</td><td>yes</td><td>4.0 x16, 26.7 GB/s</td><td>31 GB</td><td class="num">$0.268, $0.269</td></tr>
+<tr><td><b>GB10 128 GB unified</b></td><td class="num">$0.296</td><td>yes</td><td>on-chip (no PCIe copy)</td><td>122 GB (shared)</td><td class="num">$0.339, $0.350</td></tr>
 <tr><td><b>CMP 170HX</b></td><td class="num">$0.215</td><td>no (reliability 0.994)</td><td>2.0 x4, 1.5 GB/s</td><td>31 GB</td><td class="num">$0.269, $0.296</td></tr>
 <tr><td>CMP 170HX, verified host</td><td class="num">$0.470</td><td>yes</td><td>2.0 x16, 6.3 GB/s</td><td>144 GB</td><td class="num">$0.471, $0.510</td></tr>
 </table></div>
 <ul class="sub" style="margin-bottom:0">
-<li><b>A30</b>: not among the GPU models a cloud provider lists today, on-demand or interruptible. The rental step checks again at run time. If still none, the A30 is skipped and reported as not available; no other card stands in for it without your approval.</li>
+<li><b>A30</b>: not among the GPU models a cloud provider lists today, on-demand or interruptible, so the A40 takes its place.</li>
 <li><b>H100</b>: SXM and PCIe cost about the same. SXM is cheaper by $0.09/h and has the faster host link (copy-back).</li>
+<li><b>GB10</b>: Arm64 host (aarch64). Every pinned package has an aarch64 wheel for Python 3.12 (CuPy 14.2.0, NumPy, SciPy, manifold3d, shapely, matplotlib; scikit-fem, meshio and trimesh are pure Python), and the CUDA 13.0.1 image is multi-architecture.</li>
 <li><b>170HX</b>: the listings give 40–64 GB of "GPU RAM", but the card has 8 GB. The first step after boot reads <code>nvidia-smi</code>.</li>
 </ul>
 </div>
 
 <h2>3. Options</h2>
 <div class="grid3">
-<div class="card"><b>A. The three cheap cards: A100, 170HX, A30 if offered</b> <span class="sub">≈ $0.15</span>
-<ul class="pro"><li>Almost free</li><li>Same chip (GA100) in a data-centre and a mining product</li></ul>
-<ul class="con"><li>No current-generation data-centre point</li><li>A30 probably missing today</li></ul></div>
-<div class="card rec"><b>B. All four: H100 SXM, A100 SXM4, 170HX, A30 if offered</b><span class="tag">recommended</span> <span class="sub">≈ $0.65</span>
+<div class="card"><b>A. The five cheap cards: A100, A40, RTX PRO 4000, GB10, 170HX</b> <span class="sub">≈ $0.34</span>
+<ul class="pro"><li>Almost free</li><li>GA100 in a data-centre and a mining product; GA102 (A40) next to its consumer twin, the RTX 3090; GB10 next to the Apple M4; RTX PRO 4000 next to the RTX 5090</li></ul>
+<ul class="con"><li>No current-generation data-centre point</li></ul></div>
+<div class="card rec"><b>B. All six: A100 SXM4, A40, RTX PRO 4000, GB10, 170HX, H100 SXM</b><span class="tag">recommended</span> <span class="sub">≈ $0.81</span>
 <ul class="pro"><li>Covers the request; the H100 adds about $0.50</li><li>Shows two generations of data-centre FP64 next to the RTX 5090</li><li>The cards run one after another, so a failure costs only that card's minutes</li></ul>
 <ul class="con"><li>H100 at $2.34/h: a stuck run costs more. Hard limit of 20 min per card</li><li>Only one H100 SXM offer passes the filters; if it is gone, the H100 PCIe ($2.43/h) is taken</li></ul></div>
-<div class="card"><b>C. All four, with a stand-in for a missing A30</b> <span class="sub">≈ $0.70</span>
-<ul class="pro"><li>Four new rows whatever the market has</li></ul>
-<ul class="con"><li>A stand-in (for example a Tesla V100, another FP64 card) is not the card asked for</li><li>Needs a decision now on which card stands in</li></ul></div>
 </div>
 
 <h2>4. Method: same as the RTX 3090 and RTX 5090 rows</h2>
@@ -94,7 +96,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 
 <h2>5. Steps (one card after another)</h2>
 <div class="flow">
-<div class="step"><b>1. Rent</b>Order: A100 SXM4 ≤ $0.50/h, 170HX ≤ $0.30/h, A30 ≤ $0.60/h, H100 ≤ $2.60/h; at most 3 offers per card</div><span class="arrow">→</span>
+<div class="step"><b>1. Rent</b>Order: A100 SXM4 ≤ $0.50/h, A40 ≤ $0.55/h, RTX PRO 4000 ≤ $0.35/h, GB10 ≤ $0.40/h, 170HX ≤ $0.30/h, H100 ≤ $2.60/h; at most 3 offers per card</div><span class="arrow">→</span>
 <div class="step"><b>2. Gate</b><code>nvidia-smi</code>: name, total memory, driver</div><span class="arrow">→</span>
 <div class="step"><b>3. Setup + upload</b>venv with uv, <code>src/</code>, two meshes (66 MB)</div><span class="arrow">→</span>
 <div class="step"><b>4. Benchmark</b>3 × (lid, base); raw log kept</div><span class="arrow">→</span>
@@ -107,18 +109,28 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <b>Changes to the rental script before renting</b> (scratch copy, not in the repository)
 <ul>
 <li>It only takes verified hosts by default, and no 170HX offer under $0.47 is verified. The 170HX is rented with <code>any</code>.</li>
-<li>Its boot check matches the last word of the card name against <code>nvidia-smi</code>. "SXM4" (<code>NVIDIA A100-SXM4-40GB</code>), "A30" and "SXM"/"PCIe" for the H100 work. A 170HX may report itself as "NVIDIA Graphics Device". The check becomes "one GPU answers", and the name is recorded and checked by hand.</li>
+<li>Its boot check matches the last word of the card name against <code>nvidia-smi</code>. "SXM4" (<code>NVIDIA A100-SXM4-40GB</code>), "A40", "4000" (<code>NVIDIA RTX PRO 4000 Blackwell</code>), "GB10" and "SXM"/"PCIe" for the H100 work. A 170HX may report itself as "NVIDIA Graphics Device". The check becomes "one GPU answers", and the name is recorded and checked by hand.</li>
 <li>Each card has a price cap. An instance that does not answer SSH within 180 s is destroyed and the next offer is tried, at most 3 times per card.</li>
 </ul>
 </div>
 
 <div class="card">
-<b>If a mesh does not fit in GPU memory</b> (only the 170HX, with 8 GB, is at risk; the A30 has 24 GB)
+<b>If a mesh does not fit in GPU memory</b> (only the 170HX, with 8 GB, is at risk; the RTX PRO 4000 has 24 GB, the others 40 GB or more)
 <ul>
 <li>The lid peaked at 9.7–14.1 GiB on other cards (the CuPy pool alone at 6.8–7.9 GiB). The base peaked at 6.4–9.1 GiB, and its run is made either way.</li>
 <li>Base fits: the row shows the base time and "did not fit in 8 GB" for the lid. <code>solver_benchmark_chart.py</code> gets a small change so that a missing time draws a label instead of a bar; today it reads both times without a check.</li>
 <li>Neither fits: no row. One line in <code>docs/gpu-assembly.md</code> records the attempt and the error.</li>
 <li>The assembly batch size is not lowered to make it fit. That would change the method against the other rows.</li>
+</ul>
+</div>
+
+<div class="card">
+<b>Memory on the GB10</b> (one memory for CPU and GPU)
+<ul>
+<li><code>nvidia-smi</code> is expected to report no per-GPU "memory used" on the GB10, because GPU and CPU share the same 128 GB. <code>gpu_bench.py</code> parses that number as an integer and would stop.</li>
+<li>The scratch copy of <code>gpu_bench.py</code> gets a fallback: if <code>nvidia-smi</code> gives no number, the GPU column reports CuPy's peak pool size (already in the assembly line). The RAM column still reports the process's resident memory.</li>
+<li>As for the Apple M4 row, the two columns come from the same memory, overlap, and are not added. The table says so.</li>
+<li>"Copy back" on the GB10 is a copy inside the same memory. It is reported as measured, not compared with PCIe cards.</li>
 </ul>
 </div>
 
@@ -128,7 +140,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <tr><td><code>docs/data/solver_benchmark.json</code></td><td>new rows, in speed order among the NVIDIA rows</td></tr>
 <tr><td><code>README.md</code></td><td>rows in the solver benchmark table; chart picture refreshed</td></tr>
 <tr><td><code>docs/gpu-assembly.md</code></td><td>rows in the table, raw output blocks, the "measured in rented containers" sentence, copy-back times</td></tr>
-<tr><td><code>docs/images/solver_benchmark.png</code></td><td>rebuilt with <code>src/solver_benchmark_chart.py</code> and checked by eye; the figure grows by up to four rows</td></tr>
+<tr><td><code>docs/images/solver_benchmark.png</code></td><td>rebuilt with <code>src/solver_benchmark_chart.py</code> and checked by eye; the figure grows by up to six rows</td></tr>
 <tr><td><code>src/solver_benchmark_chart.py</code></td><td>only if a 170HX lid time is missing, or the taller figure needs a new height</td></tr>
 <tr><td><code>changelog/</code> (day of the run)</td><td>one bullet, with the commit hash</td></tr>
 </table></div>
@@ -138,27 +150,29 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <div class="tiles">
 <div class="tile"><small>A100 SXM4</small><b>≈ $0.09</b><small>about 12 min at $0.442/h</small></div>
 <div class="tile"><small>CMP 170HX</small><b>≈ $0.05</b><small>about 15 min at $0.215/h</small></div>
-<div class="tile"><small>A30</small><b>–</b><small>none offered today</small></div>
+<div class="tile"><small>A40</small><b>≈ $0.09</b><small>about 12 min at $0.469/h</small></div>
+<div class="tile"><small>RTX PRO 4000</small><b>≈ $0.05</b><small>about 12 min at $0.245/h</small></div>
+<div class="tile"><small>GB10</small><b>≈ $0.06</b><small>about 12 min at $0.296/h</small></div>
 <div class="tile"><small>H100 SXM</small><b>≈ $0.47</b><small>about 12 min at $2.336/h</small></div>
 <div class="tile"><small>Budget cap</small><b>$2.00</b><small>stop and report if reached</small></div>
-<div class="tile"><small>Wall time to push</small><b>≈ 75 min</b><small>three or four cards in turn, then publish</small></div>
+<div class="tile"><small>Wall time to push</small><b>≈ 105 min</b><small>six cards in turn, then publish</small></div>
 </div>
 <p class="sub">Times from the RTX 3090 rental of 2026-11-28: boot 61–104 s, setup 1 min, benchmark about 2 min. The 170HX will take longer if its assembly is slow.</p>
 
 <h2>8. Risks</h2>
 <div class="card"><ul>
-<li><b>A30 not on the market</b>: likely. It is skipped and named in the result (section 2).</li>
 <li><b>H100 offer gone</b>: only one SXM offer passes the filters. The fallback is H100 PCIe at $2.43–2.85/h; the card type is stated in the row.</li>
 <li><b>170HX memory</b>: 8 GB against a lid peak of 9.7–14.1 GiB on other cards. Handled in section 5.</li>
 <li><b>170HX FP64</b>: the assembly may be much slower than the A100. That is a result, reported as measured.</li>
 <li><b>Copy-back over PCIe 2.0 x4</b>: about 3 GB of matrix at 1.5 GB/s, so expect at least 2 s. It is reported apart from the assembly time, as for the RTX 5090.</li>
 <li><b>Unverified host</b>: a 170HX host may not boot. That costs a few seconds of billing; the script destroys it and moves on.</li>
+<li><b>GB10 setup on Arm</b>: wheels exist for every package, but this repository has not run on an Arm GPU host before. If setup fails, the GB10 is skipped and the error is reported.</li>
 <li><b>Left running</b>: every instance is destroyed when its card is done, and the empty instance list is checked before publishing. An H100 left on for an hour would cost $2.34.</li>
 </ul></div>
 
 <h2>9. Recommendation</h2>
 <div class="card rec">
-<p style="margin:0"><b>Option B</b>: rent, one after another, the cheapest verified A100 SXM4 (about $0.44/h), the cheapest CMP 170HX (about $0.22/h), an A30 if one is listed by then, and the H100 SXM (about $2.34/h). Run the same three rounds of lid and base on each and destroy each instance when its card is done. Then publish the new rows in <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the JSON and the chart, and commit and push. Expected total cost about $0.65, capped at $2. Waiting for approval.</p>
+<p style="margin:0"><b>Option B</b>: rent, one after another, the cheapest verified A100 SXM4 (about $0.44/h), the cheapest verified A40 (about $0.47/h), the cheapest verified RTX PRO 4000 (about $0.25/h), the cheapest verified GB10 (about $0.30/h), the cheapest CMP 170HX (about $0.22/h), and the H100 SXM (about $2.34/h). Run the same three rounds of lid and base on each and destroy each instance when its card is done. Then publish the new rows in <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the JSON and the chart, and commit and push. Expected total cost about $0.81, capped at $2. Waiting for approval.</p>
 </div>
 <p class="sub">Prices from the a cloud provider offer list of 2026-11-28; all benchmark numbers in section 1 are from <code>docs/data/solver_benchmark.json</code>. No new number goes into the repository until it has been measured.</p>
 </main></body></html>
