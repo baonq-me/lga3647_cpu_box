@@ -1,0 +1,182 @@
+# perf stat -x, output of src/label_points_perf.sh on AWS Graviton4 (Neoverse-V2), 2026-11-29: 3 modes x 6 event pairs, pinned to CPU 1.
+# Each block: '## MODE PAIR', the script's own line, then perf's CSV (value,unit,event,run-time ns,percent counted).
+## setup 0
+
+{"mode": "setup", "setup_s": 5.37, "phase_s": 0.0, "fs_sum": null}
+15804739892,,cpu-cycles,5667633831,100.00,,
+69071920397,,inst_retired,5667633831,100.00,,
+21696300,,br_mis_pred_retired,5667633831,100.00,,
+5667.63,msec,task-clock,5667633831,100.00,,
+125269,,page-faults,5667633831,100.00,,
+32,,context-switches,5667633831,100.00,,
+1,,cpu-migrations,5667633831,100.00,,
+## setup 1
+
+{"mode": "setup", "setup_s": 5.37, "phase_s": 0.0, "fs_sum": null}
+15792654128,,cpu-cycles,5661268531,100.00,,
+725038614,,stall_frontend,5661268531,100.00,,
+2949739764,,stall_backend,5661268531,100.00,,
+5661.27,msec,task-clock,5661268531,100.00,,
+126205,,page-faults,5661268531,100.00,,
+29,,context-switches,5661268531,100.00,,
+1,,cpu-migrations,5661268531,100.00,,
+## setup 2
+
+{"mode": "setup", "setup_s": 5.35, "phase_s": 0.0, "fs_sum": null}
+15744589453,,cpu-cycles,5644864342,100.00,,
+23365465649,,l1d_cache,5644864342,100.00,,
+133318728,,l1d_cache_refill,5644864342,100.00,,
+5644.86,msec,task-clock,5644864342,100.00,,
+127856,,page-faults,5644864342,100.00,,
+31,,context-switches,5644864342,100.00,,
+1,,cpu-migrations,5644864342,100.00,,
+## setup 3
+
+{"mode": "setup", "setup_s": 5.35, "phase_s": 0.0, "fs_sum": null}
+15757495034,,cpu-cycles,5649282442,100.00,,
+930537787,,l2d_cache,5649282442,100.00,,
+35308316,,l2d_cache_refill,5649282442,100.00,,
+5649.28,msec,task-clock,5649282442,100.00,,
+127901,,page-faults,5649282442,100.00,,
+38,,context-switches,5649282442,100.00,,
+1,,cpu-migrations,5649282442,100.00,,
+## setup 4
+
+{"mode": "setup", "setup_s": 5.39, "phase_s": 0.0, "fs_sum": null}
+15868981190,,cpu-cycles,5688668514,100.00,,
+0,,ll_cache_rd,5688668514,100.00,,
+0,,ll_cache_miss_rd,5688668514,100.00,,
+5688.67,msec,task-clock,5688668514,100.00,,
+126920,,page-faults,5688668514,100.00,,
+32,,context-switches,5688668514,100.00,,
+1,,cpu-migrations,5688668514,100.00,,
+## setup 5
+
+{"mode": "setup", "setup_s": 5.36, "phase_s": 0.0, "fs_sum": null}
+15788272816,,cpu-cycles,5660168358,100.00,,
+12802171392,,br_retired,5660168358,100.00,,
+4523140,,dtlb_walk,5660168358,100.00,,
+5660.17,msec,task-clock,5660168358,100.00,,
+126360,,page-faults,5660168358,100.00,,
+31,,context-switches,5660168358,100.00,,
+0,,cpu-migrations,5660168358,100.00,,
+## draw 0
+
+{"mode": "draw", "setup_s": 5.37, "phase_s": 44.08, "fs_sum": null}
+138633720019,,cpu-cycles,49748417255,100.00,,
+527199840249,,inst_retired,49748417255,100.00,,
+105409110,,br_mis_pred_retired,49748417255,100.00,,
+49748.42,msec,task-clock,49748417255,100.00,,
+279569,,page-faults,49748417255,100.00,,
+264,,context-switches,49748417255,100.00,,
+1,,cpu-migrations,49748417255,100.00,,
+## draw 1
+
+{"mode": "draw", "setup_s": 5.37, "phase_s": 44.11, "fs_sum": null}
+138740797527,,cpu-cycles,49774824725,100.00,,
+2576565323,,stall_frontend,49774824725,100.00,,
+49727793068,,stall_backend,49774824725,100.00,,
+49774.82,msec,task-clock,49774824725,100.00,,
+284849,,page-faults,49774824725,100.00,,
+265,,context-switches,49774824725,100.00,,
+1,,cpu-migrations,49774824725,100.00,,
+## draw 2
+
+{"mode": "draw", "setup_s": 5.37, "phase_s": 44.09, "fs_sum": null}
+138665217664,,cpu-cycles,49752767099,100.00,,
+149497570974,,l1d_cache,49752767099,100.00,,
+10033532685,,l1d_cache_refill,49752767099,100.00,,
+49752.77,msec,task-clock,49752767099,100.00,,
+263603,,page-faults,49752767099,100.00,,
+269,,context-switches,49752767099,100.00,,
+0,,cpu-migrations,49752767099,100.00,,
+## draw 3
+
+{"mode": "draw", "setup_s": 5.35, "phase_s": 44.1, "fs_sum": null}
+138648944481,,cpu-cycles,49742880744,100.00,,
+34440649281,,l2d_cache,49742880744,100.00,,
+691802649,,l2d_cache_refill,49742880744,100.00,,
+49742.88,msec,task-clock,49742880744,100.00,,
+261020,,page-faults,49742880744,100.00,,
+261,,context-switches,49742880744,100.00,,
+1,,cpu-migrations,49742880744,100.00,,
+## draw 4
+
+{"mode": "draw", "setup_s": 5.36, "phase_s": 44.08, "fs_sum": null}
+138609471862,,cpu-cycles,49726704111,100.00,,
+0,,ll_cache_rd,49726704111,100.00,,
+0,,ll_cache_miss_rd,49726704111,100.00,,
+49726.70,msec,task-clock,49726704111,100.00,,
+238574,,page-faults,49726704111,100.00,,
+263,,context-switches,49726704111,100.00,,
+1,,cpu-migrations,49726704111,100.00,,
+## draw 5
+
+{"mode": "draw", "setup_s": 5.39, "phase_s": 44.07, "fs_sum": null}
+138684425755,,cpu-cycles,49760041436,100.00,,
+93294411607,,br_retired,49760041436,100.00,,
+88757435,,dtlb_walk,49760041436,100.00,,
+49760.04,msec,task-clock,49760041436,100.00,,
+246596,,page-faults,49760041436,100.00,,
+264,,context-switches,49760041436,100.00,,
+0,,cpu-migrations,49760041436,100.00,,
+## full 0
+
+{"mode": "full", "setup_s": 5.36, "phase_s": 55.08, "fs_sum": 28350982.0}
+169213429759,,cpu-cycles,60726620862,100.00,,
+614401855215,,inst_retired,60726620862,100.00,,
+152952969,,br_mis_pred_retired,60726620862,100.00,,
+60726.62,msec,task-clock,60726620862,100.00,,
+333024,,page-faults,60726620862,100.00,,
+331,,context-switches,60726620862,100.00,,
+0,,cpu-migrations,60726620862,100.00,,
+## full 1
+
+{"mode": "full", "setup_s": 5.35, "phase_s": 54.99, "fs_sum": 28350982.0}
+169018627770,,cpu-cycles,60638743641,100.00,,
+3090505793,,stall_frontend,60638743641,100.00,,
+66247546428,,stall_backend,60638743641,100.00,,
+60638.74,msec,task-clock,60638743641,100.00,,
+319649,,page-faults,60638743641,100.00,,
+340,,context-switches,60638743641,100.00,,
+0,,cpu-migrations,60638743641,100.00,,
+## full 2
+
+{"mode": "full", "setup_s": 5.37, "phase_s": 55.1, "fs_sum": 28350982.0}
+169374241962,,cpu-cycles,60770278785,100.00,,
+180511318673,,l1d_cache,60770278785,100.00,,
+10932249501,,l1d_cache_refill,60770278785,100.00,,
+60770.28,msec,task-clock,60770278785,100.00,,
+331876,,page-faults,60770278785,100.00,,
+328,,context-switches,60770278785,100.00,,
+1,,cpu-migrations,60770278785,100.00,,
+## full 3
+
+{"mode": "full", "setup_s": 5.36, "phase_s": 54.98, "fs_sum": 28350982.0}
+169053649298,,cpu-cycles,60642488261,100.00,,
+38140590494,,l2d_cache,60642488261,100.00,,
+1104562048,,l2d_cache_refill,60642488261,100.00,,
+60642.49,msec,task-clock,60642488261,100.00,,
+289774,,page-faults,60642488261,100.00,,
+322,,context-switches,60642488261,100.00,,
+1,,cpu-migrations,60642488261,100.00,,
+## full 4
+
+{"mode": "full", "setup_s": 5.37, "phase_s": 54.97, "fs_sum": 28350982.0}
+169077024639,,cpu-cycles,60644475168,100.00,,
+0,,ll_cache_rd,60644475168,100.00,,
+0,,ll_cache_miss_rd,60644475168,100.00,,
+60644.48,msec,task-clock,60644475168,100.00,,
+295130,,page-faults,60644475168,100.00,,
+317,,context-switches,60644475168,100.00,,
+1,,cpu-migrations,60644475168,100.00,,
+## full 5
+
+{"mode": "full", "setup_s": 5.35, "phase_s": 55.0, "fs_sum": 28350982.0}
+169046772552,,cpu-cycles,60642774917,100.00,,
+107474469905,,br_retired,60642774917,100.00,,
+98817345,,dtlb_walk,60642774917,100.00,,
+60642.77,msec,task-clock,60642774917,100.00,,
+324247,,page-faults,60642774917,100.00,,
+306,,context-switches,60642774917,100.00,,
+0,,cpu-migrations,60642774917,100.00,,

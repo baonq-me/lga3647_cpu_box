@@ -8,6 +8,7 @@ Documents in markdown, each led by figures and tables. HTML reports, plans and t
 | `printing.md` | filament chart, slicer settings and results, the X2D project |
 | `as-printed-simulation.md` | load test of the printed upright base with 3.0 mm walls: method, material, all cases, checks |
 | `simulation.md` | solid-plastic simulation of the earlier layout and of the upright lid, before and after reinforcement |
+| `label-points-perf-counters.md` | CPU counters (instructions per cycle, stalls, cache misses) of the G-code labelling step on one AWS Graviton4 core |
 | `gpu-assembly.md` | GPU assembly method and the solver benchmark: every row, how it was measured, raw output |
 | `memory-bandwidth.md` | memory bandwidth during multi-process CPU assembly |
 | `html/` | HTML reports, plans and the interactive 3D page ([README](html/README.md)) |

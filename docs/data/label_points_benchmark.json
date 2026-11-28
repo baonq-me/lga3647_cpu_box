@@ -1,5 +1,5 @@
 {
- "what": "Time of the 'Label points from the G-code' step of fea_solve.py on one CPU core: the as-printed base on the fine mesh, 30,301,728 sample points (8 per corner cell, seed 0), 392 G-code layers; split into drawing the layers (Regions.layer: PIL lines + SciPy filters) and looking the points up. Same script (src/label_points_benchmark.py), Python 3.12, numpy 2.5.5, scipy 1.18.1, pillow 13.0.0, trimesh 5.2.2 on every machine, 2026-11-28 (Google Axion and AWS Graviton4: 2026-11-29). The label checksum is the same on every machine and round.",
+ "what": "Time of the 'Label points from the G-code' step of fea_solve.py on one CPU core: the as-printed base on the fine mesh, 30,301,728 sample points (8 per corner cell, seed 0), 392 G-code layers; split into drawing the layers (Regions.layer: PIL lines + SciPy filters) and looking the points up. Same script (src/label_points_benchmark.py), Python 3.12, numpy 2.5.5, scipy 1.18.1, pillow 13.0.0, trimesh 5.2.2 on every machine, 2026-11-28 (Google Axion, AWS Graviton4 and AMD EPYC 9B45: 2026-11-29). The label checksum is the same on every machine and round.",
  "gcode_layers": 392,
  "points": 30301728,
  "gb10_pinning": "taskset -c 7 (a Cortex-X925 core)",
@@ -179,6 +179,41 @@
    "checksum": [
     "4d9390a536aa"
    ]
+  },
+  {
+   "machine": "AMD EPYC 9B45 (Zen 5)",
+   "cpu": "AMD EPYC 9B45",
+   "arch": "x86_64",
+   "python": "3.12.15",
+   "log": "docs/data/solver_logs/label_points/amd_epyc_9b45.txt",
+   "rounds_used": 3,
+   "rounds_left_out": [],
+   "label_points_s": {
+    "median": 43.12,
+    "range": [
+     43.09,
+     46.02
+    ]
+   },
+   "draw_layers_s": {
+    "median": 34.78,
+    "range": [
+     34.78,
+     36.67
+    ]
+   },
+   "look_up_points_s": {
+    "median": 8.33,
+    "range": [
+     8.32,
+     9.36
+    ]
+   },
+   "peak_rss_gib": 3.8,
+   "checksum": [
+    "4d9390a536aa"
+   ]
   }
- ]
+ ],
+ "epyc_pinning": "taskset -c 2"
 }

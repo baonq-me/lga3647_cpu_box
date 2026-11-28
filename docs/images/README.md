@@ -8,7 +8,8 @@ Figures used by the README and the documents.
 | `removal_sweep.png` | single-CPU removal sweep of the upright layout |
 | `lab_machine_memory_bandwidth_intel_pcm.png` | memory bandwidth during multi-process CPU assembly |
 | `solver_benchmark.png` | assembly time per machine, lid and base, log scale |
-| `label_points_benchmark.png` | 'Label points from the G-code' on one CPU core: Apple M4, GB10, Threadripper PRO 5965WX, Google Axion, AWS Graviton4 |
+| `label_points_benchmark.png` | 'Label points from the G-code' on one CPU core: Apple M4, GB10, Threadripper PRO 5965WX, Google Axion, AWS Graviton4, AMD EPYC 9B45 |
+| `label_points_perf_graviton4.png` | CPU counters of the G-code labelling step per phase on one AWS Graviton4 core |
 | `step_timing_rtx4090.png` | one load case (LC2, fine mesh) step by step on the RTX 4090, with GPU use |
 | `load_tests.png` | every as-printed load test of the current base: safety factors, levering limits, all designs tested |
 | `print_filament.png` | filament per design, base and lid |

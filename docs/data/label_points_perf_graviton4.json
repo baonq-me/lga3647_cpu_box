@@ -1,0 +1,93 @@
+{
+ "what": "CPU counters of the G-code labelling step (as-printed base, fine mesh, 30.3 million points, 392 layers) on AWS Graviton4 (Neoverse-V2), one core (taskset -c 1), perf stat, 2026-11-29. Phases by subtraction of three runs (setup / setup + draw layers / setup + full labelling); every event counted 100% of the time. Last-level cache, L3 and bus events read 0 on this instance (not exposed), so L2 is the deepest level counted.",
+ "source": "docs/data/solver_logs/label_points/perf_graviton4.txt",
+ "script": "src/label_points_perf.py, src/label_points_perf.sh",
+ "phase_seconds_by_script": {
+  "draw": [
+   44.08,
+   44.11,
+   44.09,
+   44.1,
+   44.08,
+   44.07
+  ],
+  "full": [
+   55.08,
+   54.99,
+   55.1,
+   54.98,
+   54.97,
+   55.0
+  ]
+ },
+ "phases": {
+  "setup": {
+   "seconds": 5.66,
+   "cycles": 15804739892,
+   "instructions": 69071920397,
+   "ipc": 4.37,
+   "ghz": 2.79,
+   "frontend_stall_pct": 4.6,
+   "backend_stall_pct": 18.7,
+   "branch_mispredict_pct": 0.17,
+   "branch_mpki": 0.31,
+   "l1d_miss_pct": 0.57,
+   "l1d_mpki": 1.93,
+   "l2_miss_pct": 3.79,
+   "l2_mpki": 0.51,
+   "dtlb_walks_pki": 0.065,
+   "page_faults": 126640
+  },
+  "draw layers": {
+   "seconds": 44.1,
+   "cycles": 122828980127,
+   "instructions": 458127919852,
+   "ipc": 3.73,
+   "ghz": 2.79,
+   "frontend_stall_pct": 1.5,
+   "backend_stall_pct": 38.0,
+   "branch_mispredict_pct": 0.1,
+   "branch_mpki": 0.18,
+   "l1d_miss_pct": 7.85,
+   "l1d_mpki": 21.61,
+   "l2_miss_pct": 1.96,
+   "l2_mpki": 1.43,
+   "dtlb_walks_pki": 0.184,
+   "page_faults": 134433
+  },
+  "look up points": {
+   "seconds": 10.91,
+   "cycles": 30579709740,
+   "instructions": 87202014966,
+   "ipc": 2.85,
+   "ghz": 2.8,
+   "frontend_stall_pct": 1.7,
+   "backend_stall_pct": 54.6,
+   "branch_mispredict_pct": 0.34,
+   "branch_mpki": 0.55,
+   "l1d_miss_pct": 2.9,
+   "l1d_mpki": 10.31,
+   "l2_miss_pct": 11.16,
+   "l2_mpki": 4.73,
+   "dtlb_walks_pki": 0.115,
+   "page_faults": 55006
+  },
+  "labelling step": {
+   "seconds": 54.99,
+   "cycles": 153408689867,
+   "instructions": 545329934818,
+   "ipc": 3.55,
+   "ghz": 2.79,
+   "frontend_stall_pct": 1.5,
+   "backend_stall_pct": 41.3,
+   "branch_mispredict_pct": 0.14,
+   "branch_mpki": 0.24,
+   "l1d_miss_pct": 6.87,
+   "l1d_mpki": 19.8,
+   "l2_miss_pct": 2.87,
+   "l2_mpki": 1.96,
+   "dtlb_walks_pki": 0.173,
+   "page_faults": 195666
+  }
+ }
+}

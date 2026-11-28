@@ -32,6 +32,9 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `memory_bandwidth_plot.py` | plot of the memory-bandwidth recording during CPU assembly |
 | `solver_benchmark_chart.py` | bar chart of the solver benchmark, `docs/images/solver_benchmark.png` |
 | `label_points_benchmark.py` | times the 'Label points from the G-code' step alone on one CPU core (rounds, split into drawing layers and looking up points) |
+| `label_points_perf.py` | the labelling step in one of three modes (setup / draw layers / full) for `perf stat` |
+| `label_points_perf.sh` | runs the three modes with six event pairs under `perf stat`, pinned to one core |
+| `label_points_perf_chart.py` | CPU counters per phase from the raw perf output: `docs/data/label_points_perf_graviton4.json` and its figure |
 | `label_points_chart.py` | bar chart of that benchmark per machine, `docs/images/label_points_benchmark.png` |
 | `step_timing_chart.py` | timeline of one load case step by step on the RTX 4090, `docs/images/step_timing_rtx4090.png` |
 | `load_tests_chart.py` | chart of every as-printed load test of the base, `docs/images/load_tests.png` |
