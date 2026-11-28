@@ -1,0 +1,9 @@
+{"machine": "", "cpu": "Cortex-A725 + Cortex-X925", "arch": "aarch64", "python": "3.12.3", "numpy": "2.5.5", "scipy": "1.18.1", "pillow": "13.0.0", "trimesh": "5.2.2", "imports_s": 1.08}
+{"round": 1, "points": 30301728, "layers": 392, "load_mesh": 2.6, "place_points": 5.06, "read_gcode": 0.46, "label_points": 106.98, "draw_layers": 34.01, "look_up_points": 72.96, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.7}
+{"round": 2, "points": 30301728, "layers": 392, "load_mesh": 1.83, "place_points": 1.24, "read_gcode": 0.42, "label_points": 44.11, "draw_layers": 27.64, "look_up_points": 16.48, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.7}
+{"round": 3, "points": 30301728, "layers": 392, "load_mesh": 1.73, "place_points": 1.23, "read_gcode": 0.42, "label_points": 39.38, "draw_layers": 27.66, "look_up_points": 11.72, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
+# second run, three more rounds
+{"machine": "", "cpu": "Cortex-A725 + Cortex-X925", "arch": "aarch64", "python": "3.12.3", "numpy": "2.5.5", "scipy": "1.18.1", "pillow": "13.0.0", "trimesh": "5.2.2", "imports_s": 0.27}
+{"round": 1, "points": 30301728, "layers": 392, "load_mesh": 1.83, "place_points": 1.23, "read_gcode": 0.43, "label_points": 38.64, "draw_layers": 27.69, "look_up_points": 10.95, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
+{"round": 2, "points": 30301728, "layers": 392, "load_mesh": 1.75, "place_points": 1.23, "read_gcode": 0.42, "label_points": 37.48, "draw_layers": 27.64, "look_up_points": 9.84, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
+{"round": 3, "points": 30301728, "layers": 392, "load_mesh": 1.78, "place_points": 1.24, "read_gcode": 0.41, "label_points": 37.13, "draw_layers": 27.64, "look_up_points": 9.48, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}

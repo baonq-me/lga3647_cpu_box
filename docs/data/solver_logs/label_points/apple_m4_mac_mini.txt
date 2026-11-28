@@ -1,0 +1,4 @@
+{"machine": "", "cpu": "Apple M4", "arch": "arm64", "python": "3.12.13", "numpy": "2.5.5", "scipy": "1.18.1", "pillow": "13.0.0", "trimesh": "5.2.2", "imports_s": 25.51}
+{"round": 1, "points": 30301728, "layers": 392, "load_mesh": 1.79, "place_points": 1.53, "read_gcode": 0.43, "label_points": 38.41, "draw_layers": 29.74, "look_up_points": 8.67, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.0}
+{"round": 2, "points": 30301728, "layers": 392, "load_mesh": 1.81, "place_points": 1.05, "read_gcode": 0.39, "label_points": 35.5, "draw_layers": 28.31, "look_up_points": 7.19, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.3}
+{"round": 3, "points": 30301728, "layers": 392, "load_mesh": 1.65, "place_points": 1.03, "read_gcode": 0.39, "label_points": 35.85, "draw_layers": 28.55, "look_up_points": 7.3, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.4}

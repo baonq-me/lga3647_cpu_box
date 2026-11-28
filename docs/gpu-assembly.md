@@ -397,6 +397,23 @@ LC2 (base bridged at both short ends), as printed, on the finer mesh (946,929 el
 - Peak memory: 11.6 GiB on the GPU during assembly, 26.7 GiB resident on the host.
 - Data: [`data/step_timing_lc2_fine_rtx4090.json`](data/step_timing_lc2_fine_rtx4090.json) (steps and the GPU trace), raw log: [`data/solver_logs/step_timing/`](data/solver_logs/step_timing/README.md), chart: `src/step_timing_chart.py`.
 
+## Labelling points from the G-code, one CPU core
+
+![Label points from the G-code on one CPU core per machine](images/label_points_benchmark.png)
+
+The step "Label points from the G-code" of the as-printed model, run alone with [`src/label_points_benchmark.py`](../src/label_points_benchmark.py): the base on the finer mesh, the same 30,301,728 sample points as `fea_solve.py` (8 per corner cell, seed 0) and the 392 layers of the sliced G-code. It runs on one CPU core; its time is split into drawing the layers (`Regions.layer`: PIL draws every extrusion segment, SciPy filters the picture) and looking the points up. Same script, Python 3.12, numpy 2.5.5, scipy 1.18.1, pillow 13.0.0 and trimesh 5.2.2 on every machine, 2026-11-28. The label checksum (`4d9390a536aa`) is the same on every machine and in every round.
+
+| Machine | CPU reported | Rounds used | Label points, median (range) | Draw layers | Look up points | Peak RAM |
+|---|---|---|---|---|---|---|
+| Apple M4 (Mac mini) | Apple M4, arm64 | 3 | 35.9 s (35.5–38.4) | 28.6 s (28.3–29.7) | 7.3 s (7.2–8.7) | 3.4 GiB |
+| GB10, one Cortex-X925 core | Cortex-A725 + Cortex-X925, aarch64 | 5 | 38.6 s (37.1–44.1) | 27.6 s (27.6–27.7) | 10.9 s (9.5–16.5) | 3.8 GiB |
+| Threadripper PRO 5965WX (RTX 4090 machine) | AMD Ryzen Threadripper PRO 5965WX 24-Cores, x86_64 | 3 | 49.2 s (49.0–49.4) | 39.0 s (38.9–39.3) | 10.2 s (10.1–10.2) | 3.8 GiB |
+
+- The GB10 run was pinned to one Cortex-X925 core (`taskset -c 7`); its other cores are Cortex-A725. Its first round took 107.0 s, of which 73 s looking up points, while the machine's memory was largely in use by another job; the next round took 44.1 s and the four after it 37.1–39.4 s. The first round is left out of the median.
+- Drawing the layers is 75–80% of the step. The GB10's X925 core and the Apple M4 draw at about the same speed (27.6 and 28.6 s), the Threadripper PRO 5965WX takes 39.1 s; looking the points up is fastest on the Apple M4.
+- In the 6 min 45 s run above, this step took 49.3 s on the Threadripper; on the Apple M4 or the GB10 it would take about 36–39 s, about 3% of the run.
+- Data: [`data/label_points_benchmark.json`](data/label_points_benchmark.json), raw output: [`data/solver_logs/label_points/`](data/solver_logs/label_points/README.md), chart: `src/label_points_chart.py`.
+
 ## Verification
 
 [`src/test_gpu_assembly.py`](../src/test_gpu_assembly.py) assembles the same mesh both ways and prints the difference. On a 22,920-element lid mesh:

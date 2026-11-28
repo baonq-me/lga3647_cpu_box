@@ -1,0 +1,116 @@
+{
+ "what": "Time of the 'Label points from the G-code' step of fea_solve.py on one CPU core: the as-printed base on the fine mesh, 30,301,728 sample points (8 per corner cell, seed 0), 392 G-code layers; split into drawing the layers (Regions.layer: PIL lines + SciPy filters) and looking the points up. Same script (src/label_points_benchmark.py), Python 3.12, numpy 2.5.5, scipy 1.18.1, pillow 13.0.0, trimesh 5.2.2 on every machine, 2026-11-28. The label checksum is the same on every machine and round.",
+ "gcode_layers": 392,
+ "points": 30301728,
+ "gb10_pinning": "taskset -c 7 (a Cortex-X925 core)",
+ "rows": [
+  {
+   "machine": "Apple M4 (Mac mini)",
+   "cpu": "Apple M4",
+   "arch": "arm64",
+   "python": "3.12.13",
+   "log": "docs/data/solver_logs/label_points/apple_m4_mac_mini.txt",
+   "rounds_used": 3,
+   "rounds_left_out": [],
+   "label_points_s": {
+    "median": 35.85,
+    "range": [
+     35.5,
+     38.41
+    ]
+   },
+   "draw_layers_s": {
+    "median": 28.55,
+    "range": [
+     28.31,
+     29.74
+    ]
+   },
+   "look_up_points_s": {
+    "median": 7.3,
+    "range": [
+     7.19,
+     8.67
+    ]
+   },
+   "peak_rss_gib": 3.4,
+   "checksum": [
+    "4d9390a536aa"
+   ]
+  },
+  {
+   "machine": "GB10, one Cortex-X925 core",
+   "cpu": "Cortex-A725 + Cortex-X925",
+   "arch": "aarch64",
+   "python": "3.12.3",
+   "log": "docs/data/solver_logs/label_points/gb10_cortex_x925.txt",
+   "rounds_used": 5,
+   "rounds_left_out": [
+    {
+     "round": 1,
+     "label_points_s": 106.98,
+     "reason": "first round on a machine whose memory was largely in use by another job"
+    }
+   ],
+   "label_points_s": {
+    "median": 38.64,
+    "range": [
+     37.13,
+     44.11
+    ]
+   },
+   "draw_layers_s": {
+    "median": 27.64,
+    "range": [
+     27.64,
+     27.69
+    ]
+   },
+   "look_up_points_s": {
+    "median": 10.95,
+    "range": [
+     9.48,
+     16.48
+    ]
+   },
+   "peak_rss_gib": 3.8,
+   "checksum": [
+    "4d9390a536aa"
+   ]
+  },
+  {
+   "machine": "Threadripper PRO 5965WX (RTX 4090 machine)",
+   "cpu": "AMD Ryzen Threadripper PRO 5965WX 24-Cores",
+   "arch": "x86_64",
+   "python": "3.12.14",
+   "log": "docs/data/solver_logs/label_points/threadripper_pro_5965wx.txt",
+   "rounds_used": 3,
+   "rounds_left_out": [],
+   "label_points_s": {
+    "median": 49.19,
+    "range": [
+     49.02,
+     49.44
+    ]
+   },
+   "draw_layers_s": {
+    "median": 39.05,
+    "range": [
+     38.92,
+     39.28
+    ]
+   },
+   "look_up_points_s": {
+    "median": 10.15,
+    "range": [
+     10.1,
+     10.16
+    ]
+   },
+   "peak_rss_gib": 3.8,
+   "checksum": [
+    "4d9390a536aa"
+   ]
+  }
+ ]
+}

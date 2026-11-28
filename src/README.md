@@ -31,6 +31,8 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `reinforcement_sections_figure.py` | before/after cross-sections of the reinforced spots |
 | `memory_bandwidth_plot.py` | plot of the memory-bandwidth recording during CPU assembly |
 | `solver_benchmark_chart.py` | bar chart of the solver benchmark, `docs/images/solver_benchmark.png` |
+| `label_points_benchmark.py` | times the 'Label points from the G-code' step alone on one CPU core (rounds, split into drawing layers and looking up points) |
+| `label_points_chart.py` | bar chart of that benchmark per machine, `docs/images/label_points_benchmark.png` |
 | `step_timing_chart.py` | timeline of one load case step by step on the RTX 4090, `docs/images/step_timing_rtx4090.png` |
 | `load_tests_chart.py` | chart of every as-printed load test of the base, `docs/images/load_tests.png` |
 | `print_filament_chart.py` | filament per design, base and lid, `docs/images/print_filament.png` |

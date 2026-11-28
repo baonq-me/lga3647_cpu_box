@@ -105,6 +105,14 @@
 - Labelling 30.3 million points from the G-code: 49.3 s (12%) on one CPU core; later cases on the same mesh read it from a cache.
 - Peak memory: 11.6 GiB on the GPU (assembly), 26.7 GiB on the host. Steps, timings and the raw log: [docs/gpu-assembly.md](docs/gpu-assembly.md#one-load-case-end-to-end-rtx-4090).
 
+### Labelling points from the G-code, one CPU core
+
+![Label points from the G-code on one CPU core per machine](docs/images/label_points_benchmark.png)
+
+- The step that labels the 30.3 million points from the G-code (12% of the run above), alone, on one CPU core: Apple M4 35.9 s, GB10 (Cortex-X925 core) 38.6 s, Threadripper PRO 5965WX 49.2 s (medians).
+- Drawing the 392 layers takes about three quarters of it; the labels are identical on all three machines.
+- GB10: its first round took 107 s and is left out (the machine's memory was largely in use by another job). Details: [docs/gpu-assembly.md](docs/gpu-assembly.md#labelling-points-from-the-g-code-one-cpu-core).
+
 ## Printing
 
 | Printer and slicer | Part | Time | Filament | Layers |

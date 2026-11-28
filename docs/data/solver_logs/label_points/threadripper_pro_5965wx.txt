@@ -1,0 +1,4 @@
+{"machine": "", "cpu": "AMD Ryzen Threadripper PRO 5965WX 24-Cores", "arch": "x86_64", "python": "3.12.14", "numpy": "2.5.5", "scipy": "1.18.1", "pillow": "13.0.0", "trimesh": "5.2.2", "imports_s": 1.17}
+{"round": 1, "points": 30301728, "layers": 392, "load_mesh": 2.37, "place_points": 1.75, "read_gcode": 0.66, "label_points": 49.44, "draw_layers": 39.28, "look_up_points": 10.16, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
+{"round": 2, "points": 30301728, "layers": 392, "load_mesh": 2.33, "place_points": 1.76, "read_gcode": 0.62, "label_points": 49.19, "draw_layers": 39.05, "look_up_points": 10.15, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
+{"round": 3, "points": 30301728, "layers": 392, "load_mesh": 2.35, "place_points": 1.75, "read_gcode": 0.63, "label_points": 49.02, "draw_layers": 38.92, "look_up_points": 10.1, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
