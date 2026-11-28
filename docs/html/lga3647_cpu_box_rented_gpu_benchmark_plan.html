@@ -179,7 +179,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <div class="tile"><small>GB10</small><b>≈ $0.07</b><small>about 15 min at $0.296/h</small></div>
 <div class="tile"><small>CMP 170HX</small><b>≈ $0.05</b><small>about 15 min at $0.215/h (B: $0.12)</small></div>
 <div class="tile"><small>Total</small><b>≈ $0.36</b><small>option A; B ≈ $0.43</small></div>
-<div class="tile"><small>Budget cap</small><b>$1.00</b><small>stop and report if reached</small></div>
+<div class="tile"><small>Budget cap</small><b>$3.00</b><small>all rentals stop and are destroyed if reached</small></div>
 <div class="tile"><small>Wall time to push</small><b>≈ 50 min</b><small>trial card, then six at once, then publish</small></div>
 </div>
 
@@ -195,7 +195,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 
 <h2>9. Recommendation</h2>
 <div class="card rec">
-<p style="margin:0"><b>Option A (chosen)</b>: rent the A100 SXM4 first as a trial, then the RTX 5080, RTX 5060 Ti 16 GB, RTX 4070 Ti SUPER 16 GB, RTX 3080 20 GB, GB10 and CMP 170HX at once, each at the cheapest offer under its price cap. Run the same three rounds of lid and base on each, record each card's real memory from <code>nvidia-smi</code>, and destroy each instance when its card is done. Then publish the new rows in <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the JSON and the chart, and commit and push. Expected total cost about $0.36, capped at $1; about 50 min to the push. Starts on "execute the plan".</p>
+<p style="margin:0"><b>Option A (chosen)</b>: rent the A100 SXM4 first as a trial, then the RTX 5080, RTX 5060 Ti 16 GB, RTX 4070 Ti SUPER 16 GB, RTX 3080 20 GB, GB10 and CMP 170HX at once, each at the cheapest offer under its price cap. Run the same three rounds of lid and base on each, record each card's real memory from <code>nvidia-smi</code>, and destroy each instance when its card is done. Then publish the new rows in <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the JSON and the chart, and commit and push. Expected total cost about $0.36, with a maximum budget of $3; about 50 min to the push. Starts on "execute the plan".</p>
 </div>
 <p class="sub">Prices from the a cloud provider offer list of 2026-11-28; all benchmark numbers in section 1 are from <code>docs/data/solver_benchmark.json</code>. No new number goes into the repository until it has been measured.</p>
 </main></body></html>
