@@ -1,0 +1,53 @@
+
+[    11s] LC3_base_held_one_end mesh 770790 tets; assembling
+[    14s] GPU assembly (per-point material): 770790 tets, 4121946 dofs, nnz 302052132; 2.4s on GPU + 0.5s copy back; GPU memory pool 8.1 GiB
+[    15s] as-printed model: mass 126.0 g (slicer 125.81 g), infill density 0.618, solid share 0.988, infill-zone share 0.009, unlabelled points 0.0022
+[    15s] stiffness matrix ready (4121946, 4121946) 302052132
+[    23s] free dofs 4086768, nnz 298640916; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+[    36s]    it 2000 rel res 7.69e+00
+[    46s]    it 4000 rel res 3.39e+00
+[    55s]    it 6000 rel res 1.33e+00
+[    64s]    it 8000 rel res 1.09e+00
+[    74s]    it 10000 rel res 1.07e+00
+[    83s]    it 12000 rel res 7.22e-01
+[    92s]    it 14000 rel res 6.39e-01
+[   102s]    it 16000 rel res 4.08e-01
+[   111s]    it 18000 rel res 1.47e-01
+[   120s]    it 20000 rel res 1.28e-01
+[   130s]    it 22000 rel res 5.32e-02
+[   139s]    it 24000 rel res 7.45e-02
+[   148s]    it 26000 rel res 4.20e-02
+[   158s]    it 28000 rel res 3.21e-02
+[   167s]    it 30000 rel res 4.55e-02
+[   176s]    it 32000 rel res 1.78e-02
+[   186s]    it 34000 rel res 1.32e-02
+[   195s]    it 36000 rel res 1.74e-02
+[   204s]    it 38000 rel res 1.38e-02
+[   214s]    it 40000 rel res 4.31e-03
+[   223s]    it 42000 rel res 3.15e-03
+[   232s]    it 44000 rel res 3.08e-03
+[   242s]    it 46000 rel res 1.91e-03
+[   251s]    it 48000 rel res 2.72e-03
+[   260s]    it 50000 rel res 1.16e-03
+[   270s]    it 52000 rel res 2.49e-04
+[   279s]    it 54000 rel res 1.48e-04
+[   288s]    it 56000 rel res 2.36e-04
+[   298s]    it 58000 rel res 1.37e-04
+[   307s]    it 60000 rel res 7.84e-05
+[   316s]    it 62000 rel res 4.93e-05
+[   326s]    it 64000 rel res 2.03e-05
+[   335s]    it 66000 rel res 1.77e-05
+[   344s]    it 68000 rel res 7.88e-06
+[   354s]    it 70000 rel res 1.13e-05
+[   363s]    it 72000 rel res 7.64e-06
+[   372s]    it 74000 rel res 2.75e-06
+[   382s]    it 76000 rel res 4.79e-07
+[   391s]    it 78000 rel res 3.72e-07
+[   400s]    it 80000 rel res 2.44e-07
+[   410s]    it 82000 rel res 4.67e-07
+[   419s]    it 84000 rel res 1.63e-07
+[   428s]    it 86000 rel res 4.83e-08
+[   438s]    it 88000 rel res 2.75e-08
+[   446s]    it 89750: true residual 3.2e-08 above the running one, restarting
+[   447s] CG done: 89900 it, rel res 9.8e-09, true residual 9.9e-09
+[   447s] {"case": "LC3_base_held_one_end", "mesh": "stl_fine", "note": "gripped at one short end of the plinth only (25 mm); 12 CPUs + self-weight", "tets": 770790, "dofs": 4086768, "cg_iters": 89900, "true_rel_res": 9.883069312015793e-09, "applied_N": [0.0, 0.0, -14.421001654094857], "reaction_N": [-4.833381056501551e-10, -3.5270097953343793e-10, 14.42100165310984], "vm_max": 3.60569429397583, "vm_max_at": [31.4, -35.8, 21.8], "vm_p999": 0.4374066889286041, "vm_max_away_from_supports": 1.4728559255599976, "vm_away_at": [31.2, -35.7, 21.9], "szz_tension_max": 1.2752704620361328, "szz_at": [31.4, -35.8, 21.8], "szz_tension_max_away": 0.364327609539032, "szz_away_at": [31.2, -35.5, 20.8], "szz_compression_max_away": 0.30787938833236694, "szz_compression_at": [29.8, -36.9, 23.1], "disp_max": 0.034774100901209616, "disp_at": [2.8, 59.4, 76.7], "strain_energy_Nmm": 0.08806713641653466, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.6182643224166345, "model_mass_g": 126.03074965289022, "slicer_mass_g": 125.81, "unlabelled_point_share": 0.0021845282113156506, "gap_share": 0.003281788330619239, "solid_packing": 0.9254134858206958, "vm_solid_max_away": 1.4728559255599976, "vm_solid_at": [31.2, -35.7, 21.9], "szz_tension_solid_max_away": 0.364327609539032, "szz_solid_at": [31.2, -35.5, 20.8], "across_bead_tension_max_away": 0.33020377159118647, "across_bead_at": [31.2, -35.7, 21.9], "infill_zone_vm_max_away": 0.07540319859981537, "seconds": 447}

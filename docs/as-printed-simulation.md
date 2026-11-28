@@ -1,6 +1,6 @@
 # Load test of the printed base, upright layout
 
-> **This is the base with 3.0 mm floor and walls** (2026-11-27). Since 2026-11-28 the floor is 2.0 mm and the walls are 1.8 mm; that base was load-tested as printed in the same way, as one of three thinner variants: [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), data in [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json). The data files read below are those of the 3.0 mm base.
+> **This is the base with 3.0 mm floor and walls** (2026-11-27). On 2026-11-28 the floor became 2.0 mm and the side walls 1.8 mm ([thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json)); since 2026-11-29 the side walls are 1.2 mm, the end walls 2.4 mm, the dividers 1.4 mm and the lid walls 1.8 mm ([safety-factor-15.md](safety-factor-15.md)). Each was load-tested as printed in the same way. The data files read below are those of the 3.0 mm base.
 
 Simulated structural test of the base of the box with the CPUs standing upright (closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall). Every run uses a model of the part as the printer builds it: walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL. The lid was not tested, and no run uses solid plastic. Plan: [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html).
 

@@ -1,0 +1,40 @@
+
+[    12s] LC8_base_rail_segment_10N mesh 816168 tets; assembling
+[    60s] material sampled from the G-code at 26117376 points
+[    64s] GPU assembly (per-point material): 816168 tets, 4313469 dofs, nnz 318079449; 2.6s on GPU + 0.5s copy back; GPU memory pool 8.3 GiB
+[    64s] as-printed model: mass 139.7 g (slicer 139.51 g), infill density 0.385, solid share 0.977, infill-zone share 0.023, unlabelled points 0.0021
+[    64s] stiffness matrix ready (4313469, 4313469) 318079449
+[    74s] free dofs 4224936, nnz 309242574; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+[    87s]    it 2000 rel res 1.04e+01
+[    97s]    it 4000 rel res 1.19e+01
+[   106s]    it 6000 rel res 9.23e+00
+[   116s]    it 8000 rel res 2.45e+00
+[   126s]    it 10000 rel res 6.10e-01
+[   136s]    it 12000 rel res 4.19e-01
+[   145s]    it 14000 rel res 1.77e-01
+[   155s]    it 16000 rel res 1.47e-01
+[   165s]    it 18000 rel res 4.04e-02
+[   174s]    it 20000 rel res 3.01e-02
+[   184s]    it 22000 rel res 9.74e-03
+[   194s]    it 24000 rel res 8.51e-03
+[   204s]    it 26000 rel res 3.63e-03
+[   213s]    it 28000 rel res 2.74e-03
+[   223s]    it 30000 rel res 1.41e-03
+[   233s]    it 32000 rel res 1.20e-03
+[   242s]    it 34000 rel res 4.33e-04
+[   252s]    it 36000 rel res 1.69e-04
+[   262s]    it 38000 rel res 7.07e-05
+[   271s]    it 40000 rel res 1.42e-04
+[   281s]    it 42000 rel res 1.38e-05
+[   291s]    it 44000 rel res 3.70e-05
+[   301s]    it 46000 rel res 7.45e-06
+[   310s]    it 48000 rel res 1.94e-06
+[   320s]    it 50000 rel res 1.33e-06
+[   330s]    it 52000 rel res 9.60e-07
+[   339s]    it 54000 rel res 3.24e-07
+[   349s]    it 56000 rel res 2.87e-07
+[   359s]    it 58000 rel res 7.58e-08
+[   368s]    it 60000 rel res 3.18e-08
+[   373s]    it 61000: true residual 3.1e-08 above the running one, restarting
+[   377s] CG done: 61800 it, rel res 9.6e-09, true residual 9.7e-09
+[   378s] {"case": "LC8_base_rail_segment_10N", "mesh": "stl_fine", "note": "10 N (+y) on the face of one top rail segment of the middle divider; bottom supported", "tets": 816168, "dofs": 4224936, "cg_iters": 61800, "true_rel_res": 9.720425660260287e-09, "applied_N": [0.0, 10.0, 0.0], "reaction_N": [6.594720124153408e-09, -9.999999980469278, -3.295233308442391e-08], "vm_max": 88.90550231933594, "vm_max_at": [28.7, 0.7, 61.9], "vm_p999": 17.458614349365234, "vm_max_away_from_supports": 88.90550231933594, "vm_away_at": [28.7, 0.7, 61.9], "szz_tension_max": 31.976558685302734, "szz_at": [20.7, -0.6, 63.7], "szz_tension_max_away": 31.976558685302734, "szz_away_at": [20.7, -0.6, 63.7], "szz_compression_max_away": 32.01084899902344, "szz_compression_at": [20.6, 0.6, 63.9], "disp_max": 7.710013893130398, "disp_at": [19.5, -1.9, 78.3], "strain_energy_Nmm": 35.49017273672863, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3845081216976532, "model_mass_g": 139.67818300412642, "slicer_mass_g": 139.51, "unlabelled_point_share": 0.0020873459875907496, "gap_share": 0.0008389241823346474, "solid_packing": 0.9253424446175672, "vm_solid_max_away": 88.90550231933594, "vm_solid_at": [28.7, 0.7, 61.9], "szz_tension_solid_max_away": 31.976558685302734, "szz_solid_at": [20.7, -0.6, 63.7], "across_bead_tension_max_away": 48.97540473937988, "across_bead_at": [28.7, -6.9, 62.0], "infill_zone_vm_max_away": 0.0351320281624794, "seconds": 378}

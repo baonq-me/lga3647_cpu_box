@@ -1,0 +1,53 @@
+
+[     5s] LC4_base_on_end_cpus_on_rails mesh 435483 tets; assembling
+[    42s] material sampled from the G-code at 13935456 points
+[    44s] GPU assembly (per-point material): 435483 tets, 2409978 dofs, nnz 173402622; 1.6s on GPU + 0.2s copy back; GPU memory pool 5.5 GiB
+[    44s] as-printed model: mass 130.2 g (slicer 130.1 g), infill density 0.427, solid share 0.975, infill-zone share 0.018, unlabelled points 0.0027
+[    44s] stiffness matrix ready (2409978, 2409978) 173402622
+[    48s] free dofs 2395398, nnz 172040832; moving to GPU 0 (NVIDIA RTX PRO 6000 Blackwell Server Edition)
+[    56s]    it 2000 rel res 5.06e+00
+[    63s]    it 4000 rel res 3.66e+00
+[    70s]    it 6000 rel res 1.34e+00
+[    77s]    it 8000 rel res 1.76e+00
+[    84s]    it 10000 rel res 1.17e+00
+[    91s]    it 12000 rel res 1.72e+00
+[    99s]    it 14000 rel res 5.40e-01
+[   106s]    it 16000 rel res 2.00e-01
+[   113s]    it 18000 rel res 1.88e-01
+[   120s]    it 20000 rel res 1.78e-01
+[   127s]    it 22000 rel res 1.04e-01
+[   134s]    it 24000 rel res 2.73e-02
+[   141s]    it 26000 rel res 3.01e-02
+[   148s]    it 28000 rel res 2.08e-02
+[   155s]    it 30000 rel res 5.52e-02
+[   162s]    it 32000 rel res 1.19e-02
+[   169s]    it 34000 rel res 9.97e-03
+[   176s]    it 36000 rel res 3.14e-02
+[   183s]    it 38000 rel res 1.54e-02
+[   190s]    it 40000 rel res 9.54e-03
+[   197s]    it 42000 rel res 9.78e-03
+[   204s]    it 44000 rel res 7.98e-03
+[   211s]    it 46000 rel res 3.13e-03
+[   218s]    it 48000 rel res 2.50e-03
+[   225s]    it 50000 rel res 1.06e-03
+[   232s]    it 52000 rel res 4.20e-04
+[   239s]    it 54000 rel res 3.10e-04
+[   246s]    it 56000 rel res 2.22e-04
+[   253s]    it 58000 rel res 1.47e-04
+[   260s]    it 60000 rel res 6.53e-05
+[   267s]    it 62000 rel res 3.95e-05
+[   274s]    it 64000 rel res 1.31e-05
+[   281s]    it 66000 rel res 1.53e-05
+[   288s]    it 68000 rel res 6.80e-06
+[   295s]    it 70000 rel res 7.77e-06
+[   302s]    it 72000 rel res 1.45e-06
+[   309s]    it 74000 rel res 6.60e-07
+[   316s]    it 76000 rel res 3.09e-07
+[   323s]    it 78000 rel res 2.05e-07
+[   330s]    it 80000 rel res 1.66e-07
+[   337s]    it 82000 rel res 5.55e-08
+[   344s]    it 84000 rel res 5.02e-08
+[   348s]    it 85300: true residual 2.2e-08 above the running one, restarting
+[   349s] CG done: 85400 it, rel res 8.9e-09, true residual 8.9e-09
+[   349s] {"case": "LC4_base_on_end_cpus_on_rails", "mesh": "stl", "note": "box standing on one short end; CPU weight carried by rails/dividers", "tets": 435483, "dofs": 2395398, "cg_iters": 85400, "true_rel_res": 8.893656616190818e-09, "applied_N": [0.0, 14.461959918132305, 0.0], "reaction_N": [-4.1112212245675295e-10, -14.461959919680595, 5.505358946500394e-10], "vm_max": 2.111802101135254, "vm_max_at": [28.7, -18.0, 61.9], "vm_p999": 0.5545975565910339, "vm_max_away_from_supports": 2.111802101135254, "vm_away_at": [28.7, -18.0, 61.9], "szz_tension_max": 1.4503165483474731, "szz_at": [28.7, 19.9, 61.8], "szz_tension_max_away": 1.4503165483474731, "szz_away_at": [28.7, 19.9, 61.8], "szz_compression_max_away": 0.7294573783874512, "szz_compression_at": [28.7, 19.7, 61.9], "disp_max": 0.17102953972927112, "disp_at": [-0.3, -48.6, 78.3], "strain_energy_Nmm": 0.1376103545034957, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.4273711505207297, "model_mass_g": 130.20590398902178, "slicer_mass_g": 130.1, "unlabelled_point_share": 0.0027222647037886682, "gap_share": 0.006941988486624331, "solid_packing": 0.9243546373679405, "vm_solid_max_away": 2.111802101135254, "vm_solid_at": [28.7, -18.0, 61.9], "szz_tension_solid_max_away": 1.4503165483474731, "szz_solid_at": [28.7, 19.9, 61.8], "across_bead_tension_max_away": 2.3199357986450195, "across_bead_at": [28.7, -17.9, 61.9], "infill_zone_vm_max_away": 0.2430633306503296, "seconds": 349}
+

@@ -32,8 +32,9 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 .seg.pro{background:var(--pro)}
 </style></head><body><main>
 <h1>Thinner again: safety factor about 15×</h1>
-<p class="sub">Plan, 2026-11-28 (updated: pass rules confirmed, no lid tests, load test on the RTX 4090 and an RTX PRO 6000 only; being executed). Goal: less filament. The printed base may drop from a carrying safety factor of 51.6× to about 15×. Same method as the last comparison: three variants, built, sliced, load-tested as printed on two meshes, the lightest one that passes wins.</p>
+<p class="sub">Plan, 2026-11-28 (updated: pass rules confirmed, no lid tests, load test on the RTX 4090 and an RTX PRO 6000 only; executed on 2026-11-29). Goal: less filament. The printed base may drop from a carrying safety factor of 51.6× to about 15×. Same method as the last comparison: three variants, built, sliced, load-tested as printed on two meshes, the lightest one that passes wins.</p>
 
+<div class="card rec"><b>Result, 2026-11-29.</b> B1 passed (48.3×, levering 14.2 / 11.7 N, 217 g). B2 and B3 failed only rail levering (4.8 and 4.7 N). The fallback named below, B2 with 1.4 mm dividers, passed (21.2×, levering 9.2 / 7.5 N) and is lighter than B1: <b>206 g instead of 254 g</b>; it is the box in <code>models/</code> now. Details: <code>docs/safety-factor-15.md</code>. The plan below is kept as it was.</div>
 <h2>1. Where the box stands now</h2>
 <div class="tiles">
 <div class="tile"><small>Lowest carrying safety factor (1–2 mm from the peak, both meshes)</small><b>51.6×</b><small>LC3, held by one end; target now about 15×</small></div>

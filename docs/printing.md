@@ -30,7 +30,7 @@ Compared with the unreinforced shape: +28 minutes and +3 g.
 
 Two X2D projects exist; only the first is in `models/`.
 
-**Project in the repository.** [`models/lga3647_cpu_box.3mf`](../models/lga3647_cpu_box.3mf) holds the current upright base (floor 2.0 mm, side walls 1.8 mm, end walls 3.0 mm) on one plate; the lid is not in it. It was built on 2026-11-28 by [`src/bambu_make_x2d_project.py`](../src/bambu_make_x2d_project.py) with Bambu Studio 2.9.1's command line: Bambu Lab X2D 0.4 nozzle, Generic PETG @BBL X2D 0.4 nozzle, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers, the settings of the load test. It has not been opened in the Bambu Studio window. Until then the file held the base of the earlier layout with the stock presets (2 walls, 15% grid infill).
+**Project in the repository.** [`models/lga3647_cpu_box.3mf`](../models/lga3647_cpu_box.3mf) holds the current upright base (floor 2.0 mm, side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm) on one plate; the lid is not in it. It was built on 2026-11-29 by [`src/bambu_make_x2d_project.py`](../src/bambu_make_x2d_project.py) with Bambu Studio 2.9.1's command line: Bambu Lab X2D 0.4 nozzle, Generic PETG @BBL X2D 0.4 nozzle, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers, the settings of the load test. It has not been opened in the Bambu Studio window. Until then the file held the base of the earlier layout with the stock presets (2 walls, 15% grid infill).
 
 **Project built by script.** [`src/bambu_make_x2d_project.py`](../src/bambu_make_x2d_project.py) builds a base-only project with Bambu Studio's command line, standard nozzles and the settings in the table below. That project was sliced with the same command line (`--slice`) as a check and is the one stored in the repository (above).
 
@@ -50,7 +50,7 @@ Two X2D projects exist; only the first is in `models/`.
 | Brim | off | preset default |
 | Prime tower | off | on |
 
-Slicing results for the upright layout with these settings, sliced by [`src/slice_print_variants.py`](../src/slice_print_variants.py): base 5 h 2 m 35 s, 167.2 g, 54.72 m of filament, 392 layers; lid 2 h 6 m 17 s, 86.4 g, 28.29 m, 300 layers; no errors (floor 2.0 mm, side walls 1.8 mm, end walls 3.0 mm). With the 3.0 mm floor and walls used until 2026-11-28 it was base 5 h 31 m 39 s, 186.3 g, 397 layers; lid 2 h 11 m 15 s, 89.7 g, 305 layers.
+Slicing results for the upright layout with these settings, sliced by [`src/slice_print_variants.py`](../src/slice_print_variants.py): base 4 h 37 m 59 s, 139.5 g, 45.67 m of filament, 392 layers; lid 1 h 51 m 11 s, 66.9 g, 21.91 m, 300 layers; no errors (since 2026-11-29: side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm, lid walls 1.8 mm). With side walls 1.8 mm and end walls 3.0 mm (2026-11-28) it was base 5 h 2 m 35 s, 167.2 g, 392 layers; lid 2 h 6 m 17 s, 86.4 g, 300 layers. With the 3.0 mm floor and walls used until 2026-11-28 it was base 5 h 31 m 39 s, 186.3 g, 397 layers; lid 2 h 11 m 15 s, 89.7 g, 305 layers.
 
 The Bambu Studio command line does not resolve preset inheritance, so [`src/bambu_flatten_presets.py`](../src/bambu_flatten_presets.py) merges each system preset with its parents before it is loaded.
 

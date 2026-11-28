@@ -6,7 +6,7 @@ Static, linear-elastic finite-element analysis of the base and the lid in PETG.
 
 ## Upright lid (2026-11-28)
 
-The lid of the current upright box (side walls 1.8 mm, end walls 3.0 mm), solid PETG, meshed from the generator's constants at the lid mesh size (1.2 / 0.5 mm) and solved with the same method as below. "Before" leaves out the lid chamfer and gussets and has a 3.0 mm lid top; "after" is the lid in `models/`. Data: [`data/upright_lid_solid.json`](data/upright_lid_solid.json); logs: [`data/solver_logs/upright_lid/`](data/solver_logs/upright_lid/); pictures: [`images/stress_lid_upright/`](images/stress_lid_upright/).
+The lid of the upright box of 2026-11-28 (side walls 1.8 mm, end walls 3.0 mm, lid walls 2.4 mm; the lid is now 1.8 mm, not simulated again), solid PETG, meshed from the generator's constants at the lid mesh size (1.2 / 0.5 mm) and solved with the same method as below. "Before" leaves out the lid chamfer and gussets and has a 3.0 mm lid top; "after" is the lid in `models/`. Data: [`data/upright_lid_solid.json`](data/upright_lid_solid.json); logs: [`data/solver_logs/upright_lid/`](data/solver_logs/upright_lid/); pictures: [`images/stress_lid_upright/`](images/stress_lid_upright/).
 
 | Case | Peak stress (MPa) | Across-layer tension (MPa) | Deflection (mm) | Safety factor |
 |---|---|---|---|---|

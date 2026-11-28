@@ -14,6 +14,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `cpu_assembly.py` | multi-process scikit-fem assembly (timing comparison, CPU fallback) |
 | `test_gpu_assembly.py` | GPU assembly against scikit-fem on a small mesh |
 | `gcode_regions.py` | reads sliced G-code: solid (with bead direction), infill or gap at any point |
+| `gcode_holes.py` | G-code against the STL, layer by layer: area the STL has but no line covers (holes), extrusion outside the STL; pictures of the worst layers |
 | `printed_material.py` | stiffness of printed PETG at a point from what the G-code puts there |
 | `voxel_fea.py` | line-resolved voxel simulations of printed plastic (infill unit cells, lid strip) |
 | `slice_print_variants.py` | slices the parts for each print-setting variant with Bambu Studio's command line |
@@ -37,11 +38,12 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `label_points_perf_chart.py` | CPU counters per phase from the raw perf output: `docs/data/label_points_perf_graviton4.json` and its figure |
 | `label_points_chart.py` | bar chart of that benchmark per machine, `docs/images/label_points_benchmark.png` |
 | `step_timing_chart.py` | timeline of one load case step by step on the RTX 4090, `docs/images/step_timing_rtx4090.png` |
-| `load_tests_chart.py` | chart of every as-printed load test of the base, `docs/images/load_tests.png` |
+| `load_tests_chart.py` | chart of the as-printed load tests of the current base and the designs of 2026-11-29, `docs/images/load_tests.png` |
 | `print_filament_chart.py` | filament per design, base and lid, `docs/images/print_filament.png` |
 | `printed_study_figures.py` | figures of the as-printed print-settings study (earlier layout) |
 | `render_box.py` | renders in `docs/images/renders/` and the GLB in `models/` |
 | `build_as_printed_doc.py` | writes `docs/as-printed-simulation.md` from `docs/data` |
+| `build_safety_factor_15_doc.py` | writes `docs/safety-factor-15.md` from `docs/data/safety_factor_15_comparison.json` |
 | `build_thinner_walls_report.py` | writes `docs/html/lga3647_cpu_box_thinner_walls_report.html` from `docs/data/thinner_walls_comparison.json` |
 | `build_visual_report.py` | writes the static HTML report of the solid-plastic study, `docs/html/` |
 | `build_interactive_3d.py` | writes the interactive 3D page `docs/html/lga3647_cpu_box_interactive_3d.html` |

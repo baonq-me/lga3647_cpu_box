@@ -13,12 +13,13 @@ The layout changed on 2026-11-27 from CPUs lying on a long edge to CPUs upright
 on a short edge. Geometry, models and renders are upright; the base was
 load-tested as printed on 2026-11-27 (`docs/as-printed-simulation.md`, 3.0 mm
 floor and walls). On 2026-11-28 the floor became 2.0 mm and the side walls 1.8 mm
-(end walls stay 3.0 mm: the last slot's relief recess goes into one), from
-three variants load-tested as printed
-(`docs/data/thinner_walls_comparison.json`, built into
-`docs/html/lga3647_cpu_box_thinner_walls_report.html` by
-`src/build_thinner_walls_report.py`); `docs/as-printed-simulation.md` stays the
-record of the 3.0 mm base. The solid-plastic results in `docs/simulation.md`, `docs/images/stress/`
+(`docs/data/thinner_walls_comparison.json`, report by
+`src/build_thinner_walls_report.py`). On 2026-11-29 the side walls became 1.2 mm,
+the end walls 2.4 mm, the dividers 1.4 mm and the lid walls 1.8 mm, the lightest
+of four variants that passed the rules carrying ≥ 15× and levering ≥ 5 N
+(`docs/data/safety_factor_15_comparison.json`, `docs/safety-factor-15.md` by
+`src/build_safety_factor_15_doc.py`; G-code check `src/gcode_holes.py`).
+`docs/as-printed-simulation.md` stays the record of the 3.0 mm base. The solid-plastic results in `docs/simulation.md`, `docs/images/stress/`
 and the visual HTML report are for the earlier layout; the upright lid was
 simulated in solid plastic on 2026-11-28 (`docs/data/upright_lid_solid.json`,
 `docs/images/stress_lid_upright/`), not as printed. The README shows the

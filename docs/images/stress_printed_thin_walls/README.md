@@ -1,6 +1,6 @@
 # docs/images/stress_printed_thin_walls
 
-Stress pictures of the as-printed load test of the current box (2.0 mm floor, 1.8 mm side walls, 3.0 mm end walls), standard mesh (`src/stress_images.py printed`). Von Mises stress, colour scale capped at the 99.9th percentile; black arrows show the load, magenta cones the supports.
+Stress pictures of the as-printed load test of the box of 2026-11-28 (2.0 mm floor, 1.8 mm side walls, 3.0 mm end walls), standard mesh (`src/stress_images.py printed`). Von Mises stress, colour scale capped at the 99.9th percentile; black arrows show the load, magenta cones the supports.
 
 | File | Content |
 |---|---|

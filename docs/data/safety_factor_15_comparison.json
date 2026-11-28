@@ -1,0 +1,3106 @@
+{
+ "date": "2026-11-29",
+ "goal": "Less filament: the printed base may drop from a carrying safety factor of 51.6x to about 15x.",
+ "pass_rules": {
+  "carrying": "lowest of LC3, LC4, LC4b, 'agreed' value, both meshes, >= 15x",
+  "levering": "LC7 and LC8 limit force, 'agreed', both meshes, >= 5 N (one CPU weighs 1.1 N)",
+  "print": "no hole in the G-code that the STL does not have (src/gcode_holes.py), no slicer errors, no supports",
+  "winner": "the variant with the least filament that passes everything",
+  "lid": "the lid is not load-tested (owner's rule); lid changes rest on the generator's geometry checks"
+ },
+ "change": "Constants only in src/make_lga3647_box.py: WALL (side walls), END_WALL, PLATE (dividers), LID_WALL. Floor 2.0 mm and lid top 3.6 mm unchanged.",
+ "print_settings": "Bambu Lab X2D, Generic PETG, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers (filament and print time from Bambu Studio).",
+ "model": "As printed: material from each variant's own G-code on a mesh of its own STL (src/fea_solve.py with GCODE=). Model mass within 0.15% of the slicer's for every run; true residual 0.6-2.0e-8.",
+ "safety_factor": "Against 39 MPa von Mises along the beads and 16.4 MPa tension across layers and across beads, in solid plastic, elements touching a support left out. 'corner' uses the largest value anywhere (at a sharp corner, mesh-dependent); 'agreed' uses the largest value 1-2 mm from the place of the finer mesh's peak, where the two meshes usually agree (src/compare_printed_variants.py). LC7 and LC8 are given as the force at which a limit is reached (10 N x factor; linear).",
+ "meshes": "Standard 1.5 / 0.6 mm and finer 1.2 / 0.45 mm, STL meshed by src/fea_mesh_stl.py (SUBDIV 2.0-3.5).",
+ "variants": {
+  "before": {
+   "description": "the box until 2026-11-29 (floor 2.0, side walls 1.8, end walls 3.0, dividers 1.6, lid walls 2.4 mm); results from docs/data/thinner_walls_comparison.json",
+   "floor_mm": 2.0,
+   "wall_mm": 1.8,
+   "end_wall_mm": 3.0,
+   "divider_mm": 1.6,
+   "lid_wall_mm": 2.4,
+   "lid_top_mm": 3.6,
+   "pitch_mm": 10.0,
+   "filament": {
+    "base_g": 167.15,
+    "lid_g": 86.42,
+    "total_g": 253.57,
+    "base_print_time": "4h 57m 27s",
+    "lid_print_time": "2h 1m 8s",
+    "saved_g": 22.39,
+    "saved_pct": 8.1
+   },
+   "closed_box_mm": [
+    66.4,
+    129.8,
+    82.1
+   ],
+   "base_stl_cm3": 148.7,
+   "lid_stl_cm3": 80.4,
+   "mesh_elements": {
+    "standard": 497863,
+    "finer": 946929,
+    "subdiv": 2.5
+   },
+   "summary": {
+    "carrying_sf_agreed_min": 51.57,
+    "carrying_sf_corner_min": 5.56,
+    "carrying_sf_agreed_by_case": {
+     "LC3": 51.57,
+     "LC4": 69.88,
+     "LC4b": 153.42
+    },
+    "lever_LC7_limit_N": {
+     "agreed": 10.8,
+     "corner": 6.7
+    },
+    "lever_LC8_limit_N": {
+     "agreed": 8.4,
+     "corner": 6.7
+    },
+    "lever_movement_mm_per_N": {
+     "LC7": 0.57,
+     "LC8": 0.513
+    }
+   },
+   "passes": true
+  },
+  "B1": {
+   "description": "thinner side and end walls only (dividers 1.6 mm)",
+   "floor_mm": 2.0,
+   "wall_mm": 1.2,
+   "end_wall_mm": 2.4,
+   "divider_mm": 1.6,
+   "lid_wall_mm": 1.8,
+   "lid_top_mm": 3.6,
+   "pitch_mm": 10.0,
+   "generator_checks": {
+    "passed": 15,
+    "failed": 0
+   },
+   "filament": {
+    "base_g": 149.34,
+    "lid_g": 67.85,
+    "total_g": 217.19,
+    "base_print_time": "4h 29m 43s",
+    "lid_print_time": "1h 45m 39s",
+    "saved_g": 36.38,
+    "saved_pct": 14.3
+   },
+   "closed_box_mm": [
+    64.0,
+    127.4,
+    82.1
+   ],
+   "base_stl_cm3": 128.3,
+   "lid_stl_cm3": 64.9,
+   "mesh_elements": {
+    "standard": 446015,
+    "finer": 833464
+   },
+   "summary": {
+    "carrying_sf_agreed_min": 48.27,
+    "carrying_sf_corner_min": 11.77,
+    "carrying_sf_agreed_by_case": {
+     "LC3": 48.27,
+     "LC4": 104.73,
+     "LC4b": 129.54
+    },
+    "lever_LC7_limit_N": {
+     "agreed": 14.2,
+     "corner": 4.3
+    },
+    "lever_LC8_limit_N": {
+     "agreed": 11.7,
+     "corner": 3.2
+    }
+   },
+   "passes": true,
+   "cases": {
+    "LC3_base_held_one_end": {
+     "meshes": {
+      "baseline": {
+       "tets": 446015,
+       "peak_MPa": {
+        "vm": 0.8756,
+        "layer": 0.3219,
+        "across": 0.2292
+       },
+       "peak_at": {
+        "vm": [
+         -31.8,
+         -38.1,
+         21.3
+        ],
+        "layer": [
+         28.8,
+         -61.2,
+         23.2
+        ],
+        "across": [
+         -31.3,
+         -38.3,
+         21.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.8756,
+         "from_1_to_2mm": 0.5932
+        },
+        "layer": {
+         "within_1mm": 0.3219,
+         "from_1_to_2mm": 0.3066
+        },
+        "across": {
+         "within_1mm": 0.2292,
+         "from_1_to_2mm": 0.1925
+        }
+       },
+       "sf_corner": 44.54,
+       "sf_agreed": 53.49,
+       "disp_max_mm": 0.0373,
+       "checks": {
+        "true_rel_res": 9.542615675310654e-09,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.651209717422118
+        ],
+        "reaction_N": [
+         9.870402550848922e-10,
+         -8.766321002440236e-11,
+         14.65120971758023
+        ],
+        "cg_iters": 69950,
+        "model_mass_g": 149.5,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002969350806587223,
+        "gap_share": 0.0010836585939080876,
+        "gpu": null,
+        "seconds": 193
+       }
+      },
+      "baseline_fine": {
+       "tets": 833464,
+       "peak_MPa": {
+        "vm": 1.05,
+        "layer": 0.3585,
+        "across": 0.2873
+       },
+       "peak_at": {
+        "vm": [
+         -31.8,
+         -38.3,
+         21.3
+        ],
+        "layer": [
+         -28.8,
+         -61.2,
+         23.1
+        ],
+        "across": [
+         -31.4,
+         -38.6,
+         21.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 1.05,
+         "from_1_to_2mm": 0.8079
+        },
+        "layer": {
+         "within_1mm": 0.3585,
+         "from_1_to_2mm": 0.2979
+        },
+        "across": {
+         "within_1mm": 0.2873,
+         "from_1_to_2mm": 0.2306
+        }
+       },
+       "sf_corner": 37.14,
+       "sf_agreed": 48.27,
+       "disp_max_mm": 0.0374,
+       "checks": {
+        "true_rel_res": 9.5826108361546e-09,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.652068337255054
+        ],
+        "reaction_N": [
+         5.929073898514048e-10,
+         -8.36681834925912e-10,
+         14.652068337826474
+        ],
+        "cg_iters": 71250,
+        "model_mass_g": 149.58,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002253696620369894,
+        "gap_share": 0.0009376056768661672,
+        "gpu": null,
+        "seconds": 549
+       }
+      }
+     },
+     "sf_corner_min": 37.14,
+     "sf_agreed_min": 48.27
+    },
+    "LC4_base_on_end_cpus_on_rails": {
+     "meshes": {
+      "baseline": {
+       "tets": 446015,
+       "peak_MPa": {
+        "vm": 3.3123,
+        "layer": 0.7837,
+        "across": 1.1337
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -49.0,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         -9.3,
+         61.9
+        ],
+        "across": [
+         28.7,
+         -48.7,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.7743,
+         "from_1_to_2mm": 0.2871
+        },
+        "layer": {
+         "within_1mm": 0.1507,
+         "from_1_to_2mm": 0.0751
+        },
+        "across": {
+         "within_1mm": 0.2134,
+         "from_1_to_2mm": 0.0841
+        }
+       },
+       "sf_corner": 11.77,
+       "sf_agreed": 135.84,
+       "disp_max_mm": 0.0882,
+       "checks": {
+        "true_rel_res": 9.832287746683247e-09,
+        "applied_N": [
+         0.0,
+         14.651209717422121,
+         0.0
+        ],
+        "reaction_N": [
+         -1.0393170213340852e-09,
+         -14.651209718725859,
+         -2.4423324473943353e-10
+        ],
+        "cg_iters": 78800,
+        "model_mass_g": 149.5,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002969350806587223,
+        "gap_share": 0.0010836585939080876,
+        "gpu": null,
+        "seconds": 260
+       }
+      },
+      "baseline_fine": {
+       "tets": 833464,
+       "peak_MPa": {
+        "vm": 2.1892,
+        "layer": 0.5083,
+        "across": 0.8498
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -29.0,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         -42.1,
+         61.9
+        ],
+        "across": [
+         28.7,
+         -42.1,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 2.1892,
+         "from_1_to_2mm": 0.2997
+        },
+        "layer": {
+         "within_1mm": 0.5083,
+         "from_1_to_2mm": 0.1005
+        },
+        "across": {
+         "within_1mm": 0.8498,
+         "from_1_to_2mm": 0.1566
+        }
+       },
+       "sf_corner": 17.81,
+       "sf_agreed": 104.73,
+       "disp_max_mm": 0.0884,
+       "checks": {
+        "true_rel_res": 8.6056353598549e-09,
+        "applied_N": [
+         0.0,
+         14.652068337255054,
+         0.0
+        ],
+        "reaction_N": [
+         -2.104091179067069e-09,
+         -14.652068339031171,
+         1.4302203033000893e-09
+        ],
+        "cg_iters": 79850,
+        "model_mass_g": 149.58,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002253696620369894,
+        "gap_share": 0.0009376056768661672,
+        "gpu": null,
+        "seconds": 577
+       }
+      }
+     },
+     "sf_corner_min": 11.77,
+     "sf_agreed_min": 104.73
+    },
+    "LC4b_base_on_long_side": {
+     "meshes": {
+      "baseline": {
+       "tets": 446015,
+       "peak_MPa": {
+        "vm": 0.3699,
+        "layer": 0.1476,
+        "across": 0.0861
+       },
+       "peak_at": {
+        "vm": [
+         -30.9,
+         -58.9,
+         21.9
+        ],
+        "layer": [
+         -11.4,
+         -9.4,
+         23.2
+        ],
+        "across": [
+         -28.6,
+         -9.2,
+         61.7
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.3699,
+         "from_1_to_2mm": 0.2428
+        },
+        "layer": {
+         "within_1mm": 0.1397,
+         "from_1_to_2mm": 0.1266
+        },
+        "across": {
+         "within_1mm": 0.0628,
+         "from_1_to_2mm": 0.0487
+        }
+       },
+       "sf_corner": 105.43,
+       "sf_agreed": 129.54,
+       "disp_max_mm": 0.0076,
+       "checks": {
+        "true_rel_res": 1.064661304167991e-08,
+        "applied_N": [
+         -14.65120971742212,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.651209716839656,
+         4.368134881582719e-10,
+         -1.2046141861787873e-09
+        ],
+        "cg_iters": 62950,
+        "model_mass_g": 149.5,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002969350806587223,
+        "gap_share": 0.0010836585939080876,
+        "gpu": null,
+        "seconds": 174
+       }
+      },
+      "baseline_fine": {
+       "tets": 833464,
+       "peak_MPa": {
+        "vm": 0.3328,
+        "layer": 0.145,
+        "across": 0.0683
+       },
+       "peak_at": {
+        "vm": [
+         -31.0,
+         -59.2,
+         21.9
+        ],
+        "layer": [
+         -11.4,
+         39.4,
+         23.2
+        ],
+        "across": [
+         -30.5,
+         -57.5,
+         0.3
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.3328,
+         "from_1_to_2mm": 0.2202
+        },
+        "layer": {
+         "within_1mm": 0.145,
+         "from_1_to_2mm": 0.1264
+        },
+        "across": {
+         "within_1mm": 0.0683,
+         "from_1_to_2mm": 0.0569
+        }
+       },
+       "sf_corner": 113.12,
+       "sf_agreed": 129.75,
+       "disp_max_mm": 0.0076,
+       "checks": {
+        "true_rel_res": 1.0659881457892964e-08,
+        "applied_N": [
+         -14.652068337255052,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.652068337290034,
+         6.638343208464903e-10,
+         -4.4024139889131675e-10
+        ],
+        "cg_iters": 64450,
+        "model_mass_g": 149.58,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002253696620369894,
+        "gap_share": 0.0009376056768661672,
+        "gpu": null,
+        "seconds": 424
+       }
+      }
+     },
+     "sf_corner_min": 105.43,
+     "sf_agreed_min": 129.54
+    },
+    "LC7_base_divider_lever_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 446015,
+       "peak_MPa": {
+        "vm": 50.0699,
+        "layer": 20.5028,
+        "across": 17.5779
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -9.3,
+         61.9
+        ],
+        "layer": [
+         -20.8,
+         -0.7,
+         64.5
+        ],
+        "across": [
+         28.7,
+         -9.3,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 22.3263,
+         "from_1_to_2mm": 18.1997
+        },
+        "layer": {
+         "within_1mm": 6.3167,
+         "from_1_to_2mm": 2.9697
+        },
+        "across": {
+         "within_1mm": 9.6512,
+         "from_1_to_2mm": 4.8727
+        }
+       },
+       "sf_corner": 0.78,
+       "sf_agreed": 2.14,
+       "disp_max_mm": 5.9916,
+       "checks": {
+        "true_rel_res": 9.343509590271163e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         -1.2308692828866263e-08,
+         -10.000000001039442,
+         5.511654688206136e-09
+        ],
+        "cg_iters": 57950,
+        "model_mass_g": 149.5,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002969350806587223,
+        "gap_share": 0.0010836585939080876,
+        "gpu": null,
+        "seconds": 159
+       }
+      },
+      "baseline_fine": {
+       "tets": 833464,
+       "peak_MPa": {
+        "vm": 39.2874,
+        "layer": 24.0587,
+        "across": 37.9661
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         1.0,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         0.9,
+         61.8
+        ],
+        "across": [
+         28.7,
+         0.9,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 39.2874,
+         "from_1_to_2mm": 23.4657
+        },
+        "layer": {
+         "within_1mm": 24.0587,
+         "from_1_to_2mm": 6.7659
+        },
+        "across": {
+         "within_1mm": 37.9661,
+         "from_1_to_2mm": 11.545
+        }
+       },
+       "sf_corner": 0.43,
+       "sf_agreed": 1.42,
+       "disp_max_mm": 6.0059,
+       "checks": {
+        "true_rel_res": 8.976798480087908e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         1.658749566174622e-08,
+         -10.000000010431663,
+         6.43120090515481e-09
+        ],
+        "cg_iters": 57700,
+        "model_mass_g": 149.58,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002253696620369894,
+        "gap_share": 0.0009376056768661672,
+        "gpu": null,
+        "seconds": 378
+       }
+      }
+     },
+     "sf_corner_min": 0.43,
+     "sf_agreed_min": 1.42,
+     "limit_force_N_corner": 4.3,
+     "limit_force_N_agreed": 14.2,
+     "movement_mm_per_N": 0.601
+    },
+    "LC8_base_rail_segment_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 446015,
+       "peak_MPa": {
+        "vm": 61.138,
+        "layer": 24.6947,
+        "across": 21.9176
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -9.3,
+         61.9
+        ],
+        "layer": [
+         20.6,
+         -0.7,
+         63.5
+        ],
+        "across": [
+         28.7,
+         -9.3,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 29.9681,
+         "from_1_to_2mm": 21.7536
+        },
+        "layer": {
+         "within_1mm": 8.4191,
+         "from_1_to_2mm": 3.6219
+        },
+        "across": {
+         "within_1mm": 13.0444,
+         "from_1_to_2mm": 5.7371
+        }
+       },
+       "sf_corner": 0.64,
+       "sf_agreed": 1.79,
+       "disp_max_mm": 5.3571,
+       "checks": {
+        "true_rel_res": 1.6701406895328598e-08,
+        "applied_N": [
+         0.0,
+         10.000000000000002,
+         0.0
+        ],
+        "reaction_N": [
+         4.319329491297985e-08,
+         -9.999999987418054,
+         -1.3387771558015515e-08
+        ],
+        "cg_iters": 56100,
+        "model_mass_g": 149.5,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002969350806587223,
+        "gap_share": 0.0010836585939080876,
+        "gpu": null,
+        "seconds": 155
+       }
+      },
+      "baseline_fine": {
+       "tets": 833464,
+       "peak_MPa": {
+        "vm": 51.3196,
+        "layer": 32.1313,
+        "across": 50.8768
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         1.0,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         0.9,
+         61.8
+        ],
+        "across": [
+         28.7,
+         0.9,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 51.3196,
+         "from_1_to_2mm": 30.4541
+        },
+        "layer": {
+         "within_1mm": 32.1313,
+         "from_1_to_2mm": 8.4133
+        },
+        "across": {
+         "within_1mm": 50.8768,
+         "from_1_to_2mm": 14.0523
+        }
+       },
+       "sf_corner": 0.32,
+       "sf_agreed": 1.17,
+       "disp_max_mm": 5.3729,
+       "checks": {
+        "true_rel_res": 1.9843964584915237e-08,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         1.9517806787439085e-08,
+         -10.000000015353546,
+         2.8506037530462436e-08
+        ],
+        "cg_iters": 58250,
+        "model_mass_g": 149.58,
+        "slicer_mass_g": 149.34,
+        "unlabelled_point_share": 0.002253696620369894,
+        "gap_share": 0.0009376056768661672,
+        "gpu": null,
+        "seconds": 218
+       }
+      }
+     },
+     "sf_corner_min": 0.32,
+     "sf_agreed_min": 1.17,
+     "limit_force_N_corner": 3.2,
+     "limit_force_N_agreed": 11.7,
+     "movement_mm_per_N": 0.537
+    }
+   }
+  },
+  "B2": {
+   "description": "B1 + 1.2 mm dividers",
+   "floor_mm": 2.0,
+   "wall_mm": 1.2,
+   "end_wall_mm": 2.4,
+   "divider_mm": 1.2,
+   "lid_wall_mm": 1.8,
+   "lid_top_mm": 3.6,
+   "pitch_mm": 9.6,
+   "generator_checks": {
+    "passed": 15,
+    "failed": 0
+   },
+   "filament": {
+    "base_g": 130.1,
+    "lid_g": 65.96,
+    "total_g": 196.06,
+    "base_print_time": "4h 18m 56s",
+    "lid_print_time": "1h 45m 4s",
+    "saved_g": 57.51,
+    "saved_pct": 22.7
+   },
+   "closed_box_mm": [
+    64.0,
+    123.0,
+    82.1
+   ],
+   "base_stl_cm3": 112.8,
+   "lid_stl_cm3": 63.0,
+   "mesh_elements": {
+    "standard": 435483,
+    "finer": 804820
+   },
+   "summary": {
+    "carrying_sf_agreed_min": 43.74,
+    "carrying_sf_corner_min": 7.07,
+    "carrying_sf_agreed_by_case": {
+     "LC3": 44.44,
+     "LC4": 43.74,
+     "LC4b": 122.56
+    },
+    "lever_LC7_limit_N": {
+     "agreed": 6.8,
+     "corner": 3.3
+    },
+    "lever_LC8_limit_N": {
+     "agreed": 4.8,
+     "corner": 2.5
+    }
+   },
+   "passes": false,
+   "cases": {
+    "LC3_base_held_one_end": {
+     "meshes": {
+      "baseline": {
+       "tets": 435483,
+       "peak_MPa": {
+        "vm": 0.9265,
+        "layer": 0.3082,
+        "across": 0.3067
+       },
+       "peak_at": {
+        "vm": [
+         31.9,
+         -36.0,
+         21.7
+        ],
+        "layer": [
+         -28.3,
+         -59.2,
+         23.1
+        ],
+        "across": [
+         -31.5,
+         -36.5,
+         21.7
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.9265,
+         "from_1_to_2mm": 0.685
+        },
+        "layer": {
+         "within_1mm": 0.3082,
+         "from_1_to_2mm": 0.2602
+        },
+        "across": {
+         "within_1mm": 0.3067,
+         "from_1_to_2mm": 0.1778
+        }
+       },
+       "sf_corner": 42.09,
+       "sf_agreed": 56.93,
+       "disp_max_mm": 0.0343,
+       "checks": {
+        "true_rel_res": 1.778419352809914e-08,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.461959918132308
+        ],
+        "reaction_N": [
+         -4.2554469670275097e-10,
+         -5.426912252914917e-10,
+         14.461959919831113
+        ],
+        "cg_iters": 74550,
+        "model_mass_g": 130.21,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0027222647037886682,
+        "gap_share": 0.006941988486624331,
+        "gpu": null,
+        "seconds": 259
+       }
+      },
+      "baseline_fine": {
+       "tets": 804820,
+       "peak_MPa": {
+        "vm": 0.9777,
+        "layer": 0.3253,
+        "across": 0.2994
+       },
+       "peak_at": {
+        "vm": [
+         31.9,
+         -36.1,
+         21.8
+        ],
+        "layer": [
+         -28.0,
+         -59.3,
+         23.1
+        ],
+        "across": [
+         -31.5,
+         -36.5,
+         21.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.9777,
+         "from_1_to_2mm": 0.8775
+        },
+        "layer": {
+         "within_1mm": 0.3253,
+         "from_1_to_2mm": 0.3016
+        },
+        "across": {
+         "within_1mm": 0.2994,
+         "from_1_to_2mm": 0.2213
+        }
+       },
+       "sf_corner": 39.89,
+       "sf_agreed": 44.44,
+       "disp_max_mm": 0.0344,
+       "checks": {
+        "true_rel_res": 1.9940684143891202e-08,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.462507734548211
+        ],
+        "reaction_N": [
+         -2.945746646609848e-09,
+         -2.3439916674306005e-11,
+         14.46250773657978
+        ],
+        "cg_iters": 78550,
+        "model_mass_g": 130.26,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0021153021793692828,
+        "gap_share": 0.006918310319351609,
+        "gpu": null,
+        "seconds": 580
+       }
+      }
+     },
+     "sf_corner_min": 39.89,
+     "sf_agreed_min": 44.44
+    },
+    "LC4_base_on_end_cpus_on_rails": {
+     "meshes": {
+      "baseline": {
+       "tets": 435483,
+       "peak_MPa": {
+        "vm": 2.1118,
+        "layer": 1.4503,
+        "across": 2.3199
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -18.0,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         19.9,
+         61.8
+        ],
+        "across": [
+         28.7,
+         -17.9,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.8079,
+         "from_1_to_2mm": 0.6865
+        },
+        "layer": {
+         "within_1mm": 1.3582,
+         "from_1_to_2mm": 0.1984
+        },
+        "across": {
+         "within_1mm": 2.3199,
+         "from_1_to_2mm": 0.3352
+        }
+       },
+       "sf_corner": 7.07,
+       "sf_agreed": 48.93,
+       "disp_max_mm": 0.171,
+       "checks": {
+        "true_rel_res": 8.893656616190818e-09,
+        "applied_N": [
+         0.0,
+         14.461959918132305,
+         0.0
+        ],
+        "reaction_N": [
+         -4.1112212245675295e-10,
+         -14.461959919680595,
+         5.505358946500394e-10
+        ],
+        "cg_iters": 85400,
+        "model_mass_g": 130.21,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0027222647037886682,
+        "gap_share": 0.006941988486624331,
+        "gpu": null,
+        "seconds": 349
+       }
+      },
+      "baseline_fine": {
+       "tets": 804820,
+       "peak_MPa": {
+        "vm": 2.1386,
+        "layer": 0.6231,
+        "across": 1.007
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.6,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         -18.4,
+         61.9
+        ],
+        "across": [
+         28.7,
+         -18.4,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 2.1386,
+         "from_1_to_2mm": 0.8917
+        },
+        "layer": {
+         "within_1mm": 0.6231,
+         "from_1_to_2mm": 0.1981
+        },
+        "across": {
+         "within_1mm": 1.007,
+         "from_1_to_2mm": 0.2147
+        }
+       },
+       "sf_corner": 16.29,
+       "sf_agreed": 43.74,
+       "disp_max_mm": 0.1715,
+       "checks": {
+        "true_rel_res": 6.9254660944036406e-09,
+        "applied_N": [
+         0.0,
+         14.462507734548215,
+         0.0
+        ],
+        "reaction_N": [
+         -1.9463633621485954e-09,
+         -14.462507733856935,
+         -1.828896336458774e-09
+        ],
+        "cg_iters": 92400,
+        "model_mass_g": 130.26,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0021153021793692828,
+        "gap_share": 0.006918310319351609,
+        "gpu": null,
+        "seconds": 641
+       }
+      }
+     },
+     "sf_corner_min": 7.07,
+     "sf_agreed_min": 43.74
+    },
+    "LC4b_base_on_long_side": {
+     "meshes": {
+      "baseline": {
+       "tets": 435483,
+       "peak_MPa": {
+        "vm": 0.3396,
+        "layer": 0.181,
+        "across": 0.0739
+       },
+       "peak_at": {
+        "vm": [
+         -31.1,
+         -56.5,
+         21.9
+        ],
+        "layer": [
+         -11.4,
+         19.5,
+         23.3
+        ],
+        "across": [
+         -30.3,
+         -56.3,
+         0.3
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.3396,
+         "from_1_to_2mm": 0.2021
+        },
+        "layer": {
+         "within_1mm": 0.162,
+         "from_1_to_2mm": 0.1181
+        },
+        "across": {
+         "within_1mm": 0.0739,
+         "from_1_to_2mm": 0.0722
+        }
+       },
+       "sf_corner": 90.61,
+       "sf_agreed": 138.87,
+       "disp_max_mm": 0.009,
+       "checks": {
+        "true_rel_res": 1.0781998359147169e-08,
+        "applied_N": [
+         -14.461959918132306,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.461959919055559,
+         5.345759633568203e-10,
+         -3.154492222989802e-10
+        ],
+        "cg_iters": 68650,
+        "model_mass_g": 130.21,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0027222647037886682,
+        "gap_share": 0.006941988486624331,
+        "gpu": null,
+        "seconds": 238
+       }
+      },
+      "baseline_fine": {
+       "tets": 804820,
+       "peak_MPa": {
+        "vm": 0.3772,
+        "layer": 0.1858,
+        "across": 0.1067
+       },
+       "peak_at": {
+        "vm": [
+         -31.0,
+         -56.6,
+         21.9
+        ],
+        "layer": [
+         -11.4,
+         9.4,
+         23.2
+        ],
+        "across": [
+         -31.2,
+         -56.5,
+         0.3
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.3772,
+         "from_1_to_2mm": 0.3182
+        },
+        "layer": {
+         "within_1mm": 0.1858,
+         "from_1_to_2mm": 0.1177
+        },
+        "across": {
+         "within_1mm": 0.1067,
+         "from_1_to_2mm": 0.0758
+        }
+       },
+       "sf_corner": 88.26,
+       "sf_agreed": 122.56,
+       "disp_max_mm": 0.009,
+       "checks": {
+        "true_rel_res": 9.597394497602372e-09,
+        "applied_N": [
+         -14.462507734548218,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.462507733721807,
+         2.3097830315066403e-09,
+         -3.1089375518433826e-10
+        ],
+        "cg_iters": 71950,
+        "model_mass_g": 130.26,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0021153021793692828,
+        "gap_share": 0.006918310319351609,
+        "gpu": null,
+        "seconds": 461
+       }
+      }
+     },
+     "sf_corner_min": 88.26,
+     "sf_agreed_min": 122.56
+    },
+    "LC7_base_divider_lever_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 435483,
+       "peak_MPa": {
+        "vm": 45.8914,
+        "layer": 35.1459,
+        "across": 21.4406
+       },
+       "peak_at": {
+        "vm": [
+         -23.1,
+         0.5,
+         61.8
+        ],
+        "layer": [
+         -21.1,
+         -0.5,
+         63.6
+        ],
+        "across": [
+         28.7,
+         0.7,
+         61.7
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 44.5401,
+         "from_1_to_2mm": 45.1702
+        },
+        "layer": {
+         "within_1mm": 35.1459,
+         "from_1_to_2mm": 23.8101
+        },
+        "across": {
+         "within_1mm": 20.4534,
+         "from_1_to_2mm": 16.9583
+        }
+       },
+       "sf_corner": 0.47,
+       "sf_agreed": 0.69,
+       "disp_max_mm": 13.3137,
+       "checks": {
+        "true_rel_res": 5.691390028409113e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         5.471231516451791e-09,
+         -9.999999982724747,
+         2.0210332796199992e-08
+        ],
+        "cg_iters": 68300,
+        "model_mass_g": 130.21,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0027222647037886682,
+        "gap_share": 0.006941988486624331,
+        "gpu": null,
+        "seconds": 249
+       }
+      },
+      "baseline_fine": {
+       "tets": 804820,
+       "peak_MPa": {
+        "vm": 116.5175,
+        "layer": 38.5834,
+        "across": 22.1162
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.6,
+         61.9
+        ],
+        "layer": [
+         -20.9,
+         -0.5,
+         64.4
+        ],
+        "across": [
+         -27.7,
+         -0.5,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 116.5175,
+         "from_1_to_2mm": 57.3467
+        },
+        "layer": {
+         "within_1mm": 38.5834,
+         "from_1_to_2mm": 23.7968
+        },
+        "across": {
+         "within_1mm": 22.1162,
+         "from_1_to_2mm": 20.3799
+        }
+       },
+       "sf_corner": 0.33,
+       "sf_agreed": 0.68,
+       "disp_max_mm": 13.3143,
+       "checks": {
+        "true_rel_res": 9.118357675251409e-09,
+        "applied_N": [
+         0.0,
+         10.000000000000002,
+         0.0
+        ],
+        "reaction_N": [
+         2.7598882203910824e-08,
+         -9.999999973664083,
+         -2.356022288374504e-08
+        ],
+        "cg_iters": 68850,
+        "model_mass_g": 130.26,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0021153021793692828,
+        "gap_share": 0.006918310319351609,
+        "gpu": null,
+        "seconds": 440
+       }
+      }
+     },
+     "sf_corner_min": 0.33,
+     "sf_agreed_min": 0.68,
+     "limit_force_N_corner": 3.3,
+     "limit_force_N_agreed": 6.8,
+     "movement_mm_per_N": 1.331
+    },
+    "LC8_base_rail_segment_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 435483,
+       "peak_MPa": {
+        "vm": 60.842,
+        "layer": 44.6003,
+        "across": 28.6026
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.7,
+         61.7
+        ],
+        "layer": [
+         20.7,
+         -0.5,
+         63.6
+        ],
+        "across": [
+         28.7,
+         0.7,
+         61.7
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 60.842,
+         "from_1_to_2mm": 57.835
+        },
+        "layer": {
+         "within_1mm": 44.6003,
+         "from_1_to_2mm": 33.9108
+        },
+        "across": {
+         "within_1mm": 28.6026,
+         "from_1_to_2mm": 14.9387
+        }
+       },
+       "sf_corner": 0.37,
+       "sf_agreed": 0.48,
+       "disp_max_mm": 11.7254,
+       "checks": {
+        "true_rel_res": 7.491583863233549e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         -1.6277983183599076e-08,
+         -10.000000013671075,
+         -7.508912158726844e-09
+        ],
+        "cg_iters": 66750,
+        "model_mass_g": 130.21,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0027222647037886682,
+        "gap_share": 0.006941988486624331,
+        "gpu": null,
+        "seconds": 235
+       }
+      },
+      "baseline_fine": {
+       "tets": 804820,
+       "peak_MPa": {
+        "vm": 154.6662,
+        "layer": 45.2053,
+        "across": 24.0017
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.6,
+         61.9
+        ],
+        "layer": [
+         20.7,
+         -0.5,
+         63.6
+        ],
+        "across": [
+         28.7,
+         0.7,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 154.6662,
+         "from_1_to_2mm": 75.5441
+        },
+        "layer": {
+         "within_1mm": 45.2053,
+         "from_1_to_2mm": 32.3203
+        },
+        "across": {
+         "within_1mm": 24.0017,
+         "from_1_to_2mm": 16.4404
+        }
+       },
+       "sf_corner": 0.25,
+       "sf_agreed": 0.51,
+       "disp_max_mm": 11.7615,
+       "checks": {
+        "true_rel_res": 9.166155265113167e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         2.173093810453608e-08,
+         -10.000000006498896,
+         -4.148121757197032e-08
+        ],
+        "cg_iters": 70050,
+        "model_mass_g": 130.26,
+        "slicer_mass_g": 130.1,
+        "unlabelled_point_share": 0.0021153021793692828,
+        "gap_share": 0.006918310319351609,
+        "gpu": null,
+        "seconds": 249
+       }
+      }
+     },
+     "sf_corner_min": 0.25,
+     "sf_agreed_min": 0.48,
+     "limit_force_N_corner": 2.5,
+     "limit_force_N_agreed": 4.8,
+     "movement_mm_per_N": 1.176
+    }
+   }
+  },
+  "B3": {
+   "description": "B2 + 1.2 mm lid walls",
+   "floor_mm": 2.0,
+   "wall_mm": 1.2,
+   "end_wall_mm": 2.4,
+   "divider_mm": 1.2,
+   "lid_wall_mm": 1.2,
+   "lid_top_mm": 3.6,
+   "pitch_mm": 9.6,
+   "generator_checks": {
+    "passed": 15,
+    "failed": 0
+   },
+   "filament": {
+    "base_g": 125.81,
+    "lid_g": 49.86,
+    "total_g": 175.67,
+    "base_print_time": "4h 14m 21s",
+    "lid_print_time": "1h 40m 50s",
+    "saved_g": 77.9,
+    "saved_pct": 30.7
+   },
+   "closed_box_mm": [
+    62.8,
+    121.8,
+    82.1
+   ],
+   "base_stl_cm3": 107.9,
+   "lid_stl_cm3": 49.6,
+   "mesh_elements": {
+    "standard": 422169,
+    "finer": 770790
+   },
+   "summary": {
+    "carrying_sf_agreed_min": 22.66,
+    "carrying_sf_corner_min": 8.66,
+    "carrying_sf_agreed_by_case": {
+     "LC3": 41.17,
+     "LC4": 22.66,
+     "LC4b": 141.5
+    },
+    "lever_LC7_limit_N": {
+     "agreed": 6.6,
+     "corner": 4.3
+    },
+    "lever_LC8_limit_N": {
+     "agreed": 4.7,
+     "corner": 3.6
+    }
+   },
+   "passes": false,
+   "cases": {
+    "LC3_base_held_one_end": {
+     "meshes": {
+      "baseline": {
+       "tets": 422169,
+       "peak_MPa": {
+        "vm": 0.8633,
+        "layer": 0.2746,
+        "across": 0.1436
+       },
+       "peak_at": {
+        "vm": [
+         -31.2,
+         -35.3,
+         21.2
+        ],
+        "layer": [
+         28.3,
+         -59.2,
+         23.2
+        ],
+        "across": [
+         31.0,
+         -40.2,
+         21.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.8633,
+         "from_1_to_2mm": 0.7501
+        },
+        "layer": {
+         "within_1mm": 0.2571,
+         "from_1_to_2mm": 0.1156
+        },
+        "across": {
+         "within_1mm": 0.1091,
+         "from_1_to_2mm": 0.0704
+        }
+       },
+       "sf_corner": 45.17,
+       "sf_agreed": 51.99,
+       "disp_max_mm": 0.0347,
+       "checks": {
+        "true_rel_res": 9.613320282672863e-09,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.42059040503208
+        ],
+        "reaction_N": [
+         -1.0292580121529227e-09,
+         -2.1957902163194376e-10,
+         14.420590404903223
+        ],
+        "cg_iters": 75950,
+        "model_mass_g": 125.99,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0028187023443217996,
+        "gap_share": 0.0031978664926108928,
+        "gpu": null,
+        "seconds": 307
+       }
+      },
+      "baseline_fine": {
+       "tets": 770790,
+       "peak_MPa": {
+        "vm": 1.4729,
+        "layer": 0.3643,
+        "across": 0.3302
+       },
+       "peak_at": {
+        "vm": [
+         31.2,
+         -35.7,
+         21.9
+        ],
+        "layer": [
+         31.2,
+         -35.5,
+         20.8
+        ],
+        "across": [
+         31.2,
+         -35.7,
+         21.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 1.4729,
+         "from_1_to_2mm": 0.9474
+        },
+        "layer": {
+         "within_1mm": 0.3643,
+         "from_1_to_2mm": 0.2086
+        },
+        "across": {
+         "within_1mm": 0.3302,
+         "from_1_to_2mm": 0.208
+        }
+       },
+       "sf_corner": 26.48,
+       "sf_agreed": 41.17,
+       "disp_max_mm": 0.0348,
+       "checks": {
+        "true_rel_res": 9.883069312015793e-09,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.421001654094857
+        ],
+        "reaction_N": [
+         -4.833381056501551e-10,
+         -3.5270097953343793e-10,
+         14.42100165310984
+        ],
+        "cg_iters": 89900,
+        "model_mass_g": 126.03,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0021845282113156506,
+        "gap_share": 0.003281788330619239,
+        "gpu": null,
+        "seconds": 447
+       }
+      }
+     },
+     "sf_corner_min": 26.48,
+     "sf_agreed_min": 41.17
+    },
+    "LC4_base_on_end_cpus_on_rails": {
+     "meshes": {
+      "baseline": {
+       "tets": 422169,
+       "peak_MPa": {
+        "vm": 3.3928,
+        "layer": 1.2064,
+        "across": 1.5798
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -9.2,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         -9.0,
+         61.9
+        ],
+        "across": [
+         28.7,
+         -9.0,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 3.3928,
+         "from_1_to_2mm": 1.7212
+        },
+        "layer": {
+         "within_1mm": 0.5572,
+         "from_1_to_2mm": 0.1561
+        },
+        "across": {
+         "within_1mm": 0.7352,
+         "from_1_to_2mm": 0.2615
+        }
+       },
+       "sf_corner": 10.38,
+       "sf_agreed": 22.66,
+       "disp_max_mm": 0.1739,
+       "checks": {
+        "true_rel_res": 9.506784178852315e-09,
+        "applied_N": [
+         0.0,
+         14.42059040503208,
+         0.0
+        ],
+        "reaction_N": [
+         -4.870919223520787e-10,
+         -14.420590405746761,
+         8.142337359906548e-10
+        ],
+        "cg_iters": 87700,
+        "model_mass_g": 125.99,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0028187023443217996,
+        "gap_share": 0.0031978664926108928,
+        "gpu": null,
+        "seconds": 333
+       }
+      },
+      "baseline_fine": {
+       "tets": 770790,
+       "peak_MPa": {
+        "vm": 4.5056,
+        "layer": 0.7745,
+        "across": 1.25
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -9.0,
+         61.8
+        ],
+        "layer": [
+         28.7,
+         -37.7,
+         61.9
+        ],
+        "across": [
+         28.7,
+         -37.7,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 4.5056,
+         "from_1_to_2mm": 0.9407
+        },
+        "layer": {
+         "within_1mm": 0.7745,
+         "from_1_to_2mm": 0.2258
+        },
+        "across": {
+         "within_1mm": 1.25,
+         "from_1_to_2mm": 0.2718
+        }
+       },
+       "sf_corner": 8.66,
+       "sf_agreed": 41.46,
+       "disp_max_mm": 0.174,
+       "checks": {
+        "true_rel_res": 9.797513894021043e-09,
+        "applied_N": [
+         0.0,
+         14.421001654094857,
+         0.0
+        ],
+        "reaction_N": [
+         1.3901965689733231e-09,
+         -14.421001653906062,
+         2.2586733039453577e-09
+        ],
+        "cg_iters": 102900,
+        "model_mass_g": 126.03,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0021845282113156506,
+        "gap_share": 0.003281788330619239,
+        "gpu": null,
+        "seconds": 556
+       }
+      }
+     },
+     "sf_corner_min": 8.66,
+     "sf_agreed_min": 22.66
+    },
+    "LC4b_base_on_long_side": {
+     "meshes": {
+      "baseline": {
+       "tets": 422169,
+       "peak_MPa": {
+        "vm": 0.421,
+        "layer": 0.1908,
+        "across": 0.0793
+       },
+       "peak_at": {
+        "vm": [
+         -30.9,
+         -56.1,
+         21.8
+        ],
+        "layer": [
+         -11.3,
+         19.7,
+         23.3
+        ],
+        "across": [
+         -29.9,
+         -54.1,
+         0.5
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.421,
+         "from_1_to_2mm": 0.2465
+        },
+        "layer": {
+         "within_1mm": 0.1721,
+         "from_1_to_2mm": 0.1103
+        },
+        "across": {
+         "within_1mm": 0.0767,
+         "from_1_to_2mm": 0.0793
+        }
+       },
+       "sf_corner": 85.94,
+       "sf_agreed": 148.69,
+       "disp_max_mm": 0.0091,
+       "checks": {
+        "true_rel_res": 1.1911255963359264e-08,
+        "applied_N": [
+         -14.42059040503208,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.420590405319185,
+         -1.0439914210902401e-09,
+         2.7555735471196385e-10
+        ],
+        "cg_iters": 73550,
+        "model_mass_g": 125.99,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0028187023443217996,
+        "gap_share": 0.0031978664926108928,
+        "gpu": null,
+        "seconds": 245
+       }
+      },
+      "baseline_fine": {
+       "tets": 770790,
+       "peak_MPa": {
+        "vm": 0.4054,
+        "layer": 0.178,
+        "across": 0.0922
+       },
+       "peak_at": {
+        "vm": [
+         -30.7,
+         -56.2,
+         22.0
+        ],
+        "layer": [
+         -11.4,
+         29.1,
+         23.3
+        ],
+        "across": [
+         -30.1,
+         -55.9,
+         0.3
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.4054,
+         "from_1_to_2mm": 0.2474
+        },
+        "layer": {
+         "within_1mm": 0.178,
+         "from_1_to_2mm": 0.1159
+        },
+        "across": {
+         "within_1mm": 0.0922,
+         "from_1_to_2mm": 0.0789
+        }
+       },
+       "sf_corner": 92.13,
+       "sf_agreed": 141.5,
+       "disp_max_mm": 0.0091,
+       "checks": {
+        "true_rel_res": 1.356966169255899e-08,
+        "applied_N": [
+         -14.421001654094855,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.421001654538124,
+         -3.522563907232268e-10,
+         6.99575730678248e-10
+        ],
+        "cg_iters": 82000,
+        "model_mass_g": 126.03,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0021845282113156506,
+        "gap_share": 0.003281788330619239,
+        "gpu": null,
+        "seconds": 410
+       }
+      }
+     },
+     "sf_corner_min": 85.94,
+     "sf_agreed_min": 141.5
+    },
+    "LC7_base_divider_lever_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 422169,
+       "peak_MPa": {
+        "vm": 47.3579,
+        "layer": 35.9553,
+        "across": 21.4194
+       },
+       "peak_at": {
+        "vm": [
+         0.1,
+         -0.5,
+         71.8
+        ],
+        "layer": [
+         -21.0,
+         -0.5,
+         63.6
+        ],
+        "across": [
+         28.7,
+         -9.0,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 46.7149,
+         "from_1_to_2mm": 30.6069
+        },
+        "layer": {
+         "within_1mm": 35.9553,
+         "from_1_to_2mm": 22.5355
+        },
+        "across": {
+         "within_1mm": 18.3019,
+         "from_1_to_2mm": 10.0772
+        }
+       },
+       "sf_corner": 0.46,
+       "sf_agreed": 0.73,
+       "disp_max_mm": 13.2901,
+       "checks": {
+        "true_rel_res": 6.881446253574361e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         1.149986957049709e-08,
+         -9.999999998601547,
+         -8.68565885880912e-09
+        ],
+        "cg_iters": 69100,
+        "model_mass_g": 125.99,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0028187023443217996,
+        "gap_share": 0.0031978664926108928,
+        "gpu": null,
+        "seconds": 229
+       }
+      },
+      "baseline_fine": {
+       "tets": 770790,
+       "peak_MPa": {
+        "vm": 54.6288,
+        "layer": 38.0351,
+        "across": 23.7814
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -9.0,
+         61.8
+        ],
+        "layer": [
+         -21.0,
+         -0.5,
+         63.8
+        ],
+        "across": [
+         27.7,
+         -0.5,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 54.6288,
+         "from_1_to_2mm": 9.9559
+        },
+        "layer": {
+         "within_1mm": 38.0351,
+         "from_1_to_2mm": 24.8073
+        },
+        "across": {
+         "within_1mm": 23.7814,
+         "from_1_to_2mm": 15.3099
+        }
+       },
+       "sf_corner": 0.43,
+       "sf_agreed": 0.66,
+       "disp_max_mm": 13.316,
+       "checks": {
+        "true_rel_res": 8.294263595446542e-09,
+        "applied_N": [
+         0.0,
+         10.000000000000002,
+         0.0
+        ],
+        "reaction_N": [
+         -4.724837743275145e-10,
+         -9.999999992788117,
+         1.0834860786346212e-09
+        ],
+        "cg_iters": 79150,
+        "model_mass_g": 126.03,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0021845282113156506,
+        "gap_share": 0.003281788330619239,
+        "gpu": null,
+        "seconds": 391
+       }
+      }
+     },
+     "sf_corner_min": 0.43,
+     "sf_agreed_min": 0.66,
+     "limit_force_N_corner": 4.3,
+     "limit_force_N_agreed": 6.6,
+     "movement_mm_per_N": 1.332
+    },
+    "LC8_base_rail_segment_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 422169,
+       "peak_MPa": {
+        "vm": 59.4035,
+        "layer": 43.9429,
+        "across": 27.3728
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -9.2,
+         61.9
+        ],
+        "layer": [
+         21.1,
+         -0.5,
+         63.6
+        ],
+        "across": [
+         28.7,
+         -9.0,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 59.4035,
+         "from_1_to_2mm": 38.3452
+        },
+        "layer": {
+         "within_1mm": 43.9429,
+         "from_1_to_2mm": 35.0385
+        },
+        "across": {
+         "within_1mm": 22.8125,
+         "from_1_to_2mm": 13.562
+        }
+       },
+       "sf_corner": 0.37,
+       "sf_agreed": 0.47,
+       "disp_max_mm": 11.7203,
+       "checks": {
+        "true_rel_res": 9.899283131499176e-09,
+        "applied_N": [
+         0.0,
+         10.000000000000002,
+         0.0
+        ],
+        "reaction_N": [
+         -1.4822949055692813e-08,
+         -9.999999976099282,
+         -6.523401430147402e-09
+        ],
+        "cg_iters": 66600,
+        "model_mass_g": 125.99,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0028187023443217996,
+        "gap_share": 0.0031978664926108928,
+        "gpu": null,
+        "seconds": 127
+       }
+      },
+      "baseline_fine": {
+       "tets": 770790,
+       "peak_MPa": {
+        "vm": 66.7314,
+        "layer": 44.9622,
+        "across": 30.2444
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         -9.0,
+         61.8
+        ],
+        "layer": [
+         20.7,
+         -0.5,
+         63.6
+        ],
+        "across": [
+         27.7,
+         -0.5,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 66.7314,
+         "from_1_to_2mm": 11.0997
+        },
+        "layer": {
+         "within_1mm": 44.9622,
+         "from_1_to_2mm": 34.3786
+        },
+        "across": {
+         "within_1mm": 30.2444,
+         "from_1_to_2mm": 18.0142
+        }
+       },
+       "sf_corner": 0.36,
+       "sf_agreed": 0.48,
+       "disp_max_mm": 11.7603,
+       "checks": {
+        "true_rel_res": 8.355094274887711e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         2.2298250176855383e-08,
+         -9.999999981217833,
+         -1.281883083015245e-08
+        ],
+        "cg_iters": 77000,
+        "model_mass_g": 126.03,
+        "slicer_mass_g": 125.81,
+        "unlabelled_point_share": 0.0021845282113156506,
+        "gap_share": 0.003281788330619239,
+        "gpu": null,
+        "seconds": 381
+       }
+      }
+     },
+     "sf_corner_min": 0.36,
+     "sf_agreed_min": 0.47,
+     "limit_force_N_corner": 3.6,
+     "limit_force_N_agreed": 4.7,
+     "movement_mm_per_N": 1.176
+    }
+   }
+  },
+  "B2d14": {
+   "description": "B2 with 1.4 mm dividers: the plan's fallback when B2 fails only on levering; the box in models/ since 2026-11-29",
+   "floor_mm": 2.0,
+   "wall_mm": 1.2,
+   "end_wall_mm": 2.4,
+   "divider_mm": 1.4,
+   "lid_wall_mm": 1.8,
+   "lid_top_mm": 3.6,
+   "pitch_mm": 9.8,
+   "generator_checks": {
+    "passed": 15,
+    "failed": 0
+   },
+   "filament": {
+    "base_g": 139.51,
+    "lid_g": 66.94,
+    "total_g": 206.45,
+    "base_print_time": "4h 32m 51s",
+    "lid_print_time": "1h 46m 3s",
+    "saved_g": 47.12,
+    "saved_pct": 18.6
+   },
+   "closed_box_mm": [
+    64.0,
+    125.2,
+    82.1
+   ],
+   "base_stl_cm3": 120.6,
+   "lid_stl_cm3": 64.0,
+   "mesh_elements": {
+    "standard": 440910,
+    "finer": 816168
+   },
+   "summary": {
+    "carrying_sf_agreed_min": 21.24,
+    "carrying_sf_corner_min": 5.69,
+    "carrying_sf_agreed_by_case": {
+     "LC3": 45.13,
+     "LC4": 21.24,
+     "LC4b": 151.57
+    },
+    "lever_LC7_limit_N": {
+     "agreed": 9.2,
+     "corner": 4.0
+    },
+    "lever_LC8_limit_N": {
+     "agreed": 7.5,
+     "corner": 3.3
+    }
+   },
+   "passes": true,
+   "cases": {
+    "LC1_base_on_table": {
+     "meshes": {
+      "baseline": {
+       "tets": 440910,
+       "peak_MPa": {
+        "vm": 0.0015,
+        "layer": 0.0011,
+        "across": 0.0014
+       },
+       "peak_at": {
+        "vm": [
+         -11.3,
+         -39.6,
+         23.2
+        ],
+        "layer": [
+         28.7,
+         -38.8,
+         61.9
+        ],
+        "across": [
+         28.7,
+         -38.8,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.0015,
+         "from_1_to_2mm": 0.0009
+        },
+        "layer": {
+         "within_1mm": 0.0011,
+         "from_1_to_2mm": 0.0001
+        },
+        "across": {
+         "within_1mm": 0.0014,
+         "from_1_to_2mm": 0.0001
+        }
+       },
+       "sf_corner": 11945.46,
+       "sf_agreed": 43333.33,
+       "disp_max_mm": 0.0001,
+       "checks": {
+        "true_rel_res": 9.471290448297876e-09,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.554097282048197
+        ],
+        "reaction_N": [
+         -1.955159011687163e-09,
+         -2.710189503374316e-10,
+         14.554097281875379
+        ],
+        "cg_iters": 42050,
+        "model_mass_g": 139.6,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0028286668481095623,
+        "gap_share": 0.000895320759141477,
+        "gpu": null,
+        "seconds": 118
+       }
+      }
+     },
+     "sf_corner_min": 11945.46,
+     "sf_agreed_min": 43333.33
+    },
+    "LC2_base_carried_by_ends": {
+     "meshes": {
+      "baseline": {
+       "tets": 440910,
+       "peak_MPa": {
+        "vm": 0.3124,
+        "layer": 0.0951,
+        "across": 0.1692
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.7,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         10.7,
+         61.7
+        ],
+        "across": [
+         28.7,
+         10.7,
+         61.7
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.3124,
+         "from_1_to_2mm": 0.0792
+        },
+        "layer": {
+         "within_1mm": 0.0951,
+         "from_1_to_2mm": 0.0092
+        },
+        "across": {
+         "within_1mm": 0.1692,
+         "from_1_to_2mm": 0.016
+        }
+       },
+       "sf_corner": 96.96,
+       "sf_agreed": 492.42,
+       "disp_max_mm": 0.0034,
+       "checks": {
+        "true_rel_res": 1.0307724270856923e-08,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.554097282048197
+        ],
+        "reaction_N": [
+         3.8010153358136733e-10,
+         -2.616852567971506e-10,
+         14.554097282284115
+        ],
+        "cg_iters": 58200,
+        "model_mass_g": 139.6,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0028286668481095623,
+        "gap_share": 0.0008953207591414771,
+        "gpu": null,
+        "seconds": 143
+       }
+      }
+     },
+     "sf_corner_min": 96.96,
+     "sf_agreed_min": 492.42
+    },
+    "LC3_base_held_one_end": {
+     "meshes": {
+      "baseline": {
+       "tets": 440910,
+       "peak_MPa": {
+        "vm": 0.8667,
+        "layer": 0.3556,
+        "across": 0.4591
+       },
+       "peak_at": {
+        "vm": [
+         -31.8,
+         -36.9,
+         21.7
+        ],
+        "layer": [
+         28.6,
+         -60.2,
+         23.1
+        ],
+        "across": [
+         28.7,
+         -38.8,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.8531,
+         "from_1_to_2mm": 0.8507
+        },
+        "layer": {
+         "within_1mm": 0.3556,
+         "from_1_to_2mm": 0.2686
+        },
+        "across": {
+         "within_1mm": 0.183,
+         "from_1_to_2mm": 0.1993
+        }
+       },
+       "sf_corner": 35.72,
+       "sf_agreed": 45.84,
+       "disp_max_mm": 0.0356,
+       "checks": {
+        "true_rel_res": 1.0003985287461482e-08,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.554097282048197
+        ],
+        "reaction_N": [
+         -1.2536071625213197e-09,
+         -2.1584867226920323e-10,
+         14.554097283205072
+        ],
+        "cg_iters": 70700,
+        "model_mass_g": 139.6,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0028286668481095623,
+        "gap_share": 0.000895320759141477,
+        "gpu": null,
+        "seconds": 192
+       }
+      },
+      "baseline_fine": {
+       "tets": 816168,
+       "peak_MPa": {
+        "vm": 0.9546,
+        "layer": 0.3646,
+        "across": 0.2937
+       },
+       "peak_at": {
+        "vm": [
+         31.9,
+         -37.3,
+         20.7
+        ],
+        "layer": [
+         -28.8,
+         -60.1,
+         23.1
+        ],
+        "across": [
+         -31.4,
+         -38.1,
+         21.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.9546,
+         "from_1_to_2mm": 0.8642
+        },
+        "layer": {
+         "within_1mm": 0.3646,
+         "from_1_to_2mm": 0.306
+        },
+        "across": {
+         "within_1mm": 0.2937,
+         "from_1_to_2mm": 0.2387
+        }
+       },
+       "sf_corner": 40.86,
+       "sf_agreed": 45.13,
+       "disp_max_mm": 0.0359,
+       "checks": {
+        "true_rel_res": 8.451443846310757e-09,
+        "applied_N": [
+         0.0,
+         0.0,
+         -14.554882975270482
+        ],
+        "reaction_N": [
+         -3.2538194361109163e-10,
+         -8.572698106945609e-10,
+         14.554882975112099
+        ],
+        "cg_iters": 73250,
+        "model_mass_g": 139.68,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0020873459875907496,
+        "gap_share": 0.0008389241823346474,
+        "gpu": null,
+        "seconds": 474
+       }
+      }
+     },
+     "sf_corner_min": 35.72,
+     "sf_agreed_min": 45.13
+    },
+    "LC4_base_on_end_cpus_on_rails": {
+     "meshes": {
+      "baseline": {
+       "tets": 440910,
+       "peak_MPa": {
+        "vm": 3.7245,
+        "layer": 1.8724,
+        "across": 2.8844
+       },
+       "peak_at": {
+        "vm": [
+         28.8,
+         -39.0,
+         61.8
+        ],
+        "layer": [
+         28.7,
+         20.4,
+         61.7
+        ],
+        "across": [
+         28.7,
+         20.4,
+         61.7
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 1.0204,
+         "from_1_to_2mm": 0.8095
+        },
+        "layer": {
+         "within_1mm": 0.014,
+         "from_1_to_2mm": 0.192
+        },
+        "across": {
+         "within_1mm": 0.0278,
+         "from_1_to_2mm": 0.3226
+        }
+       },
+       "sf_corner": 5.69,
+       "sf_agreed": 48.18,
+       "disp_max_mm": 0.1182,
+       "checks": {
+        "true_rel_res": 1.0120424280189405e-08,
+        "applied_N": [
+         0.0,
+         14.5540972820482,
+         0.0
+        ],
+        "reaction_N": [
+         -1.0040963199786646e-09,
+         -14.554097282476619,
+         3.3694888545987567e-10
+        ],
+        "cg_iters": 81800,
+        "model_mass_g": 139.6,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0028286668481095623,
+        "gap_share": 0.000895320759141477,
+        "gpu": null,
+        "seconds": 264
+       }
+      },
+      "baseline_fine": {
+       "tets": 816168,
+       "peak_MPa": {
+        "vm": 3.9527,
+        "layer": 0.6329,
+        "across": 1.0877
+       },
+       "peak_at": {
+        "vm": [
+         28.6,
+         -19.7,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         -6.9,
+         62.0
+        ],
+        "across": [
+         28.7,
+         -6.9,
+         62.0
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 3.9527,
+         "from_1_to_2mm": 1.8364
+        },
+        "layer": {
+         "within_1mm": 0.6329,
+         "from_1_to_2mm": 0.0991
+        },
+        "across": {
+         "within_1mm": 1.0877,
+         "from_1_to_2mm": 0.1694
+        }
+       },
+       "sf_corner": 9.87,
+       "sf_agreed": 21.24,
+       "disp_max_mm": 0.1184,
+       "checks": {
+        "true_rel_res": 9.833614540452489e-09,
+        "applied_N": [
+         0.0,
+         14.554882975270482,
+         0.0
+        ],
+        "reaction_N": [
+         2.209302185640638e-10,
+         -14.554882974076083,
+         9.075307172423663e-10
+        ],
+        "cg_iters": 83950,
+        "model_mass_g": 139.68,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0020873459875907496,
+        "gap_share": 0.0008389241823346474,
+        "gpu": null,
+        "seconds": 613
+       }
+      }
+     },
+     "sf_corner_min": 5.69,
+     "sf_agreed_min": 21.24
+    },
+    "LC4b_base_on_long_side": {
+     "meshes": {
+      "baseline": {
+       "tets": 440910,
+       "peak_MPa": {
+        "vm": 0.3017,
+        "layer": 0.1873,
+        "across": 0.1296
+       },
+       "peak_at": {
+        "vm": [
+         -31.1,
+         -57.6,
+         21.8
+        ],
+        "layer": [
+         -11.3,
+         -39.6,
+         23.2
+        ],
+        "across": [
+         -28.7,
+         -9.1,
+         61.9
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.3017,
+         "from_1_to_2mm": 0.2422
+        },
+        "layer": {
+         "within_1mm": 0.1873,
+         "from_1_to_2mm": 0.106
+        },
+        "across": {
+         "within_1mm": 0.0686,
+         "from_1_to_2mm": 0.0679
+        }
+       },
+       "sf_corner": 87.56,
+       "sf_agreed": 154.72,
+       "disp_max_mm": 0.0082,
+       "checks": {
+        "true_rel_res": 1.1481481020981112e-08,
+        "applied_N": [
+         -14.554097282048199,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.554097281575194,
+         7.509218385992611e-10,
+         -9.353808838596933e-10
+        ],
+        "cg_iters": 63000,
+        "model_mass_g": 139.6,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0028286668481095623,
+        "gap_share": 0.000895320759141477,
+        "gpu": null,
+        "seconds": 173
+       }
+      },
+      "baseline_fine": {
+       "tets": 816168,
+       "peak_MPa": {
+        "vm": 0.36,
+        "layer": 0.1602,
+        "across": 0.0858
+       },
+       "peak_at": {
+        "vm": [
+         -31.5,
+         -57.9,
+         21.9
+        ],
+        "layer": [
+         -11.5,
+         -39.4,
+         23.2
+        ],
+        "across": [
+         -31.0,
+         -56.8,
+         0.3
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 0.36,
+         "from_1_to_2mm": 0.2573
+        },
+        "layer": {
+         "within_1mm": 0.1602,
+         "from_1_to_2mm": 0.1037
+        },
+        "across": {
+         "within_1mm": 0.0858,
+         "from_1_to_2mm": 0.065
+        }
+       },
+       "sf_corner": 102.39,
+       "sf_agreed": 151.57,
+       "disp_max_mm": 0.0083,
+       "checks": {
+        "true_rel_res": 1.0792464269905416e-08,
+        "applied_N": [
+         -14.554882975270482,
+         0.0,
+         0.0
+        ],
+        "reaction_N": [
+         14.554882975278142,
+         7.910156210599872e-10,
+         4.551605758962296e-10
+        ],
+        "cg_iters": 65450,
+        "model_mass_g": 139.68,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0020873459875907496,
+        "gap_share": 0.0008389241823346474,
+        "gpu": null,
+        "seconds": 208
+       }
+      }
+     },
+     "sf_corner_min": 87.56,
+     "sf_agreed_min": 151.57
+    },
+    "LC7_base_divider_lever_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 440910,
+       "peak_MPa": {
+        "vm": 76.9249,
+        "layer": 25.7003,
+        "across": 24.1607
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.7,
+         61.9
+        ],
+        "layer": [
+         20.7,
+         -0.6,
+         64.3
+        ],
+        "across": [
+         28.7,
+         0.2,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 76.9249,
+         "from_1_to_2mm": 32.9714
+        },
+        "layer": {
+         "within_1mm": 25.7003,
+         "from_1_to_2mm": 16.6024
+        },
+        "across": {
+         "within_1mm": 1.2637,
+         "from_1_to_2mm": 5.5756
+        }
+       },
+       "sf_corner": 0.51,
+       "sf_agreed": 0.99,
+       "disp_max_mm": 8.6588,
+       "checks": {
+        "true_rel_res": 7.64695588094647e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         -2.517393526621503e-08,
+         -9.999999988484355,
+         -4.424702160221727e-09
+        ],
+        "cg_iters": 60300,
+        "model_mass_g": 139.6,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0028286668481095623,
+        "gap_share": 0.000895320759141477,
+        "gpu": null,
+        "seconds": 163
+       }
+      },
+      "baseline_fine": {
+       "tets": 816168,
+       "peak_MPa": {
+        "vm": 67.0668,
+        "layer": 25.0189,
+        "across": 40.8974
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.7,
+         61.9
+        ],
+        "layer": [
+         20.7,
+         -0.6,
+         63.7
+        ],
+        "across": [
+         28.7,
+         -6.9,
+         62.0
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 67.0668,
+         "from_1_to_2mm": 33.278
+        },
+        "layer": {
+         "within_1mm": 25.0189,
+         "from_1_to_2mm": 17.7435
+        },
+        "across": {
+         "within_1mm": 40.8974,
+         "from_1_to_2mm": 7.5643
+        }
+       },
+       "sf_corner": 0.4,
+       "sf_agreed": 0.92,
+       "disp_max_mm": 8.665,
+       "checks": {
+        "true_rel_res": 9.89686927700675e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         6.368460897521189e-09,
+         -10.000000004730698,
+         7.61511809166393e-09
+        ],
+        "cg_iters": 64350,
+        "model_mass_g": 139.68,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0020873459875907496,
+        "gap_share": 0.0008389241823346474,
+        "gpu": null,
+        "seconds": 449
+       }
+      }
+     },
+     "sf_corner_min": 0.4,
+     "sf_agreed_min": 0.92,
+     "limit_force_N_corner": 4.0,
+     "limit_force_N_agreed": 9.2,
+     "movement_mm_per_N": 0.866
+    },
+    "LC8_base_rail_segment_10N": {
+     "meshes": {
+      "baseline": {
+       "tets": 440910,
+       "peak_MPa": {
+        "vm": 106.332,
+        "layer": 32.0212,
+        "across": 31.2235
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.7,
+         61.9
+        ],
+        "layer": [
+         28.7,
+         0.2,
+         61.8
+        ],
+        "across": [
+         28.7,
+         0.2,
+         61.8
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 106.332,
+         "from_1_to_2mm": 41.9094
+        },
+        "layer": {
+         "within_1mm": 31.2848,
+         "from_1_to_2mm": 21.813
+        },
+        "across": {
+         "within_1mm": 1.5325,
+         "from_1_to_2mm": 6.9476
+        }
+       },
+       "sf_corner": 0.37,
+       "sf_agreed": 0.75,
+       "disp_max_mm": 7.6877,
+       "checks": {
+        "true_rel_res": 8.519874046601475e-09,
+        "applied_N": [
+         0.0,
+         10.000000000000002,
+         0.0
+        ],
+        "reaction_N": [
+         5.258446439393438e-08,
+         -9.999999965254641,
+         3.0861314392893746e-08
+        ],
+        "cg_iters": 59850,
+        "model_mass_g": 139.6,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0028286668481095623,
+        "gap_share": 0.000895320759141477,
+        "gpu": null,
+        "seconds": 162
+       }
+      },
+      "baseline_fine": {
+       "tets": 816168,
+       "peak_MPa": {
+        "vm": 88.9055,
+        "layer": 31.9766,
+        "across": 48.9754
+       },
+       "peak_at": {
+        "vm": [
+         28.7,
+         0.7,
+         61.9
+        ],
+        "layer": [
+         20.7,
+         -0.6,
+         63.7
+        ],
+        "across": [
+         28.7,
+         -6.9,
+         62.0
+        ]
+       },
+       "near_peak_MPa": {
+        "vm": {
+         "within_1mm": 88.9055,
+         "from_1_to_2mm": 41.2984
+        },
+        "layer": {
+         "within_1mm": 31.9766,
+         "from_1_to_2mm": 21.4828
+        },
+        "across": {
+         "within_1mm": 48.9754,
+         "from_1_to_2mm": 9.1241
+        }
+       },
+       "sf_corner": 0.33,
+       "sf_agreed": 0.76,
+       "disp_max_mm": 7.71,
+       "checks": {
+        "true_rel_res": 9.720425660260287e-09,
+        "applied_N": [
+         0.0,
+         10.0,
+         0.0
+        ],
+        "reaction_N": [
+         6.594720124153408e-09,
+         -9.999999980469278,
+         -3.295233308442391e-08
+        ],
+        "cg_iters": 61800,
+        "model_mass_g": 139.68,
+        "slicer_mass_g": 139.51,
+        "unlabelled_point_share": 0.0020873459875907496,
+        "gap_share": 0.0008389241823346474,
+        "gpu": null,
+        "seconds": 378
+       }
+      }
+     },
+     "sf_corner_min": 0.33,
+     "sf_agreed_min": 0.75,
+     "limit_force_N_corner": 3.3,
+     "limit_force_N_agreed": 7.5,
+     "movement_mm_per_N": 0.771
+    }
+   }
+  }
+ },
+ "gcode_holes": {
+  "result": {
+   "B1": {
+    "missing_mm2_summed": 378.9,
+    "largest_layer_mm2": 1.98
+   },
+   "B2": {
+    "missing_mm2_summed": 3652.4,
+    "largest_layer_mm2": 124.07
+   },
+   "B3": {
+    "missing_mm2_summed": 1591.2,
+    "largest_layer_mm2": 53.88
+   },
+   "B2d14": {
+    "missing_mm2_summed": 24.4,
+    "largest_layer_mm2": 7.04
+   }
+  },
+  "note": "B2 and B3: unfilled pockets about 1 mm wide inside the plinth's end-wall section (z 4.6-19.8 mm, in bands): the 4.5 mm section leaves a narrow middle strip that the slicer fills with 15% gyroid, which misses it in some layers. Closed on all sides, not a window through the wall; the as-printed model labels them as gaps. Thicker end walls (2.5, 2.6 mm) made them larger. B1 and B2d14: none (largest single layer 2.0 and 7.0 mm2)."
+ },
+ "lid_note": "B3's lid (LID_WALL 1.2 = LEAD_IN 1.2) has a zero-thickness rim edge at the bottom of the lead-in chamfer; it passed the generator's checks only because coincident vertices were not merged. Not relevant to the winner (lid walls 1.8 mm).",
+ "check_run": "Before its results counted, the RTX PRO 6000 solved LC3 of the box of 2026-11-28 (standard mesh): peak stresses, deflection and model mass identical to the RTX 4090's published result to the printed digits; true residual 1.9e-8.",
+ "computing": "Own GPUs only: one RTX 4090 and one RTX PRO 6000 Blackwell (96 GB, two runs at a time), 2026-11-29 00:00-01:40; 30 comparison runs + 10 for B2d14 + LC1/LC2 of the winner.",
+ "tip_over_deg_winner": {
+  "closed, 12 CPUs": {
+   "mass_g": 1550.5,
+   "centre_of_gravity_height_mm": 40.0,
+   "tips_over_a_long_edge_at_deg": 38.7,
+   "tips_over_a_short_edge_at_deg": 57.4
+  },
+  "closed, empty": {
+   "mass_g": 206.4,
+   "centre_of_gravity_height_mm": 39.6,
+   "tips_over_a_long_edge_at_deg": 39.0,
+   "tips_over_a_short_edge_at_deg": 57.7
+  },
+  "base only, 12 CPUs": {
+   "mass_g": 1483.5,
+   "centre_of_gravity_height_mm": 38.9,
+   "tips_over_a_long_edge_at_deg": 39.4,
+   "tips_over_a_short_edge_at_deg": 58.1
+  },
+  "base only, empty": {
+   "mass_g": 139.5,
+   "centre_of_gravity_height_mm": 28.2,
+   "tips_over_a_long_edge_at_deg": 48.6,
+   "tips_over_a_short_edge_at_deg": 65.7
+  },
+  "base only, one CPU in an end slot": {
+   "mass_g": 251.5,
+   "centre_of_gravity_height_mm": 33.5,
+   "tips_over_a_long_edge_at_deg": 43.7,
+   "tips_over_a_short_edge_at_deg": 48.7
+  },
+  "note": "Footprint 64.0 x 125.2 mm (the plinth). Uniform-solid centroids of base and lid; printed parts have sparse infill in the floor and lid top, which shifts these by a few millimetres at most."
+ },
+ "winner": "B2d14",
+ "result": "B1 passes (lowest carrying 48.3x, levering 14.2 / 11.7 N); B2 and B3 fail only the 5 N rail-levering rule (4.8 and 4.7 N); B2 with 1.4 mm dividers (B2d14) passes (lowest carrying 21.2x, levering 9.2 / 7.5 N) and is lighter than B1, so it is the new box."
+}

@@ -1,0 +1,53 @@
+
+[     5s] LC4_base_on_end_cpus_on_rails mesh 422169 tets; assembling
+[    41s] material sampled from the G-code at 13509408 points
+[    43s] GPU assembly (per-point material): 422169 tets, 2354190 dofs, nnz 168715458; 1.6s on GPU + 0.2s copy back; GPU memory pool 5.1 GiB
+[    43s] as-printed model: mass 126.0 g (slicer 125.81 g), infill density 0.618, solid share 0.987, infill-zone share 0.010, unlabelled points 0.0028
+[    43s] stiffness matrix ready (2354190, 2354190) 168715458
+[    47s] free dofs 2339706, nnz 167338674; moving to GPU 0 (NVIDIA RTX PRO 6000 Blackwell Server Edition)
+[    55s]    it 2000 rel res 6.51e+00
+[    62s]    it 4000 rel res 6.80e+00
+[    69s]    it 6000 rel res 1.23e+00
+[    75s]    it 8000 rel res 1.97e+00
+[    82s]    it 10000 rel res 1.99e+00
+[    89s]    it 12000 rel res 1.54e+00
+[    96s]    it 14000 rel res 8.90e-01
+[   103s]    it 16000 rel res 2.08e-01
+[   109s]    it 18000 rel res 5.92e-01
+[   116s]    it 20000 rel res 1.35e-01
+[   123s]    it 22000 rel res 2.10e-01
+[   130s]    it 24000 rel res 4.59e-02
+[   137s]    it 26000 rel res 4.51e-02
+[   144s]    it 28000 rel res 3.39e-02
+[   150s]    it 30000 rel res 3.43e-02
+[   157s]    it 32000 rel res 2.81e-02
+[   164s]    it 34000 rel res 6.87e-02
+[   171s]    it 36000 rel res 4.07e-02
+[   178s]    it 38000 rel res 6.95e-02
+[   185s]    it 40000 rel res 3.58e-02
+[   191s]    it 42000 rel res 1.99e-02
+[   198s]    it 44000 rel res 1.32e-02
+[   205s]    it 46000 rel res 8.51e-03
+[   212s]    it 48000 rel res 2.87e-03
+[   219s]    it 50000 rel res 3.40e-03
+[   226s]    it 52000 rel res 1.08e-03
+[   232s]    it 54000 rel res 8.98e-04
+[   239s]    it 56000 rel res 8.89e-04
+[   246s]    it 58000 rel res 2.93e-04
+[   253s]    it 60000 rel res 1.19e-04
+[   260s]    it 62000 rel res 1.21e-04
+[   266s]    it 64000 rel res 3.56e-05
+[   273s]    it 66000 rel res 4.39e-05
+[   280s]    it 68000 rel res 1.52e-05
+[   287s]    it 70000 rel res 8.91e-06
+[   294s]    it 72000 rel res 6.81e-06
+[   301s]    it 74000 rel res 9.29e-07
+[   307s]    it 76000 rel res 6.31e-07
+[   310s]    it 78000 rel res 4.69e-07
+[   313s]    it 80000 rel res 6.41e-07
+[   317s]    it 82000 rel res 2.23e-07
+[   320s]    it 84000 rel res 7.02e-08
+[   327s]    it 86000 rel res 2.51e-08
+[   330s]    it 87050: true residual 2.8e-08 above the running one, restarting
+[   332s] CG done: 87700 it, rel res 9.2e-09, true residual 9.5e-09
+[   333s] {"case": "LC4_base_on_end_cpus_on_rails", "mesh": "stl", "note": "box standing on one short end; CPU weight carried by rails/dividers", "tets": 422169, "dofs": 2339706, "cg_iters": 87700, "true_rel_res": 9.506784178852315e-09, "applied_N": [0.0, 14.42059040503208, 0.0], "reaction_N": [-4.870919223520787e-10, -14.420590405746761, 8.142337359906548e-10], "vm_max": 3.3927741050720215, "vm_max_at": [28.7, -9.2, 61.9], "vm_p999": 0.5728769302368164, "vm_max_away_from_supports": 3.3927741050720215, "vm_away_at": [28.7, -9.2, 61.9], "szz_tension_max": 1.2063956260681152, "szz_at": [28.7, -9.0, 61.9], "szz_tension_max_away": 1.2063956260681152, "szz_away_at": [28.7, -9.0, 61.9], "szz_compression_max_away": 3.855074882507324, "szz_compression_at": [28.7, -9.2, 61.9], "disp_max": 0.17390956601255922, "disp_at": [0.0, -48.6, 78.3], "strain_energy_Nmm": 0.14091544441090792, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.6182643224166345, "model_mass_g": 125.98882823976336, "slicer_mass_g": 125.81, "unlabelled_point_share": 0.0028187023443217996, "gap_share": 0.0031978664926108928, "solid_packing": 0.9254134858206958, "vm_solid_max_away": 3.3927741050720215, "vm_solid_at": [28.7, -9.2, 61.9], "szz_tension_solid_max_away": 1.2063956260681152, "szz_solid_at": [28.7, -9.0, 61.9], "across_bead_tension_max_away": 1.579758281622469, "across_bead_at": [28.7, -9.0, 61.9], "infill_zone_vm_max_away": 0.2737835645675659, "seconds": 333}

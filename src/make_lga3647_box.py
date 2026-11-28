@@ -26,10 +26,10 @@ FLOOR = 2.0                   # 10 layers of 0.2 mm (thinner-wall comparison, do
 SLOT_L = CPU_X + 0.8          # 57.37 slot length (x)
 GAP = 6.4                     # IHS-side face -> land-side rails
 RAIL = 2.0                    # rail stand-off, keeps lands/caps off the wall
-PLATE = 1.6                   # divider thickness
-PITCH = GAP + RAIL + PLATE    # 10.0
-WALL = 1.8                    # x-side walls: thinnest of the compared walls; carrying safety factor still about 50x as printed
-END_WALL = 3.0                # y-end walls: the last slot's relief recess goes END_RECESS deep into one of them
+PLATE = 1.4                   # divider thickness (1.6 until 2026-11-29)
+PITCH = GAP + RAIL + PLATE    # 9.8
+WALL = 1.2                    # x-side walls (1.8 until 2026-11-29); PLATE, WALL, END_WALL and LID_WALL are those of variant "B2 with 1.4 mm dividers", whose base was load-tested as printed on 2026-11-29
+END_WALL = 2.4                # y-end walls (3.0 until 2026-11-29): the last slot's relief recess goes END_RECESS deep into one of them
 END_RECESS = 1.4              # caps relief of slot N in the end wall (same outline as the divider windows)
 MIN_PRINTED = 0.85            # thinnest wall the slicer still prints: two 0.42 mm lines
 H_SIDE = 60.0                 # x-side walls (lower: the upper CPU edges stay grippable)
@@ -40,7 +40,7 @@ SEG_X = (12.5, 19.5)          # top rail segments, |x| range
 # relief over the land-side components: window through each divider, pocket in the end wall
 WIN = [(-11.25, 21), (11.25, 21), (11.25, 58.5), (0, 69.75), (-11.25, 58.5)]   # (x, z above floor): 45 deg roof to a point, no bridge (shoulder 58 is the lowest that clears a tilted CPU's components)
 SEG_Z0 = 74.5
-LID_CLR, LID_WALL, LID_TOP = 0.3, 2.4, 3.6      # top 3.6: FEA showed the lid top plate is the weakest member
+LID_CLR, LID_WALL, LID_TOP = 0.3, 1.8, 3.6      # lid wall 1.8 (2.4 until 2026-11-29); top 3.6: FEA showed the lid top plate is the weakest member
 SHOULDER = 22.0               # plinth height = natural grip of the base
 CEIL_GAP = 0.2
 DET_Z, DET_LEN = 34.0, 60.0
@@ -49,13 +49,13 @@ BED = 220.0
 # reinforcement of the stress concentrations found by FEA (0 switches a feature off)
 LID_CHAMFER = 1.5             # 45 deg fillet, lid ceiling -> lid walls, all round
 BASE_TOP_CHAMFER = 1.6        # matching chamfer on the top outer edge of the base end walls
-LID_GUSSET = WALL              # deeper 45 deg gusset along the two long ceiling corners (above the low side walls)
+LID_GUSSET = WALL              # 45 deg gusset along the two long ceiling corners (above the low side walls); since WALL is 1.2 (2026-11-29) it lies inside LID_CHAMFER and adds nothing
 SHOULDER_FILLET = 1.0         # 45 deg fillet where the upper walls rise from the plinth shoulder
 LEAD_IN = 1.2                 # lid rim lead-in chamfer (must clear SHOULDER_FILLET)
 ROOT_FILLET = 1.2             # fillet joining each divider to the side walls, land side only
 
 IN_X = SLOT_L
-IN_Y = N * (GAP + RAIL) + (N - 1) * PLATE          # 118.4
+IN_Y = N * (GAP + RAIL) + (N - 1) * PLATE          # 116.2
 Y0 = -IN_Y / 2
 UP_X, UP_Y = IN_X + 2 * WALL, IN_Y + 2 * END_WALL    # upper body outer
 OUT_X, OUT_Y = UP_X + 2 * (LID_CLR + LID_WALL), UP_Y + 2 * (LID_CLR + LID_WALL)

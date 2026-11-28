@@ -1,0 +1,40 @@
+
+[     7s] LC4b_base_on_long_side mesh 440910 tets; assembling
+[     9s] GPU assembly (per-point material): 440910 tets, 2437263 dofs, nnz 175462281; 1.6s on GPU + 0.3s copy back; GPU memory pool 5.2 GiB
+[     9s] as-printed model: mass 139.6 g (slicer 139.51 g), infill density 0.385, solid share 0.976, infill-zone share 0.023, unlabelled points 0.0028
+[     9s] stiffness matrix ready (2437263, 2437263) 175462281
+[    14s] free dofs 2405295, nnz 172503081; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+[    21s]    it 2000 rel res 4.97e+00
+[    26s]    it 4000 rel res 2.54e+00
+[    31s]    it 6000 rel res 1.59e+00
+[    36s]    it 8000 rel res 3.30e-01
+[    41s]    it 10000 rel res 4.74e-01
+[    46s]    it 12000 rel res 2.78e-01
+[    51s]    it 14000 rel res 1.58e-01
+[    56s]    it 16000 rel res 4.83e-02
+[    61s]    it 18000 rel res 4.26e-02
+[    66s]    it 20000 rel res 1.83e-02
+[    71s]    it 22000 rel res 1.20e-02
+[    76s]    it 24000 rel res 1.05e-02
+[    81s]    it 26000 rel res 4.09e-03
+[    86s]    it 28000 rel res 1.62e-03
+[    90s]    it 30000 rel res 1.51e-03
+[    95s]    it 32000 rel res 3.46e-04
+[   100s]    it 34000 rel res 2.83e-04
+[   105s]    it 36000 rel res 9.80e-05
+[   110s]    it 38000 rel res 5.03e-05
+[   115s]    it 40000 rel res 2.01e-05
+[   120s]    it 42000 rel res 1.85e-05
+[   125s]    it 44000 rel res 8.83e-06
+[   130s]    it 46000 rel res 6.55e-06
+[   135s]    it 48000 rel res 3.07e-06
+[   140s]    it 50000 rel res 2.37e-06
+[   145s]    it 52000 rel res 8.18e-07
+[   150s]    it 54000 rel res 4.81e-07
+[   155s]    it 56000 rel res 1.17e-07
+[   160s]    it 58000 rel res 2.45e-07
+[   165s]    it 60000 rel res 4.15e-08
+[   169s]    it 61750: true residual 4.5e-08 above the running one, restarting
+[   170s]    it 62000 rel res 1.83e-08
+[   172s] CG done: 63000 it, rel res 9.1e-09, true residual 1.1e-08
+[   173s] {"case": "LC4b_base_on_long_side", "mesh": "stl", "note": "base lying on one long side, resting on the plinth's side face only; 12 CPUs on the lower side wall + self-weight", "tets": 440910, "dofs": 2405295, "cg_iters": 63000, "true_rel_res": 1.1481481020981112e-08, "applied_N": [-14.554097282048199, 0.0, 0.0], "reaction_N": [14.554097281575194, 7.509218385992611e-10, -9.353808838596933e-10], "vm_max": 0.3868851959705353, "vm_max_at": [-31.8, -57.8, 20.7], "vm_p999": 0.1605348438024521, "vm_max_away_from_supports": 0.3016776442527771, "vm_away_at": [-31.1, -57.6, 21.8], "szz_tension_max": 0.1872997283935547, "szz_at": [-11.3, -39.6, 23.2], "szz_tension_max_away": 0.1872997283935547, "szz_away_at": [-11.3, -39.6, 23.2], "szz_compression_max_away": 0.17827777564525604, "szz_compression_at": [-29.7, -20.6, 23.1], "disp_max": 0.008247588184955173, "disp_at": [19.5, -28.7, 78.3], "strain_energy_Nmm": 0.017180739171181077, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3845081216976532, "model_mass_g": 139.59809195190607, "slicer_mass_g": 139.51, "unlabelled_point_share": 0.0028286668481095623, "gap_share": 0.000895320759141477, "solid_packing": 0.9253424446175672, "vm_solid_max_away": 0.3016776442527771, "vm_solid_at": [-31.1, -57.6, 21.8], "szz_tension_solid_max_away": 0.1872997283935547, "szz_solid_at": [-11.3, -39.6, 23.2], "across_bead_tension_max_away": 0.12958924472332004, "across_bead_at": [-28.7, -9.1, 61.9], "infill_zone_vm_max_away": 0.07348848134279251, "seconds": 173}
