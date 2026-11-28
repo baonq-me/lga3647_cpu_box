@@ -10,7 +10,7 @@
  },
  "change": "Constants only in src/make_lga3647_box.py: WALL (side walls), END_WALL, PLATE (dividers), LID_WALL. Floor 2.0 mm and lid top 3.6 mm unchanged.",
  "print_settings": "Bambu Lab X2D, Generic PETG, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers (filament and print time from Bambu Studio).",
- "model": "As printed: material from each variant's own G-code on a mesh of its own STL (src/fea_solve.py with GCODE=). Model mass within 0.15% of the slicer's for every run; true residual 0.6-2.0e-8.",
+ "model": "As printed: material from each variant's own G-code on a mesh of its own STL (src/fea_solve.py with GCODE=). Model mass within 0.18% of the slicer's for every run; true residual 0.57-2.0e-8.",
  "safety_factor": "Against 39 MPa von Mises along the beads and 16.4 MPa tension across layers and across beads, in solid plastic, elements touching a support left out. 'corner' uses the largest value anywhere (at a sharp corner, mesh-dependent); 'agreed' uses the largest value 1-2 mm from the place of the finer mesh's peak, where the two meshes usually agree (src/compare_printed_variants.py). LC7 and LC8 are given as the force at which a limit is reached (10 N x factor; linear).",
  "meshes": "Standard 1.5 / 0.6 mm and finer 1.2 / 0.45 mm, STL meshed by src/fea_mesh_stl.py (SUBDIV 2.0-3.5).",
  "variants": {
@@ -3065,6 +3065,7 @@
   },
   "note": "B2 and B3: unfilled pockets about 1 mm wide inside the plinth's end-wall section (z 4.6-19.8 mm, in bands): the 4.5 mm section leaves a narrow middle strip that the slicer fills with 15% gyroid, which misses it in some layers. Closed on all sides, not a window through the wall; the as-printed model labels them as gaps. Thicker end walls (2.5, 2.6 mm) made them larger. B1 and B2d14: none (largest single layer 2.0 and 7.0 mm2)."
  },
+ "lid_gcode_check_winner": "B2d14 lid G-code against its STL (src/gcode_holes.py): 18.0 mm2 missing summed over 300 layers, largest gap 1.2 mm2; no hole. The lid is not load-tested; its 1.8 mm walls rest on this check and the generator's geometry checks.",
  "lid_note": "B3's lid (LID_WALL 1.2 = LEAD_IN 1.2) has a zero-thickness rim edge at the bottom of the lead-in chamfer; it passed the generator's checks only because coincident vertices were not merged. Not relevant to the winner (lid walls 1.8 mm).",
  "check_run": "Before its results counted, the RTX PRO 6000 solved LC3 of the box of 2026-11-28 (standard mesh): peak stresses, deflection and model mass identical to the RTX 4090's published result to the printed digits; true residual 1.9e-8.",
  "computing": "Own GPUs only: one RTX 4090 and one RTX PRO 6000 Blackwell (96 GB, two runs at a time), 2026-11-29 00:00-01:40; 30 comparison runs + 10 for B2d14 + LC1/LC2 of the winner.",

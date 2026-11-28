@@ -1,6 +1,6 @@
 # docs/data/solver_logs/thinner_walls/final
 
-As-printed runs of the final box: 2.0 mm floor, 1.8 mm side walls, 3.0 mm end walls (the box in `models/`). Each log shows the mesh, the as-printed model check (mass against the slicer's), the iterations, the true residual and the results line.
+As-printed runs of the final box: 2.0 mm floor, 1.8 mm side walls, 3.0 mm end walls (the box of 2026-11-28; since 2026-11-29 see `../../safety_factor_15/B2d14/`). Each log shows the mesh, the as-printed model check (mass against the slicer's), the iterations, the true residual and the results line.
 
 | File | Content |
 |---|---|

@@ -7,4 +7,4 @@ Logs of the as-printed runs of the thinner-wall comparison, 2026-11-28, one fold
 | `A/` | walls 2.2 mm ([README](A/README.md)) |
 | `A-plus/` | walls 2.0 mm ([README](A-plus/README.md)) |
 | `A-plus-plus/` | walls 1.8 mm; printed with a window through one end wall ([README](A-plus-plus/README.md)) |
-| `final/` | side walls 1.8 mm, end walls 3.0 mm: the box in `models/`, all seven cases on both meshes ([README](final/README.md)) |
+| `final/` | side walls 1.8 mm, end walls 3.0 mm: the box of 2026-11-28, all seven cases on both meshes ([README](final/README.md)) |

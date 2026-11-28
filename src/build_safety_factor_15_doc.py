@@ -45,7 +45,7 @@ L += ["", "LC1 and LC2 were run for the winner only (as for the earlier box, the
       "All seven cases: [`images/stress_printed_sf15/`](images/stress_printed_sf15/).", "",
       "## Print check (G-code against the STL)", "", "| Variant | Missing area, summed over all layers | Largest in one layer |", "|---|---|---|"]
 for k, h in D["gcode_holes"]["result"].items(): L.append(f"| {k} | {h['missing_mm2_summed']} mm² | {h['largest_layer_mm2']} mm² |")
-L += ["", D["gcode_holes"]["note"], "", D["lid_note"], "",
+L += ["", D["gcode_holes"]["note"], "", D["lid_gcode_check_winner"], "", D["lid_note"], "",
       "## Tip-over of the box now", "", "| Load | Mass | Over a long edge | Over a short edge |", "|---|---|---|---|"]
 for k, t in D["tip_over_deg_winner"].items():
     if isinstance(t, dict) and "mass_g" in t: L.append(f"| {k} | {t['mass_g']:.0f} g | {t['tips_over_a_long_edge_at_deg']}° | {t['tips_over_a_short_edge_at_deg']}° |")

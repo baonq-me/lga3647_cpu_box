@@ -1,33 +1,33 @@
 {
  "closed, 12 CPUs": {
-  "mass_g": 1550.5,
-  "centre_of_gravity_height_mm": 40.0,
-  "tips_over_a_long_edge_at_deg": 38.7,
-  "tips_over_a_short_edge_at_deg": 57.4
+  "mass_g": 1620.0,
+  "centre_of_gravity_height_mm": 40.8,
+  "tips_over_a_long_edge_at_deg": 40.2,
+  "tips_over_a_short_edge_at_deg": 57.9
  },
  "closed, empty": {
-  "mass_g": 206.4,
-  "centre_of_gravity_height_mm": 39.6,
-  "tips_over_a_long_edge_at_deg": 39.0,
-  "tips_over_a_short_edge_at_deg": 57.7
+  "mass_g": 276.0,
+  "centre_of_gravity_height_mm": 39.4,
+  "tips_over_a_long_edge_at_deg": 41.1,
+  "tips_over_a_short_edge_at_deg": 58.7
  },
  "base only, 12 CPUs": {
-  "mass_g": 1483.5,
-  "centre_of_gravity_height_mm": 38.9,
-  "tips_over_a_long_edge_at_deg": 39.4,
-  "tips_over_a_short_edge_at_deg": 58.1
+  "mass_g": 1530.3,
+  "centre_of_gravity_height_mm": 39.5,
+  "tips_over_a_long_edge_at_deg": 41.0,
+  "tips_over_a_short_edge_at_deg": 58.7
  },
  "base only, empty": {
-  "mass_g": 139.5,
-  "centre_of_gravity_height_mm": 28.2,
-  "tips_over_a_long_edge_at_deg": 48.6,
-  "tips_over_a_short_edge_at_deg": 65.7
+  "mass_g": 186.3,
+  "centre_of_gravity_height_mm": 28.4,
+  "tips_over_a_long_edge_at_deg": 50.5,
+  "tips_over_a_short_edge_at_deg": 66.4
  },
  "base only, one CPU in an end slot": {
-  "mass_g": 251.5,
-  "centre_of_gravity_height_mm": 33.5,
-  "tips_over_a_long_edge_at_deg": 43.7,
-  "tips_over_a_short_edge_at_deg": 48.7
+  "mass_g": 298.3,
+  "centre_of_gravity_height_mm": 33.1,
+  "tips_over_a_long_edge_at_deg": 46.1,
+  "tips_over_a_short_edge_at_deg": 52.9
  },
- "note": "Footprint 64.0 x 125.2 mm (the plinth). Uniform-solid centroids of base and lid; printed parts have sparse infill in the floor and lid top, which shifts these by a few millimetres at most."
+ "note": "Footprint 68.8 x 129.8 mm (the plinth). Uniform-solid centroids of base and lid; printed parts have sparse infill in the floor and lid top, which shifts these by a few millimetres at most."
 }

@@ -73,7 +73,7 @@ Set from the simulation results ([simulation.md](simulation.md)); a value of 0 s
 |---|---|---|
 | `LID_TOP` | 3.6 | lid top thickness (was 3.0) |
 | `LID_CHAMFER` | 1.5 | 45° chamfer between lid ceiling and lid walls, all round |
-| `LID_GUSSET` | = `WALL` (1.8) | deeper 45° gusset along the two long ceiling corners; 3.0 until 2026-11-28, now as deep as the wall is thick so the CPUs stay clear of the thinner walls |
+| `LID_GUSSET` | = `WALL` (1.2) | 45° gusset along the two long ceiling corners, as deep as the wall is thick so the CPUs stay clear; 3.0 until 2026-11-28, 1.8 until 2026-11-29; at 1.2 it lies inside the 1.5 mm `LID_CHAMFER` and adds nothing |
 | `BASE_TOP_CHAMFER` | 1.6 | matching chamfer on the top outer edge of the base end walls |
 | `SHOULDER_FILLET` | 1.0 | 45° fillet where the upper walls rise from the plinth |
 | `LEAD_IN` | 1.2 | lid rim lead-in chamfer, clears the shoulder fillet |

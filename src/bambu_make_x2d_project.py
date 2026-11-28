@@ -7,7 +7,7 @@ STL, OUT = sys.argv[1], sys.argv[2]
 mach = F.resolve(F.index("machine"), "Bambu Lab X2D 0.4 nozzle")
 proc = F.resolve(F.index("process"), "0.20mm Standard @BBL X2D")
 fil = F.resolve(F.index("filament"), "Generic PETG @BBL X2D 0.4 nozzle")
-OVR = {"wall_loops": "4",                      # 1.7 mm solid walls; the 1.6 mm dividers print as pure perimeters
+OVR = {"wall_loops": "4",                      # 1.7 mm solid walls; the 1.4 mm dividers print as pure perimeters
        "top_shell_layers": "5", "bottom_shell_layers": "5",    # 1.0 mm solid skins on the 3 mm floor
        "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid",   # no self-crossing lines (PETG strings/blobs on crossings)
        "enable_support": "0", "brim_type": "no_brim", "enable_prime_tower": "0"}

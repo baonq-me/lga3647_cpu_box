@@ -63,6 +63,8 @@ All seven cases: [`images/stress_printed_sf15/`](images/stress_printed_sf15/).
 
 B2 and B3: unfilled pockets about 1 mm wide inside the plinth's end-wall section (z 4.6-19.8 mm, in bands): the 4.5 mm section leaves a narrow middle strip that the slicer fills with 15% gyroid, which misses it in some layers. Closed on all sides, not a window through the wall; the as-printed model labels them as gaps. Thicker end walls (2.5, 2.6 mm) made them larger. B1 and B2d14: none (largest single layer 2.0 and 7.0 mm2).
 
+B2d14 lid G-code against its STL (src/gcode_holes.py): 18.0 mm2 missing summed over 300 layers, largest gap 1.2 mm2; no hole. The lid is not load-tested; its 1.8 mm walls rest on this check and the generator's geometry checks.
+
 B3's lid (LID_WALL 1.2 = LEAD_IN 1.2) has a zero-thickness rim edge at the bottom of the lead-in chamfer; it passed the generator's checks only because coincident vertices were not merged. Not relevant to the winner (lid walls 1.8 mm).
 
 ## Tip-over of the box now
@@ -77,7 +79,7 @@ B3's lid (LID_WALL 1.2 = LEAD_IN 1.2) has a zero-thickness rim edge at the botto
 
 ## How it was run
 
-- Model: As printed: material from each variant's own G-code on a mesh of its own STL (src/fea_solve.py with GCODE=). Model mass within 0.15% of the slicer's for every run; true residual 0.6-2.0e-8.
+- Model: As printed: material from each variant's own G-code on a mesh of its own STL (src/fea_solve.py with GCODE=). Model mass within 0.18% of the slicer's for every run; true residual 0.57-2.0e-8.
 - Meshes: Standard 1.5 / 0.6 mm and finer 1.2 / 0.45 mm, STL meshed by src/fea_mesh_stl.py (SUBDIV 2.0-3.5).
 - Print settings: Bambu Lab X2D, Generic PETG, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers (filament and print time from Bambu Studio).
 - Machines: Own GPUs only: one RTX 4090 and one RTX PRO 6000 Blackwell (96 GB, two runs at a time), 2026-11-29 00:00-01:40; 30 comparison runs + 10 for B2d14 + LC1/LC2 of the winner.
