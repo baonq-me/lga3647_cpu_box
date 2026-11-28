@@ -1,5 +1,5 @@
 {
-    "what": "Stiffness-matrix assembly time of the same two meshes on each machine (lid: 712,564 quadratic tetrahedra, 3.4 million unknowns; base: 520,697, 2.7 million). Ranges are over repeated runs; first runs that compiled GPU kernels are left out. Price: usd_h is what the rented container cost per hour (price_kind 'paid'), or for machines measured on own hardware the cheapest verified rental offer of the same GPU on 2026-11-28 ('list'); lid assemblies per $1 = 3600 / (lid time × usd_h), assembly only, no boot or setup.",
+    "what": "Stiffness-matrix assembly time of the same two meshes on each machine (lid: 712,564 quadratic tetrahedra, 3.4 million unknowns; base: 520,697, 2.7 million). Ranges are over repeated runs; first runs that compiled GPU kernels are left out.",
     "source": "docs/gpu-assembly.md (how each row was measured, raw output)",
     "rows": [
         {
@@ -14,9 +14,7 @@
                 324.0
             ],
             "peak_gpu_memory": "–",
-            "peak_system_ram": "not measured",
-            "usd_h": null,
-            "price_kind": null
+            "peak_system_ram": "not measured"
         },
         {
             "machine": "24 CPU cores (Threadripper PRO 5965WX)",
@@ -30,9 +28,7 @@
                 161.0
             ],
             "peak_gpu_memory": "–",
-            "peak_system_ram": "31 / 19 GiB",
-            "usd_h": null,
-            "price_kind": null
+            "peak_system_ram": "31 / 19 GiB"
         },
         {
             "machine": "56 CPU cores (Arm Neoverse-N1, 64-core machine)",
@@ -46,9 +42,7 @@
                 99.0
             ],
             "peak_gpu_memory": "–",
-            "peak_system_ram": "44 GB (whole run)",
-            "usd_h": null,
-            "price_kind": null
+            "peak_system_ram": "44 GB (whole run)"
         },
         {
             "machine": "Apple M4 (10-core GPU, MLX, float32)",
@@ -62,9 +56,7 @@
                 16.5
             ],
             "peak_gpu_memory": "23.5 / 19.7 GiB",
-            "peak_system_ram": "12.6–19.8 / 14.5 GiB",
-            "usd_h": null,
-            "price_kind": null
+            "peak_system_ram": "12.6–19.8 / 14.5 GiB"
         },
         {
             "machine": "1 × RTX A3000 (12 GB laptop GPU)",
@@ -78,9 +70,7 @@
                 6.4
             ],
             "peak_gpu_memory": "10.2 / 7.3 GiB",
-            "peak_system_ram": "11.2 / 8.4 GiB",
-            "usd_h": null,
-            "price_kind": null
+            "peak_system_ram": "11.2 / 8.4 GiB"
         },
         {
             "machine": "1 × Tesla T4",
@@ -94,9 +84,7 @@
                 6.1
             ],
             "peak_gpu_memory": "13.8 / 6.9 GiB",
-            "peak_system_ram": "11.3 / 8.5 GiB",
-            "usd_h": 0.098,
-            "price_kind": "list"
+            "peak_system_ram": "11.3 / 8.5 GiB"
         },
         {
             "machine": "GB10 (Arm, 128 GB unified memory)",
@@ -111,8 +99,6 @@
             ],
             "peak_gpu_memory": "n/a (unified); CuPy pool 6.8–7.2 / 5.7 GiB",
             "peak_system_ram": "11.3–11.6 / 8.5 GiB",
-            "usd_h": 0.404,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.2,
@@ -139,8 +125,6 @@
             ],
             "peak_gpu_memory": "11.0–11.6 / 6.9–7.5 GiB",
             "peak_system_ram": "11.3–11.6 / 8.5 GiB",
-            "usd_h": 0.088,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     19.0,
@@ -167,8 +151,6 @@
             ],
             "peak_gpu_memory": "9.9–12.5 / 7.0–7.1 GiB",
             "peak_system_ram": "11.2–11.5 / 8.4 GiB",
-            "usd_h": 0.469,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     1.3,
@@ -195,8 +177,6 @@
             ],
             "peak_gpu_memory": "9.8–13.5 / 7.0–7.4 GiB",
             "peak_system_ram": "11.4–11.7 / 8.6 GiB",
-            "usd_h": 0.104,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.6,
@@ -222,9 +202,7 @@
                 2.7
             ],
             "peak_gpu_memory": "9.7–11.1 / 6.8–7.1 GiB",
-            "peak_system_ram": "11.3–11.6 / 8.5 GiB",
-            "usd_h": 0.177,
-            "price_kind": "paid"
+            "peak_system_ram": "11.3–11.6 / 8.5 GiB"
         },
         {
             "machine": "RTX 4070 Ti SUPER",
@@ -239,8 +217,6 @@
             ],
             "peak_gpu_memory": "11.0–13.1 / 7.0–7.1 GiB",
             "peak_system_ram": "11.2–11.5 / 8.4 GiB",
-            "usd_h": 0.188,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.6,
@@ -267,8 +243,6 @@
             ],
             "peak_gpu_memory": "9.7–13.9 / 7.1–8.1 GiB",
             "peak_system_ram": "11.4–11.7 / 8.6 GiB",
-            "usd_h": 0.257,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.5,
@@ -295,8 +269,6 @@
             ],
             "peak_gpu_memory": "8.6–9.9 / 6.9–7.1 GiB",
             "peak_system_ram": "11.2–11.5 / 8.4 GiB",
-            "usd_h": 0.244,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.7,
@@ -323,8 +295,6 @@
             ],
             "peak_gpu_memory": "8.1–9.9 / 6.9–7.9 GiB",
             "peak_system_ram": "11.3–11.6 / 8.5 GiB",
-            "usd_h": 0.215,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     1.9,
@@ -350,9 +320,7 @@
                 1.7
             ],
             "peak_gpu_memory": "9.0–9.9 / 6.9–9.1 GiB",
-            "peak_system_ram": "11.2 / 8.4 GiB",
-            "usd_h": 0.402,
-            "price_kind": "list"
+            "peak_system_ram": "11.2 / 8.4 GiB"
         },
         {
             "machine": "A100 PCIe 40 GB",
@@ -367,8 +335,6 @@
             ],
             "peak_gpu_memory": "8.0–10.2 / 7.1–9.1 GiB",
             "peak_system_ram": "11.2–11.5 / 8.4 GiB",
-            "usd_h": 0.601,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.6,
@@ -394,9 +360,7 @@
                 1.4
             ],
             "peak_gpu_memory": "7.7–14.1 / 6.4–7.1 GiB",
-            "peak_system_ram": "10.9–11.7 / 8.5–8.6 GiB",
-            "usd_h": 0.495,
-            "price_kind": "paid (first container)"
+            "peak_system_ram": "10.9–11.7 / 8.5–8.6 GiB"
         },
         {
             "machine": "RTX 5080",
@@ -411,8 +375,6 @@
             ],
             "peak_gpu_memory": "8.4–13.1 / 6.9–7.5 GiB",
             "peak_system_ram": "11.4–11.7 / 8.6 GiB",
-            "usd_h": 0.224,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     1.8,
@@ -439,8 +401,6 @@
             ],
             "peak_gpu_memory": "7.4–10.0 / 7.2–7.8 GiB",
             "peak_system_ram": "11.3–11.6 / 8.5–8.6 GiB",
-            "usd_h": 2.43,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.3,
@@ -467,8 +427,6 @@
             ],
             "peak_gpu_memory": "7.7–8.8 / 7.4 GiB",
             "peak_system_ram": "11.3–11.6 / 8.5 GiB",
-            "usd_h": 1.404,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.3,
@@ -495,8 +453,6 @@
             ],
             "peak_gpu_memory": "9.7–13.1 / 6.6–6.7 GiB",
             "peak_system_ram": "11.4–11.8 / 8.6–8.7 GiB",
-            "usd_h": 9.377,
-            "price_kind": "paid",
             "copy_back_s": {
                 "lid": [
                     0.1,

@@ -3803,7 +3803,7 @@
   "largest_reaction_mismatch_N": 8.743678137079769e-08,
   "largest_unlabelled_point_share": 0.0027914271148998804
  },
- "computing": "24 comparison runs on four rented RTX 4090 cards (cloud) and the own RTX 4090 and two RTX A3000 cards, 2026-11-28; the winner's remaining cases on the own cards. The final box (3.0 mm end walls): 12 runs on the own RTX 4090 and two RTX A3000 cards, 2026-11-28.",
+ "computing": "24 comparison runs on five RTX 4090 and two RTX A3000 cards, 2026-11-28; the winner's remaining cases on one RTX 4090 and two RTX A3000 cards. The final box (3.0 mm end walls): 12 runs on one RTX 4090 and two RTX A3000 cards, 2026-11-28.",
  "tip_over_note": "Geometry only (src/tip_over_angle.py with the slicer's masses); the plinth footprint is the base of the tilt.",
  "infill_note": "infill_zone_density: extruded sparse-infill volume divided by the volume of the infill zones, per mesh (from the solver logs; for the current base from docs/data/as_printed_results.json). The infill stiffness table covers 0.10-0.39; above that it is extrapolated.",
  "final_choice": "final"

@@ -8,7 +8,6 @@ Figures used by the README and the documents.
 | `removal_sweep.png` | single-CPU removal sweep of the upright layout |
 | `lab_machine_memory_bandwidth_intel_pcm.png` | memory bandwidth during multi-process CPU assembly |
 | `solver_benchmark.png` | assembly time per machine, lid and base, log scale |
-| `price_performance.png` | lid-matrix assemblies per dollar of GPU rental, per GPU |
 | `load_tests.png` | every as-printed load test of the current base: safety factors, levering limits, all designs tested |
 | `print_filament.png` | filament per design, base and lid |
 | `renders/` | renders of the box ([README](renders/README.md)) |
