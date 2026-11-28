@@ -4,6 +4,7 @@ Raw output of `src/label_points_benchmark.py`, 2026-11-28 and 2026-11-29: one JS
 
 | File | Content |
 |---|---|
+| `aws_graviton4.txt` | AWS Graviton4 (Neoverse-V2, 4 cores), 3 rounds, 2026-11-29 |
 | `apple_m4_mac_mini.txt` | Apple M4 (Mac mini), 3 rounds |
 | `gb10_cortex_x925.txt` | GB10 pinned to one Cortex-X925 core, 3 + 3 rounds (two runs) |
 | `neoverse_v2.txt` | Google Axion (Neoverse-V2, 4 cores), 3 rounds, 2026-11-29 |

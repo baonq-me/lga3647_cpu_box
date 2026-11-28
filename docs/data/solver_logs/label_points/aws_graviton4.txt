@@ -1,0 +1,4 @@
+{"machine": "", "cpu": "Neoverse-V2", "arch": "aarch64", "python": "3.12.3", "numpy": "2.5.5", "scipy": "1.18.1", "pillow": "13.0.0", "trimesh": "5.2.2", "imports_s": 1.39}
+{"round": 1, "points": 30301728, "layers": 392, "load_mesh": 3.02, "place_points": 1.88, "read_gcode": 0.74, "label_points": 55.06, "draw_layers": 44.19, "look_up_points": 10.87, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.7}
+{"round": 2, "points": 30301728, "layers": 392, "load_mesh": 3.04, "place_points": 1.86, "read_gcode": 0.72, "label_points": 54.89, "draw_layers": 44.07, "look_up_points": 10.82, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
+{"round": 3, "points": 30301728, "layers": 392, "load_mesh": 2.95, "place_points": 1.87, "read_gcode": 0.73, "label_points": 54.85, "draw_layers": 44.02, "look_up_points": 10.83, "checksum": "4d9390a536aa", "unknown_share": 0.00201, "peak_rss_gib": 3.8}
