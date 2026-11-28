@@ -1,0 +1,79 @@
+STEP     1.766 python + library imports
+STEP     1.767 start
+
+STEP     4.199 mesh loaded
+STEP    17.069 P2 basis built
+[    16s] LC2_base_carried_by_ends mesh 946929 tets; assembling
+STEP    19.029 sample points placed
+STEP    19.688 G-code read and indexed
+STEP    68.965 points labelled from the G-code
+[    70s] material sampled from the G-code at 30301728 points
+STEP    71.395 material averaged and cached
+STEP    71.423 material model ready
+[    79s] GPU assembly (per-point material): 946929 tets, 4830393 dofs, nnz 363077379; 8.9s on GPU + 0.6s copy back; GPU memory pool 11.1 GiB
+STEP    80.869 stiffness matrix assembled (GPU + copy back)
+STEP    81.263 mass and share checks
+[    80s] as-printed model: mass 167.3 g (slicer 167.15 g), infill density 0.329, solid share 0.933, infill-zone share 0.067, unlabelled points 0.0020
+[    80s] stiffness matrix ready (4830393, 4830393) 363077379
+STEP    89.464 loads and supports set
+STEP    91.373 fixed dofs removed (K reduced)
+[    90s] free dofs 4814913, nnz 361555461; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+STEP    95.357 cg: matrix copied to GPU
+[   108s]    it 2000 rel res 9.38e-01
+[   120s]    it 4000 rel res 2.21e-01
+[   131s]    it 6000 rel res 2.66e-01
+[   143s]    it 8000 rel res 1.11e-01
+[   155s]    it 10000 rel res 7.88e-02
+[   166s]    it 12000 rel res 1.34e-02
+[   178s]    it 14000 rel res 1.40e-02
+[   189s]    it 16000 rel res 1.03e-02
+[   201s]    it 18000 rel res 3.37e-03
+[   212s]    it 20000 rel res 4.49e-03
+[   224s]    it 22000 rel res 7.80e-04
+[   235s]    it 24000 rel res 5.85e-04
+[   247s]    it 26000 rel res 1.87e-04
+[   258s]    it 28000 rel res 7.00e-05
+[   270s]    it 30000 rel res 8.50e-05
+[   281s]    it 32000 rel res 3.39e-05
+[   293s]    it 34000 rel res 1.73e-05
+[   305s]    it 36000 rel res 2.52e-06
+[   316s]    it 38000 rel res 2.99e-06
+[   328s]    it 40000 rel res 2.77e-06
+[   339s]    it 42000 rel res 7.87e-07
+[   351s]    it 44000 rel res 3.42e-07
+[   362s]    it 46000 rel res 8.77e-08
+[   374s]    it 48000 rel res 8.30e-08
+[   385s]    it 50000 rel res 5.72e-08
+[   397s]    it 52000 rel res 3.27e-08
+STEP   400.965 cg: 52450 iterations
+[   399s] CG done: 52450 it, rel res 7.8e-09, true residual 8.3e-09
+STEP   400.994 cg: true residual + copy back
+STEP   401.390 stress recovery (strain, stress at quadrature points)
+STEP   401.907 peaks, reactions, away-from-support search
+[   400s] {"case": "LC2_base_carried_by_ends", "mesh": "stl_fine", "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight", "tets": 946929, "dofs": 4814913, "cg_iters": 52450, "true_rel_res": 8.294621748414697e-09, "applied_N": [0.0, 0.0, -14.826218156433644], "reaction_N": [6.88186493902343e-10, -2.1130466265617542e-09, 14.826218155913072], "vm_max": 0.289865106344223, "vm_max_at": [28.7, 18.4, 62.0], "vm_p999": 0.06144346669316292, "vm_max_away_from_supports": 0.289865106344223, "vm_away_at": [28.7, 18.4, 62.0], "szz_tension_max": 0.11127623170614243, "szz_at": [28.7, -29.1, 61.8], "szz_tension_max_away": 0.11127623170614243, "szz_away_at": [28.7, -29.1, 61.8], "szz_compression_max_away": 0.07708136737346649, "szz_compression_at": [-31.1, -54.8, 1.6], "disp_max": 0.0029438570205663045, "disp_at": [0.4, 4.1, 2.0], "strain_energy_Nmm": 0.012946341977986824, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3291087456935067, "model_mass_g": 167.3372228780473, "slicer_mass_g": 167.15, "unlabelled_point_share": 0.002009786372579203, "gap_share": 0.00020316634727193664, "solid_packing": 0.9267934461375106, "vm_solid_max_away": 0.289865106344223, "vm_solid_at": [28.7, 18.4, 62.0], "szz_tension_solid_max_away": 0.11127623170614243, "szz_solid_at": [28.7, -29.1, 61.8], "across_bead_tension_max_away": 0.1770804292293544, "across_bead_at": [28.7, -29.1, 61.8], "infill_zone_vm_max_away": 0.038175228983163834, "seconds": 400}
+STEP   401.918 result JSON written
+STEP   403.358 field file written (compressed)
+	Command being timed: "../venv/bin/python -u ../repo/src/fea_solve.py LC2_base_carried_by_ends stl_fine"
+	User time (seconds): 394.87
+	System time (seconds): 11.03
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:45.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 28036728
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 235
+	Minor (reclaiming a frame) page faults: 2272336
+	Voluntary context switches: 10373
+	Involuntary context switches: 4914
+	Swaps: 0
+	File system inputs: 67888
+	File system outputs: 129376
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -366,6 +366,37 @@ MLX assembly is used for this benchmark only; `fea_solve.py` does not call it.
 
 With assembly on the GPU, one load case takes 129–262 s when two run at once on the card, and all 12 cases took 1081 s.
 
+## One load case end to end (RTX 4090)
+
+![One load case end to end on one RTX 4090](images/step_timing_rtx4090.png)
+
+LC2 (base bridged at both short ends), as printed, on the finer mesh (946,929 elements, 4.81 million free unknowns), one RTX 4090, 2026-11-28. The material was labelled from the G-code in this run (no cache). Wall clock 6 min 45 s: 403.4 s of steps plus 1.6 s of Python start-up and exit. The steps were timed with markers in a copy of `fea_solve.py` that wait for the GPU at each marker; the solver itself is unchanged. Reactions equal the applied load (-14.826 N), true residual 8.3e-09.
+
+| Step | Runs on | Starts at | Time | Share |
+|---|---|---|---|---|
+| Python and library imports | CPU | 0.0 s | 1.8 s | 0.4% |
+| Load mesh | CPU | 1.8 s | 2.4 s | 0.6% |
+| Build quadratic element basis | CPU | 4.2 s | 12.9 s | 3.2% |
+| Place 30.3 million sample points | CPU | 17.1 s | 2.0 s | 0.5% |
+| Read G-code | CPU | 19.0 s | 0.7 s | 0.2% |
+| Label points from the G-code | CPU | 19.7 s | 49.3 s | 12.2% |
+| Average material, write cache | CPU | 69.0 s | 2.5 s | 0.6% |
+| Assemble stiffness matrix | GPU | 71.4 s | 9.4 s | 2.3% |
+| Mass and share checks | CPU | 80.9 s | 0.4 s | 0.1% |
+| Set loads and supports | CPU | 81.3 s | 8.2 s | 2.0% |
+| Remove fixed DOFs | CPU | 89.5 s | 1.9 s | 0.5% |
+| Copy matrix to GPU | copy | 91.4 s | 4.0 s | 1.0% |
+| Conjugate-gradient solve, 52,450 iterations | GPU | 95.4 s | 305.6 s | 75.8% |
+| Stress recovery and peak search | GPU | 401.0 s | 0.9 s | 0.2% |
+| Write results | CPU | 401.9 s | 1.5 s | 0.4% |
+| **Total** | | | **403.4 s** | |
+
+- The conjugate-gradient solve is 76% of the run: 52,450 iterations at 5.8 ms each, with the GPU at 98% use, 369 W on average and 10.2 GiB of memory. Each iteration multiplies the 361-million-entry matrix once (about 4.4 GB read), about 760 GB/s or three quarters of the card's memory bandwidth.
+- GPU use rises about 3 s after the solve step starts; the environment was new, so CuPy probably compiled its kernels then.
+- Labelling the 30.3 million sample points from the G-code takes 49.3 s on one CPU core (the process ran at 100% of one core throughout). It is cached per run folder, so later cases on the same mesh skip it.
+- Peak memory: 11.6 GiB on the GPU during assembly, 26.7 GiB resident on the host.
+- Data: [`data/step_timing_lc2_fine_rtx4090.json`](data/step_timing_lc2_fine_rtx4090.json) (steps and the GPU trace), raw log: [`data/solver_logs/step_timing/`](data/solver_logs/step_timing/README.md), chart: `src/step_timing_chart.py`.
+
 ## Verification
 
 [`src/test_gpu_assembly.py`](../src/test_gpu_assembly.py) assembles the same mesh both ways and prints the difference. On a 22,920-element lid mesh:

@@ -8,6 +8,7 @@ Figures used by the README and the documents.
 | `removal_sweep.png` | single-CPU removal sweep of the upright layout |
 | `lab_machine_memory_bandwidth_intel_pcm.png` | memory bandwidth during multi-process CPU assembly |
 | `solver_benchmark.png` | assembly time per machine, lid and base, log scale |
+| `step_timing_rtx4090.png` | one load case (LC2, fine mesh) step by step on the RTX 4090, with GPU use |
 | `load_tests.png` | every as-printed load test of the current base: safety factors, levering limits, all designs tested |
 | `print_filament.png` | filament per design, base and lid |
 | `renders/` | renders of the box ([README](renders/README.md)) |

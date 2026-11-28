@@ -96,6 +96,15 @@
 - How each row was measured, raw output, first-run and copy-back times: [docs/gpu-assembly.md](docs/gpu-assembly.md).
 - Chart data: [`docs/data/solver_benchmark.json`](docs/data/solver_benchmark.json), drawn by `src/solver_benchmark_chart.py`.
 
+### One load case end to end (RTX 4090)
+
+![One load case end to end on one RTX 4090: 6 min 45 s](docs/images/step_timing_rtx4090.png)
+
+- LC2 (base bridged at both short ends), as printed, fine mesh: 946,929 elements, 4.81 million unknowns; 6 min 45 s on one RTX 4090.
+- Conjugate-gradient solve: 305.6 s (76%), 52,450 iterations at 5.8 ms each, GPU at 98% use and 369 W.
+- Labelling 30.3 million points from the G-code: 49.3 s (12%) on one CPU core; later cases on the same mesh read it from a cache.
+- Peak memory: 11.6 GiB on the GPU (assembly), 26.7 GiB on the host. Steps, timings and the raw log: [docs/gpu-assembly.md](docs/gpu-assembly.md#one-load-case-end-to-end-rtx-4090).
+
 ## Printing
 
 | Printer and slicer | Part | Time | Filament | Layers |

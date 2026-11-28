@@ -15,4 +15,5 @@ Result data. Every number in the README and the documents traces to a file here.
 | `upright_lid_solid.json` | solid-plastic results of the current upright lid (100 N on top, upside down with 12 CPUs), before and after reinforcement |
 | `lab_machine_memory_bandwidth_intel_pcm.csv` | Intel PCM memory-bandwidth recording during CPU assembly |
 | `solver_benchmark.json` | solver benchmark: assembly time, peak GPU memory, peak system RAM and copy-back time per machine (the README table and chart) |
+| `step_timing_lc2_fine_rtx4090.json` | time of every step of one load case (LC2, fine mesh) on the RTX 4090, with the GPU use trace |
 | `solver_logs/` | solver logs ([README](solver_logs/README.md)) |
