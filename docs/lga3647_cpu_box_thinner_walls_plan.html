@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thinner Walls Plan</title><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#c9c6bd;--card:#fff;--line:#e4e1d8;--acc:#3b6ea5;--ok:#3f8f5a;--bad:#c0503a;--soft:#6b6f76}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#6fa0d8;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px 16px}
+main{max-width:980px;margin:auto} h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:28px 0 8px} .sub{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle} th{color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto} .bar{position:relative;height:20px;min-width:120px;background:transparent} .bar span{position:absolute;left:0;top:3px;height:14px;border-radius:3px;opacity:.85} .bar b{position:relative;padding-left:6px;font-weight:600;font-size:13px}
+tr.rec td{background:color-mix(in srgb,var(--acc) 12%,transparent)} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.opt h3{margin:0 0 6px;font-size:16px} .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--acc);color:#fff;margin-left:6px}
+ul{margin:6px 0;padding-left:20px} .pro li::marker{content:"+  ";color:var(--ok)} .con li::marker{content:"–  ";color:var(--bad)}
+ol li{margin:4px 0} code{font-size:13px}
+</style></head><body><main><div class="card" style="border-left:4px solid var(--bad)"><b>Superseded.</b> This first plan was replaced by <a href="lga3647_cpu_box_thinner_walls_comparison_plan.html">the comparison plan</a> (three variants run in full); the results are in <a href="lga3647_cpu_box_thinner_walls_report.html">the thinner-walls report</a>. The box now has a 2.0 mm floor and 1.8 mm walls.</div>
+<h1>Thinner walls for the upright base</h1><p class="sub">Plan, 2026-11-27. Goal from the owner: the printed base needs a safety factor of only about 30×; take material out of the STL and rerun the load test.</p>
+
+<h2>1. Where the current base stands</h2>
+<div class="card scroll"><table><tr><th>Carrying case</th><th>Peak, standard mesh</th><th>Peak, finer mesh</th><th>1–2 mm from the corner (both meshes agree)</th></tr><tr><td>LC1 On a table</td><td><div class="bar"><span style="width:100%;background:var(--muted)"></span><b>12,921×</b></div></td><td><i>not run</i></td><td>–</td></tr><tr><td>LC2 Bridged</td><td><div class="bar"><span style="width:100.0%;background:var(--muted)"></span><b>434×</b></div></td><td><i>not run</i></td><td>–</td></tr><tr><td>LC3 Held by one end</td><td><div class="bar"><span style="width:35.1%;background:var(--ok)"></span><b>52.6×</b></div></td><td><div class="bar"><span style="width:28.2%;background:var(--ok)"></span><b>42.3×</b></div></td><td>–</td></tr><tr><td>LC4 Standing on its end</td><td><div class="bar"><span style="width:24.0%;background:var(--ok)"></span><b>36×</b></div></td><td><div class="bar"><span style="width:6.6%;background:var(--bad)"></span><b>9.84×</b></div></td><td><div class="bar"><span style="width:52.0%;background:var(--muted)"></span><b>78×</b></div></td></tr><tr><td>LC4b Lying on its long side</td><td><div class="bar"><span style="width:86.7%;background:var(--muted)"></span><b>130×</b></div></td><td><div class="bar"><span style="width:76.7%;background:var(--muted)"></span><b>115×</b></div></td><td><div class="bar"><span style="width:60.7%;background:var(--muted)"></span><b>91×</b></div></td></tr></table>
+<p class="sub">Safety factor against 39 MPa along the beads and 16.4 MPa across layers. Red: below 30×.</p></div>
+<div class="card"><b>What this means</b><ul>
+<li>One shape has one weakest point. LC1, LC2 and LC4b can never come down to 30×: the weakest carrying case reaches 30× long before they do.</li>
+<li>The weakest carrying case is LC4, and its peak sits at the sharp corner where a divider meets the top of the side wall. That is the same corner where levering (LC7, LC8) peaks. At the corner the value depends on the mesh (36× or 9.84×); 1–2 mm away both meshes agree on about 78×.</li>
+<li>LC3 peaks at the plinth shoulder, 42–53×.</li>
+<li>Levering a CPU against a divider (LC7, LC8) already reaches a strength limit at about 7–10 N. It is not a safety-factor case, and thinning must not make it worse.</li></ul></div>
+
+<h2>2. Options</h2><div class="grid">
+<div class="card opt"><h3>A. Thin the low-stress parts<span class="tag">recommended</span></h3>
+<p>Target: the lowest carrying safety factor <b>where both meshes agree</b> (LC3, LC4, LC4b) comes to about 30×. Floor 3.0 → 2.0 mm, side and end walls 3.0 → 2.2 mm. Dividers, rails, side-wall height, plinth height and slots stay as they are.</p>
+<ul class="pro"><li>About 16% less base volume (175.6 → 147.1 cm³), roughly 30 g of filament</li><li>Closed box 1.6 mm smaller each way, 1 mm lower</li><li>The levering path is untouched</li></ul>
+<ul class="con"><li>Walls thinner than about 1.7 mm (4 printed walls) become solid perimeters only; 2.2 mm still leaves a little infill</li><li>The lid shrinks with it and must be re-sliced</li><li>LC4's mesh-dependent corner peak stays below 30× on the finer mesh</li></ul></div>
+<div class="card opt"><h3>A+. Same, walls 2.0 mm</h3>
+<p>Floor 2.0 mm, walls 2.0 mm: base 142.0 cm³ (−19%).</p>
+<ul class="pro"><li>A few grams more saved</li></ul>
+<ul class="con"><li>Walls only one perimeter width above the minimum</li><li>The dividers lose support at the side walls, so levering may get worse</li></ul></div>
+<div class="card opt"><h3>B. Measure 30× at the corner peak</h3>
+<p>Use the mesh-dependent corner value. On the finer mesh it is already 9.84×, below 30.</p>
+<ul class="pro"><li>Most conservative</li></ul>
+<ul class="con"><li>Needs a fillet at the divider/side-wall corner first, which adds material; the base cannot get lighter this way</li><li>The value at a sharp corner keeps changing with the mesh</li></ul></div></div>
+
+<h2>3. Volume of each variant</h2><div class="card scroll"><table><tr><th>Variant</th><th>Floor (mm)</th><th>Walls (mm)</th><th>Plinth (mm)</th><th>Base volume (STL)</th><th>Printed base (estimate)</th><th>Closed box (mm)</th></tr><tr><td>Now</td><td>3.0</td><td>3.0</td><td>22</td><td><div class='bar'><span style='width:97.6%;background:var(--acc)'></span><b>175.6 cm³</b></div></td><td>186 g</td><td>68.8 × 129.8 × 83.1</td></tr><tr><td>A1 floor 2.0</td><td>2.0</td><td>3.0</td><td>22</td><td><div class='bar'><span style='width:93.2%;background:var(--acc)'></span><b>167.7 cm³</b></div></td><td>≈ 178 g</td><td>68.8 × 129.8 × 82.1</td></tr><tr><td>A2 walls 2.2</td><td>3.0</td><td>2.2</td><td>22</td><td><div class='bar'><span style='width:85.9%;background:var(--acc)'></span><b>154.7 cm³</b></div></td><td>≈ 164 g</td><td>67.2 × 128.2 × 83.1</td></tr><tr class=rec><td>A floor 2.0 + walls 2.2</td><td>2.0</td><td>2.2</td><td>22</td><td><div class='bar'><span style='width:81.7%;background:var(--acc)'></span><b>147.1 cm³</b></div></td><td>≈ 156 g</td><td>67.2 × 128.2 × 82.1</td></tr><tr><td>A+ floor 2.0 + walls 2.0</td><td>2.0</td><td>2.0</td><td>22</td><td><div class='bar'><span style='width:78.9%;background:var(--acc)'></span><b>142.0 cm³</b></div></td><td>≈ 150 g</td><td>66.8 × 127.8 × 82.1</td></tr></table>
+<p class="sub">Volumes from the generator. The printed mass is estimated from the current 186 g, scaled; the slicer gives the real figure.</p></div>
+
+<h2>4. Steps (option A)</h2><div class="card"><ol>
+<li><b>Generator:</b> FLOOR 2.0, WALL 2.2. All 14 checks must pass unchanged; renders and STLs rebuilt.</li>
+<li><b>Save the current results</b> (<code>as_printed_results.json</code>) as the "before" set.</li>
+<li><b>Slice</b> base and lid in Bambu Studio with the same settings (4 walls, 5 + 5 solid layers, 15% gyroid, 0.20 mm); new 3mf.</li>
+<li><b>Mesh</b> the STL on the Mac (standard and finer), copy it to the GPU machines and check that the copies match.</li>
+<li><b>Screen</b> on the RTX 4090: LC3 and LC4 on the standard mesh (about 3 min each). If the agreed safety factor is far from 30×, adjust the wall thickness once and screen again.</li>
+<li><b>Full load test</b> of the final shape: 7 cases on the standard mesh, LC3, LC4, LC4b, LC7 and LC8 on the finer mesh. Spread over the 4090, both A3000s and the T4 as before (about 30–40 min).</li>
+<li><b>Write-up:</b> rebuild the results document, the static HTML report (before and after) and the 3D page; rerun the mouse tests.</li></ol>
+<p>Pass: carrying cases ≥ 30× where both meshes agree, and LC7/LC8 limit forces no lower than now (10 N / 8 N, mesh-agreed). Nothing is committed, pushed or sent until you ask.</p></div>
+</main></body></html>
