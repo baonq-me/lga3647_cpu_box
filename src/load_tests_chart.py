@@ -16,7 +16,7 @@ TARGET, CPU_N, LEVER_RULE = 15.0, 1.1, 5.0
 CARRY = [("LC1_base_on_table", "LC1 on a table"), ("LC2_base_carried_by_ends", "LC2 bridged at both ends"), ("LC3_base_held_one_end", "LC3 held by one end"),
          ("LC4_base_on_end_cpus_on_rails", "LC4 standing on its end"), ("LC4b_base_on_long_side", "LC4b lying on its long side")]
 LEVER = [("LC7_base_divider_lever_10N", "LC7 divider levered"), ("LC8_base_rail_segment_10N", "LC8 one rail segment")]
-DESIGNS = [("before", "Before: 1.8 / 3.0 / 1.6 / 2.4 mm"), ("B1", "B1: 1.2 / 2.4 / 1.6 / 1.8"), ("B2", "B2: 1.2 / 2.4 / 1.2 / 1.8"), ("B3", "B3: 1.2 / 2.4 / 1.2 / 1.2"), ("B2d14", "Current: 1.2 / 2.4 / 1.4 / 1.8")]
+DESIGNS = [("before", "Before: 1.8 / 3.0 / 1.6 / 2.4 mm"), ("B1", "B1: 1.2 / 2.4 / 1.6 / 1.8"), ("B2", "B2: 1.2 / 2.4 / 1.2 / 1.8"), ("B3", "B3: 1.2 / 2.4 / 1.2 / 1.2"), ("B2d14", "Current: 1.2 / 2.4 / 1.4 / 1.8"), ("B3d14", "B3d14: 1.2 / 2.4 / 1.4 / 1.2 (not adopted)")]
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": TEXT})
 
 def style(ax):

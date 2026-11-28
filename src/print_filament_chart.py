@@ -11,9 +11,9 @@ V = json.load(open(os.path.join(ROOT, "docs", "data", "thinner_walls_comparison.
 V.update({k: v for k, v in json.load(open(os.path.join(ROOT, "docs", "data", "safety_factor_15_comparison.json")))["variants"].items() if k != "before"})
 BLUE, ORANGE, TEXT, TEXT2, GRID, SURFACE = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6", "#ffffff"
 DESIGNS = [("current", "All 3.0 mm walls (until 2026-11-28)"), ("final", "Side 1.8, end 3.0 (until 2026-11-29)"), ("B1", "B1: side 1.2, end 2.4"),
-           ("B2", "B2: + dividers 1.2 (fails lever)"), ("B3", "B3: + lid walls 1.2 (fails lever)"), ("B2d14", "Current: B2, dividers 1.4")]
+           ("B2", "B2: + dividers 1.2 (fails lever)"), ("B3", "B3: + lid walls 1.2 (fails lever)"), ("B2d14", "Current: B2, dividers 1.4"), ("B3d14", "B3d14: B3, dividers 1.4 (not adopted)")]
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": TEXT})
-fig, ax = plt.subplots(figsize=(10, 4.3), dpi=150); fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
+fig, ax = plt.subplots(figsize=(10, 4.7), dpi=150); fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
 n = len(DESIGNS)
 for i, (k, _) in enumerate(DESIGNS):
     y = n - 1 - i; f = V[k]["filament"]

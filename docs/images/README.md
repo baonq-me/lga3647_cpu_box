@@ -17,5 +17,6 @@ Figures used by the README and the documents.
 | `stress/` | stress pictures, solid plastic, earlier layout ([README](stress/README.md)) |
 | `stress_lid_upright/` | stress pictures, solid plastic, current upright lid ([README](stress_lid_upright/README.md)) |
 | `stress_printed/` | stress pictures, as printed, upright base with 3.0 mm walls ([README](stress_printed/README.md)) |
+| `stress_printed_b3d14/` | stress pictures, as printed, variant B3d14 (1.2 mm lid walls and plinth, 1.4 mm dividers), not adopted ([README](stress_printed_b3d14/README.md)) |
 | `stress_printed_sf15/` | stress pictures, as printed, the current box (1.2 mm side walls, 2.4 mm end walls, 1.4 mm dividers) ([README](stress_printed_sf15/README.md)) |
 | `stress_printed_thin_walls/` | stress pictures, as printed, the box of 2026-11-28 (1.8 mm side walls, 3.0 mm end walls) ([README](stress_printed_thin_walls/README.md)) |

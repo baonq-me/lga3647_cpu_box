@@ -1,0 +1,52 @@
+
+[    10s] LC4_base_on_end_cpus_on_rails mesh 782398 tets; assembling
+[    51s] material sampled from the G-code at 25036736 points
+[    54s] GPU assembly (per-point material): 782398 tets, 4172754 dofs, nnz 306202014; 2.6s on GPU + 0.3s copy back; GPU memory pool 8.9 GiB
+[    54s] as-printed model: mass 135.1 g (slicer 134.95 g), infill density 0.653, solid share 0.988, infill-zone share 0.009, unlabelled points 0.0023
+[    54s] stiffness matrix ready (4172754, 4172754) 306202014
+[    62s] free dofs 4149702, nnz 304024500; moving to GPU 0 (NVIDIA RTX PRO 6000 Blackwell Server Edition)
+[    77s]    it 2000 rel res 4.74e+00
+[    90s]    it 4000 rel res 2.24e+00
+[   103s]    it 6000 rel res 2.14e+00
+[   116s]    it 8000 rel res 2.73e+00
+[   128s]    it 10000 rel res 1.04e+00
+[   141s]    it 12000 rel res 3.18e+00
+[   154s]    it 14000 rel res 1.74e+00
+[   167s]    it 16000 rel res 6.29e-01
+[   180s]    it 18000 rel res 3.91e-01
+[   193s]    it 20000 rel res 5.04e-01
+[   206s]    it 22000 rel res 2.16e-01
+[   218s]    it 24000 rel res 7.91e-02
+[   231s]    it 26000 rel res 8.34e-02
+[   244s]    it 28000 rel res 1.44e-02
+[   257s]    it 30000 rel res 3.21e-02
+[   270s]    it 32000 rel res 1.93e-02
+[   283s]    it 34000 rel res 2.91e-02
+[   295s]    it 36000 rel res 4.94e-02
+[   308s]    it 38000 rel res 4.57e-02
+[   321s]    it 40000 rel res 3.52e-02
+[   334s]    it 42000 rel res 2.74e-02
+[   347s]    it 44000 rel res 7.89e-03
+[   360s]    it 46000 rel res 4.14e-03
+[   373s]    it 48000 rel res 3.05e-03
+[   385s]    it 50000 rel res 2.02e-03
+[   398s]    it 52000 rel res 1.16e-03
+[   411s]    it 54000 rel res 1.02e-03
+[   424s]    it 56000 rel res 3.70e-04
+[   437s]    it 58000 rel res 1.65e-04
+[   450s]    it 60000 rel res 4.56e-05
+[   463s]    it 62000 rel res 3.99e-05
+[   476s]    it 64000 rel res 1.96e-05
+[   488s]    it 66000 rel res 1.16e-05
+[   501s]    it 68000 rel res 8.53e-06
+[   514s]    it 70000 rel res 9.44e-06
+[   527s]    it 72000 rel res 1.19e-06
+[   536s]    it 74000 rel res 1.02e-06
+[   541s]    it 76000 rel res 4.51e-07
+[   548s]    it 78000 rel res 2.14e-07
+[   553s]    it 80000 rel res 3.88e-07
+[   561s]    it 82000 rel res 1.35e-07
+[   574s]    it 84000 rel res 2.24e-08
+[   579s]    it 84800: true residual 2.3e-08 above the running one, restarting
+[   580s] CG done: 84950 it, rel res 9.7e-09, true residual 9.8e-09
+[   580s] {"case": "LC4_base_on_end_cpus_on_rails", "mesh": "stl_fine", "note": "box standing on one short end; CPU weight carried by rails/dividers", "tets": 782398, "dofs": 4149702, "cg_iters": 84950, "true_rel_res": 9.753294386487547e-09, "applied_N": [0.0, 14.510007712410918, 0.0], "reaction_N": [-6.260942320146512e-10, -14.510007712409074, 4.18834328330675e-10], "vm_max": 3.4833407402038574, "vm_max_at": [28.7, -28.7, 61.8], "vm_p999": 0.4296184480190277, "vm_max_away_from_supports": 3.4833407402038574, "vm_away_at": [28.7, -28.7, 61.8], "szz_tension_max": 1.0220539569854736, "szz_at": [28.7, -28.7, 61.8], "szz_tension_max_away": 1.0220539569854736, "szz_away_at": [28.7, -28.7, 61.8], "szz_compression_max_away": 0.6230170726776123, "szz_compression_at": [28.7, -48.2, 61.8], "disp_max": 0.12112141455003173, "disp_at": [0.0, -49.7, 78.3], "strain_energy_Nmm": 0.10217707308402871, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.652756048520143, "model_mass_g": 135.10374234565927, "slicer_mass_g": 134.95, "unlabelled_point_share": 0.0023024566780589506, "gap_share": 0.002623470795588063, "solid_packing": 0.9253665458341426, "vm_solid_max_away": 3.4833407402038574, "vm_solid_at": [28.7, -28.7, 61.8], "szz_tension_solid_max_away": 1.0220539569854736, "szz_solid_at": [28.7, -28.7, 61.8], "across_bead_tension_max_away": 1.5541586104826912, "across_bead_at": [28.7, -28.7, 61.8], "infill_zone_vm_max_away": 0.27605706453323364, "seconds": 580}

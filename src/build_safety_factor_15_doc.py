@@ -3,8 +3,8 @@ usage: build_safety_factor_15_doc.py"""
 import os, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "docs", "data", "safety_factor_15_comparison.json"))); V = D["variants"]
-ORDER = ["before", "B1", "B2", "B3", "B2d14"]
-NAME = {"before": "Before (until 2026-11-29)", "B1": "B1", "B2": "B2", "B3": "B3", "B2d14": "**B2d14 (the box now)**"}
+ORDER = ["before", "B1", "B2", "B3", "B2d14", "B3d14"]
+NAME = {"before": "Before (until 2026-11-29)", "B1": "B1", "B2": "B2", "B3": "B3", "B2d14": "**B2d14 (the box now)**", "B3d14": "B3d14 (tested afterwards, not adopted)"}
 CASES = [("LC1_base_on_table", "LC1 on a table"), ("LC2_base_carried_by_ends", "LC2 bridged at both ends"), ("LC3_base_held_one_end", "LC3 held by one end"),
          ("LC4_base_on_end_cpus_on_rails", "LC4 standing on its end"), ("LC4b_base_on_long_side", "LC4b lying on its long side")]
 
@@ -25,7 +25,9 @@ for k in ORDER:
 pr = D["pass_rules"]
 L += ["", f"Floor 2.0 mm and lid top 3.6 mm in all. {D['result']}", "",
       "Pass rules:", "", f"- Carrying: {pr['carrying']}.", f"- Levering: {pr['levering']}.", f"- Print: {pr['print']}.", f"- Winner: {pr['winner']}.", f"- Lid: {pr['lid']}.", "",
-      "B2d14 was not one of the three planned variants: the plan named it as the fallback if B2 failed only on levering, which is what happened.", "",
+      "B2d14 was not one of the three planned variants: the plan named it as the fallback if B2 failed only on levering, which is what happened. "
+      "B3d14 (B3 with 1.4 mm dividers, lid lead-in 1.0 mm) was tested afterwards on request: it passes and is lighter, but its 1.2 mm lid walls leave a 0.2 mm rim and no rim at the four corners, so it waits for a test print of the lid. "
+      "Report: [`html/lga3647_cpu_box_lighter_option_and_queue_fix_report.html`](html/lga3647_cpu_box_lighter_option_and_queue_fix_report.html).", "",
       "## Carrying cases, safety factor 1–2 mm from the peak (lower of both meshes)", "",
       "| Case | " + " | ".join(NAME[k].replace("**", "") for k in ORDER) + " |", "|---|" + "---|" * len(ORDER)]
 for c, n in CASES:
