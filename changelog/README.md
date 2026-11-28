@@ -8,3 +8,4 @@ One file per day of changes, named `YYYY-MM-DD.md`; each lists what changed that
 | `2026-11-26.md` | changes of 2026-11-26 |
 | `2026-11-27.md` | changes of 2026-11-27 |
 | `2026-11-28.md` | changes of 2026-11-28 |
+| `2026-11-29.md` | changes of 2026-11-29 |
