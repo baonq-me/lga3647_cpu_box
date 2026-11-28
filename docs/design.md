@@ -2,6 +2,13 @@
 
 Source: [`src/make_lga3647_box.py`](../src/make_lga3647_box.py). Units are millimetres. Axes: x = CPU short edge, y = stacking direction, z = up = CPU long edge. The CPUs stand upright on a short edge.
 
+## Versions
+
+Two versions are in the repository; both hold 12 CPUs at 10.0 mm pitch with the same slot cross-section and lid fit.
+
+- **Upright (current)**, `models/lga3647_cpu_box_base.stl`, `models/lga3647_cpu_box_lid.stl`, `models/lga3647_cpu_box.3mf`: CPUs stand on a short edge, so the box is narrower (66.4 mm) and taller (82.1 mm). Side walls are 60 mm high so the top 16 mm of each CPU's side edges stay free to grip; floor 2.0 mm and walls 1.8 mm since 2026-11-28 (3.0 mm before). This is what `src/make_lga3647_box.py` builds. The base was load-tested as printed ([as-printed-simulation.md](as-printed-simulation.md), thinner-walls report).
+- **Earlier layout**, `models/earlier_layout/`: CPUs stand on a long edge (88.3 × 129.8 × 63.6 mm closed), 3.0 mm floor and walls, with the reinforcement described below. Simulated in solid plastic only ([simulation.md](simulation.md)); the X2D project holds the base with Bambu Studio's stock settings (2 walls, 15% grid infill). The files are those of commit `81d0be7`; `git checkout 81d0be7 -- src/make_lga3647_box.py` restores the generator that builds them.
+
 ## CPU
 
 Dimensions from Intel's package mechanical drawing (TMSDG 616776, Appendix B), worst case:

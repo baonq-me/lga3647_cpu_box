@@ -4,9 +4,22 @@
 
 - Not printed or physically tested; strength numbers are from simulation, print numbers from slicer output.
 
-![Box loaded with 12 CPUs](docs/images/renders/lga3647_cpu_box_01_front_right.png)
+## Two versions
 
-## The box
+| | Upright (current) | Earlier layout |
+|---|---|---|
+| | ![Upright version](docs/images/renders/lga3647_cpu_box_01_front_right.png) | ![Earlier layout](docs/images/renders/earlier_layout/lga3647_cpu_box_01_front_right.png) |
+| CPU orientation | standing on a short edge (76 mm tall) | standing on a long edge (56.5 mm tall) |
+| Closed size | 66.4 × 127.4 × 82.1 mm (0.69 L) | 88.3 × 129.8 × 63.6 mm (0.73 L) |
+| Base / lid volume | 136.9 / 79.1 cm³ | 172.3 / 78.0 cm³ |
+| Floor / walls | 2.0 / 1.8 mm | 3.0 / 3.0 mm |
+| Filament, X2D (base + lid) | 156 + 85 g | 179 g + lid not sliced on the X2D |
+| Simulation | base load-tested as printed (G-code material) | solid plastic, base and lid, before/after reinforcement |
+| Files | [`models/`](models/): base STL, lid STL, X2D project | [`models/earlier_layout/`](models/earlier_layout/): base STL, lid STL, X2D project (base only) |
+
+- The upright version is the one the generator builds now. Earlier layout: generator of commit `81d0be7`. Details: [docs/design.md](docs/design.md#versions).
+
+## The box (upright version)
 
 | | |
 |---|---|
@@ -101,6 +114,7 @@
 | Path | Content |
 |---|---|
 | `models/` | `lga3647_cpu_box_base.stl`, `lga3647_cpu_box_lid.stl`, `lga3647_cpu_model.stl` (simplified CPU), the X2D project, a GLB of the box with CPUs |
+| `models/earlier_layout/` | base and lid STLs and the X2D project of the earlier layout (CPUs on a long edge) |
 | `src/make_lga3647_box.py` | generator: parameters, geometry, checks, STL export |
 | `src/make_lga3647_cpu.py` | simplified CPU model, STL export |
 | `src/gpu_assembly.py`, `src/mlx_assembly.py` | stiffness-matrix assembly on the GPU: CuPy (CUDA), MLX (Apple GPU, benchmark only) |
