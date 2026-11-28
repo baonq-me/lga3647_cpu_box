@@ -125,6 +125,10 @@ outside the repository, never in it.
 - **`docs/as-printed-simulation.md` is generated** by
   `src/build_as_printed_doc.py` from the data files; it does not exist until
   the as-printed runs have been made for the current layout.
+- **No load tests on the lid.** The owner decided on 2026-11-28 that the lid is
+  never load-tested; plans and job lists cover the base only, and a lid change
+  rests on the generator's checks. `docs/data/upright_lid_solid.json` stays as
+  the record of the earlier lid runs.
 - **A base shape change makes every base result stale**, solid and as printed:
   re-slice, re-mesh (the STL mesh on a machine where gmsh loads) and rerun.
 - **gmsh on an STL is fragile.** `fea_mesh_stl.py` can fail ("Wrong topology",
