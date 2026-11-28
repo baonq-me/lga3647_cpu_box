@@ -4,6 +4,17 @@
 
 Static, linear-elastic finite-element analysis of the base and the lid in PETG. No physical test was done.
 
+## Upright lid (2026-11-28)
+
+The lid of the current upright box (side walls 1.8 mm, end walls 3.0 mm), solid PETG, meshed from the generator's constants at the lid mesh size (1.2 / 0.5 mm) and solved with the same method as below. "Before" leaves out the lid chamfer and gussets and has a 3.0 mm lid top; "after" is the lid in `models/`. Data: [`data/upright_lid_solid.json`](data/upright_lid_solid.json); logs: [`data/solver_logs/upright_lid/`](data/solver_logs/upright_lid/); pictures: [`images/stress_lid_upright/`](images/stress_lid_upright/).
+
+| Case | Peak stress (MPa) | Across-layer tension (MPa) | Deflection (mm) | Safety factor |
+|---|---|---|---|---|
+| LC5 lid with 100 N on top, before → after | 2.913 → 1.952 | 1.846 → 1.278 | 0.341 → 0.219 | 8.9× → 12.8× |
+| LC6 box upside-down, 12 CPUs on the lid, before → after | 0.370 → 0.261 | 0.436 → 0.315 | 0.044 → 0.031 | 37.7× → 52.1× |
+
+The sections below are the earlier layout (CPUs on a long edge).
+
 ## Method
 
 | | |

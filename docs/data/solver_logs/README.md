@@ -17,3 +17,4 @@ Solver logs of the solid-plastic runs of the earlier layout (timestamped lines o
 | `final_LC5_lid_stack_100N.txt` | after reinforcement: lid with 100 N spread on top |
 | `final_LC6_lid_inverted_cpus.txt` | after reinforcement: box upside-down, 12 CPUs resting on the lid |
 | `thinner_walls/` | logs of the as-printed runs of the thinner-wall comparison ([README](thinner_walls/README.md)) |
+| `upright_lid/` | logs of the solid-plastic runs of the current upright lid ([README](upright_lid/README.md)) |

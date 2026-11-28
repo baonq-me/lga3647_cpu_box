@@ -1,0 +1,132 @@
+{
+ "what": "Stiffness-matrix assembly time of the same two meshes on each machine (lid: 712,564 quadratic tetrahedra, 3.4 million unknowns; base: 520,697, 2.7 million). Ranges are over repeated runs; first runs that compiled GPU kernels are left out.",
+ "source": "docs/gpu-assembly.md (how each row was measured, raw output)",
+ "rows": [
+  {
+   "machine": "40 CPU cores (2 \u00d7 Xeon Gold 6230)",
+   "kind": "cpu",
+   "lid_s": [
+    351.0,
+    351.0
+   ],
+   "base_s": [
+    324.0,
+    324.0
+   ],
+   "peak_gpu_memory": "\u2013",
+   "peak_system_ram": "not measured"
+  },
+  {
+   "machine": "24 CPU cores (Threadripper PRO 5965WX)",
+   "kind": "cpu",
+   "lid_s": [
+    243.0,
+    243.0
+   ],
+   "base_s": [
+    161.0,
+    161.0
+   ],
+   "peak_gpu_memory": "\u2013",
+   "peak_system_ram": "31 / 19 GiB"
+  },
+  {
+   "machine": "56 CPU cores (Arm Neoverse-N1, 64-core machine)",
+   "kind": "cpu",
+   "lid_s": [
+    134.0,
+    134.0
+   ],
+   "base_s": [
+    99.0,
+    99.0
+   ],
+   "peak_gpu_memory": "\u2013",
+   "peak_system_ram": "44 GB (whole run)"
+  },
+  {
+   "machine": "Apple M4 (10-core GPU, MLX, float32)",
+   "kind": "apple_gpu",
+   "lid_s": [
+    25.4,
+    26.2
+   ],
+   "base_s": [
+    16.0,
+    16.5
+   ],
+   "peak_gpu_memory": "23.5 / 19.7 GiB",
+   "peak_system_ram": "12.6\u201319.8 / 14.5 GiB"
+  },
+  {
+   "machine": "1 \u00d7 RTX A3000 (12 GB laptop GPU)",
+   "kind": "nvidia_gpu",
+   "lid_s": [
+    9.4,
+    9.4
+   ],
+   "base_s": [
+    6.4,
+    6.4
+   ],
+   "peak_gpu_memory": "10.2 / 7.3 GiB",
+   "peak_system_ram": "11.2 / 8.4 GiB"
+  },
+  {
+   "machine": "1 \u00d7 Tesla T4",
+   "kind": "nvidia_gpu",
+   "lid_s": [
+    8.8,
+    8.8
+   ],
+   "base_s": [
+    6.1,
+    6.1
+   ],
+   "peak_gpu_memory": "13.8 / 6.9 GiB",
+   "peak_system_ram": "11.3 / 8.5 GiB"
+  },
+  {
+   "machine": "RTX 3090",
+   "kind": "nvidia_gpu",
+   "lid_s": [
+    3.8,
+    3.8
+   ],
+   "base_s": [
+    2.6,
+    2.7
+   ],
+   "peak_gpu_memory": "9.7\u201311.1 / 6.8\u20137.1 GiB",
+   "peak_system_ram": "11.3\u201311.6 / 8.5 GiB"
+  },
+  {
+   "machine": "RTX 4090",
+   "kind": "nvidia_gpu",
+   "lid_s": [
+    2.1,
+    2.3
+   ],
+   "base_s": [
+    1.6,
+    1.7
+   ],
+   "peak_gpu_memory": "9.0\u20139.9 / 6.9\u20139.1 GiB",
+   "peak_system_ram": "11.2 / 8.4 GiB"
+  },
+  {
+   "machine": "RTX 5090",
+   "kind": "nvidia_gpu",
+   "lid_s": [
+    1.5,
+    2.2
+   ],
+   "base_s": [
+    1.1,
+    1.4
+   ],
+   "peak_gpu_memory": "7.7\u201314.1 / 6.4\u20137.1 GiB",
+   "peak_system_ram": "10.9\u201311.7 / 8.5\u20138.6 GiB"
+  }
+ ]
+}

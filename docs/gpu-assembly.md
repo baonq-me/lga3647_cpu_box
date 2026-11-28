@@ -30,6 +30,8 @@ Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 
 ## Measurements
 
+![Stiffness-matrix assembly time per machine](images/solver_benchmark.png)
+
 | Machine | Lid matrix (3.4 million unknowns, 264 million non-zeros) | Base matrix (2.7 million unknowns, 200 million non-zeros) | Peak GPU memory (lid / base) | Peak system RAM (lid / base) |
 |---|---|---|---|---|
 | scikit-fem, 40 processes on 2 × Xeon Gold 6230 | 351 s | 324 s | – | not measured |

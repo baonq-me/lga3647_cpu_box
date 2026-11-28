@@ -1,0 +1,14 @@
+[     9s] LC6_lid_inverted_cpus mesh 590076 tets; assembling
+[    11s] GPU assembly: 590076 tets, 2879055 dofs, nnz 221750865; 1.9s on GPU + 0.4s copy back; GPU memory pool 6.5 GiB
+[    11s] stiffness matrix ready (2879055, 2879055) 221750865
+[    18s] free dofs 2869347, nnz 220870377; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+[    27s]    it 2000 rel res 2.36e+00
+[    33s]    it 4000 rel res 2.06e-01
+[    40s]    it 6000 rel res 3.51e-03
+[    46s]    it 8000 rel res 5.29e-04
+[    53s]    it 10000 rel res 6.61e-05
+[    59s]    it 12000 rel res 1.68e-06
+[    65s]    it 14000 rel res 1.34e-07
+[    72s]    it 16000 rel res 9.89e-09
+[    72s] CG done: 16000 it, rel res 9.9e-09, true residual 1.0e-08
+[    78s] {"case": "LC6_lid_inverted_cpus", "mesh": "baseline", "note": "inverted: 12 CPUs on the lid ceiling, lid held at rim", "tets": 590076, "dofs": 2869347, "cg_iters": 16000, "true_rel_res": 1.0456507056163774e-08, "applied_N": [0.0, 0.0, 13.184640000000002], "reaction_N": [2.2350975931173522e-09, -2.3885264738288114e-09, -13.184639998496303], "vm_max": 0.3702660682126808, "vm_max_at": [-30.9, -35.8, 78.3], "vm_p999": 0.27786947558341824, "vm_max_away_from_supports": 0.3702660682126808, "vm_away_at": [-30.9, -35.8, 78.3], "szz_tension_max": 0.4355098626547475, "szz_at": [-30.9, -0.2, 78.4], "szz_tension_max_away": 0.4355098626547475, "szz_away_at": [-30.9, -0.2, 78.4], "szz_compression_max_away": 0.2342317646447201, "szz_compression_at": [-33.1, -1.7, 77.7], "disp_max": 0.04385095490367974, "disp_at": [-0.0, -0.1, 80.0], "strain_energy_Nmm": 0.134064905479976, "seconds": 78}

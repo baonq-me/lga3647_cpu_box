@@ -1,0 +1,91 @@
+{
+ "date": "2026-11-28",
+ "what": "Lid of the current upright box, solid PETG (not as printed): 100 N spread on the lid top (LC5) and the box upside down with 12 CPUs on the lid (LC6), before and after the reinforcement.",
+ "shapes": {
+  "before": "no lid chamfer, no gusset, 3.0 mm lid top (fea_mesh.py lid baseline 1.2 0.5 3.0)",
+  "after": "the lid in models/ (fea_mesh.py lid final 1.2 0.5)"
+ },
+ "material": "E 1600 MPa, nu 0.38, density 1.27 g/cm3; safety factor = min(39 / peak von Mises, 16.4 / tension across layers), away from the supports",
+ "cases": {
+  "LC5_lid_stack_100N": {
+   "before": {
+    "tets": 590076,
+    "peak_MPa": 2.913,
+    "layer_tension_MPa": 1.846,
+    "deflection_mm": 0.341,
+    "safety_factor": 8.9,
+    "true_rel_res": 9.387401476637394e-09,
+    "applied_N": [
+     0.0,
+     0.0,
+     -100.94709046499737
+    ],
+    "reaction_N": [
+     1.4967386496866908e-08,
+     6.971418486934056e-08,
+     100.94709046107198
+    ],
+    "note": "100 N spread on lid top, lid on base shoulder (dividers not counted)"
+   },
+   "after": {
+    "tets": 662853,
+    "peak_MPa": 1.952,
+    "layer_tension_MPa": 1.278,
+    "deflection_mm": 0.219,
+    "safety_factor": 12.8,
+    "true_rel_res": 1.0032516997331981e-08,
+    "applied_N": [
+     0.0,
+     0.0,
+     -101.01811008955806
+    ],
+    "reaction_N": [
+     6.0757865405491884e-09,
+     -2.4989029623334602e-08,
+     101.0181100915902
+    ],
+    "note": "100 N spread on lid top, lid on base shoulder (dividers not counted)"
+   }
+  },
+  "LC6_lid_inverted_cpus": {
+   "before": {
+    "tets": 590076,
+    "peak_MPa": 0.37,
+    "layer_tension_MPa": 0.436,
+    "deflection_mm": 0.044,
+    "safety_factor": 37.7,
+    "true_rel_res": 1.0456507056163774e-08,
+    "applied_N": [
+     0.0,
+     0.0,
+     13.184640000000002
+    ],
+    "reaction_N": [
+     2.2350975931173522e-09,
+     -2.3885264738288114e-09,
+     -13.184639998496303
+    ],
+    "note": "inverted: 12 CPUs on the lid ceiling, lid held at rim"
+   },
+   "after": {
+    "tets": 662853,
+    "peak_MPa": 0.261,
+    "layer_tension_MPa": 0.315,
+    "deflection_mm": 0.031,
+    "safety_factor": 52.1,
+    "true_rel_res": 1.0003713651720483e-08,
+    "applied_N": [
+     0.0,
+     0.0,
+     13.184640000000003
+    ],
+    "reaction_N": [
+     -6.532470953057867e-10,
+     8.136941037628631e-09,
+     -13.184639999435825
+    ],
+    "note": "inverted: 12 CPUs on the lid ceiling, lid held at rim"
+   }
+  }
+ }
+}

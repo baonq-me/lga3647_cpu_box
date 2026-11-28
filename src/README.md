@@ -30,6 +30,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `stress_images.py` | stress pictures from the solver's field files |
 | `reinforcement_sections_figure.py` | before/after cross-sections of the reinforced spots |
 | `memory_bandwidth_plot.py` | plot of the memory-bandwidth recording during CPU assembly |
+| `solver_benchmark_chart.py` | bar chart of the solver benchmark, `docs/images/solver_benchmark.png` |
 | `printed_study_figures.py` | figures of the as-printed print-settings study (earlier layout) |
 | `render_box.py` | renders in `docs/images/renders/` and the GLB in `models/` |
 | `build_as_printed_doc.py` | writes `docs/as-printed-simulation.md` from `docs/data` |

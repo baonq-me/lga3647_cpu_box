@@ -18,9 +18,11 @@ three variants load-tested as printed
 (`docs/data/thinner_walls_comparison.json`, built into
 `docs/lga3647_cpu_box_thinner_walls_report.html` by
 `src/build_thinner_walls_report.py`); `docs/as-printed-simulation.md` stays the
-record of the 3.0 mm base. The solid-plastic results in `README.md`, `docs/simulation.md`, `docs/images/stress/`
-and the HTML report are still for the earlier layout, and the upright lid has
-not been simulated.
+record of the 3.0 mm base. The solid-plastic results in `docs/simulation.md`, `docs/images/stress/`
+and the visual HTML report are for the earlier layout; the upright lid was
+simulated in solid plastic on 2026-11-28 (`docs/data/upright_lid_solid.json`,
+`docs/images/stress_lid_upright/`), not as printed. The README shows the
+upright box only; the earlier layout is described in `docs/`.
 
 Layout: generator, simulation and figure scripts → `src/` (flat, scripts import
 their siblings) · STLs, slicer project, GLB → `models/` · documents, report,

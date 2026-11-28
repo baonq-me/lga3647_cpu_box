@@ -1,0 +1,13 @@
+[    10s] LC5_lid_stack_100N mesh 662853 tets; assembling
+[    12s] GPU assembly: 662853 tets, 3162348 dofs, nnz 246668760; 2.2s on GPU + 0.4s copy back; GPU memory pool 6.1 GiB
+[    12s] stiffness matrix ready (3162348, 3162348) 246668760
+[    20s] free dofs 3152640, nnz 245787750; moving to GPU 0 (NVIDIA GeForce RTX 4090)
+[    29s]    it 2000 rel res 1.60e+00
+[    37s]    it 4000 rel res 8.53e-02
+[    44s]    it 6000 rel res 2.13e-03
+[    51s]    it 8000 rel res 9.65e-04
+[    58s]    it 10000 rel res 3.30e-05
+[    65s]    it 12000 rel res 1.22e-06
+[    73s]    it 14000 rel res 5.04e-08
+[    77s] CG done: 15200 it, rel res 9.7e-09, true residual 1.0e-08
+[    84s] {"case": "LC5_lid_stack_100N", "mesh": "final", "note": "100 N spread on lid top, lid on base shoulder (dividers not counted)", "tets": 662853, "dofs": 3152640, "cg_iters": 15200, "true_rel_res": 1.0032516997331981e-08, "applied_N": [0.0, 0.0, -101.01811008955806], "reaction_N": [6.0757865405491884e-09, -2.4989029623334602e-08, 101.0181100915902], "vm_max": 1.9516072506611224, "vm_max_at": [30.9, 6.5, 76.6], "vm_p999": 1.4972055037517753, "vm_max_away_from_supports": 1.9516072506611224, "vm_away_at": [30.9, 6.5, 76.6], "szz_tension_max": 1.2775519589170485, "szz_at": [-33.1, 1.1, 75.7], "szz_tension_max_away": 1.2775519589170485, "szz_away_at": [-33.1, 1.1, 75.7], "szz_compression_max_away": 2.349052521119156, "szz_compression_at": [30.9, 6.5, 76.6], "disp_max": 0.2192988841688181, "disp_at": [-0.1, 0.9, 79.9], "strain_energy_Nmm": 4.562394715223316, "seconds": 84}
