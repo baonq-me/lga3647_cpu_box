@@ -26,6 +26,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 </style></head><body><main>
 
 <h1>Benchmark plan: seven rented GPUs</h1>
+<p class="card rec" style="margin-top:8px"><b>Run on 2026-11-28.</b> Executed with 13 GPUs in the end: the seven below (A100 as PCIe, the SXM offers being gone) plus A40, RTX PRO 4000, RTX 4080, RTX PRO 6000, H100 PCIe and GB300, added during the run. Results: <code>docs/gpu-assembly.md</code> and the README solver benchmark.</p>
 <p class="sub">Plan, 2026-11-28; option A chosen; runs start only on the instruction "execute the plan". Cards: A100, RTX 5080, RTX 5060 Ti 16 GB, RTX 4070 Ti SUPER 16 GB, RTX 3080 20 GB, GB10 and CMP 170HX. Widened from A100 and 170HX; the A30 is not offered on a cloud provider; the H100, A40 and RTX PRO 4000 were dropped. Goal: add rows to the solver benchmark, which times the stiffness-matrix assembly of the same lid and base meshes. The method is the one used for the RTX 3090 and RTX 5090 rows. When the runs are done: update <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the data and the chart, then commit and push.</p>
 
 <h2>1. Where the benchmark stands</h2>

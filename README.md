@@ -64,22 +64,44 @@
 
 ![Stiffness-matrix assembly time per machine](docs/images/solver_benchmark.png)
 
-| Matrix assembly | Lid, 3.4 million unknowns | Base, 2.7 million unknowns | Peak GPU memory (lid / base) | Peak system RAM (lid / base) |
-|---|---|---|---|---|
-| 40 CPU cores (2 × Xeon Gold 6230) | 351 s | 324 s | – | not measured |
-| 24 CPU cores (Threadripper PRO 5965WX) | 243 s | 161 s | – | 31 / 19 GiB |
-| 56 CPU cores (Arm Neoverse-N1, 64-core machine) | 134 s | 99 s | – | 44 GB (whole run) |
-| Apple M4 (10-core GPU, MLX, float32) | 25.4–26.2 s | 16.0–16.5 s | 23.5 / 19.7 GiB | 12.6–19.8 / 14.5 GiB |
-| 1 × RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB |
-| 1 × Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB |
-| RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB | 11.3–11.6 / 8.5 GiB |
-| RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB | 11.2 / 8.4 GiB |
-| RTX 5090 | 1.5–2.2 s | 1.1–1.4 s | 7.7–14.1 / 6.4–7.1 GiB | 10.9–11.7 / 8.5–8.6 GiB |
+| Matrix assembly | Lid, 3.4 million unknowns | Base, 2.7 million unknowns | Peak GPU memory (lid / base) | Peak system RAM (lid / base) | $/h | Lid assemblies per $1 |
+|---|---|---|---|---|---|---|
+| 40 CPU cores (2 × Xeon Gold 6230) | 351 s | 324 s | – | not measured | – | – |
+| 24 CPU cores (Threadripper PRO 5965WX) | 243 s | 161 s | – | 31 / 19 GiB | – | – |
+| 56 CPU cores (Arm Neoverse-N1, 64-core machine) | 134 s | 99 s | – | 44 GB (whole run) | – | – |
+| Apple M4 (10-core GPU, MLX, float32) | 25.4–26.2 s | 16.0–16.5 s | 23.5 / 19.7 GiB | 12.6–19.8 / 14.5 GiB | – | – |
+| 1 × RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB | – | – |
+| 1 × Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB | 0.098 (list) | 4,174 |
+| GB10 (Arm, 128 GB unified memory) | 7.6–8.0 s | 5.7–5.9 s | n/a (unified); CuPy pool 6.8–7.2 / 5.7 GiB | 11.3–11.6 / 8.5 GiB | 0.404 | 1,142 |
+| RTX 3080 20 GB (memory-modified) | 5.1–5.3 s | 3.5–3.6 s | 11.0–11.6 / 6.9–7.5 GiB | 11.3–11.6 / 8.5 GiB | 0.088 | 7,867 |
+| A40 | 5.1–5.2 s | 3.7–4.2 s | 9.9–12.5 / 7.0–7.1 GiB | 11.2–11.5 / 8.4 GiB | 0.469 | 1,490 |
+| RTX 5060 Ti 16 GB | 3.8–3.9 s | 2.8 s | 9.8–13.5 / 7.0–7.4 GiB | 11.4–11.7 / 8.6 GiB | 0.104 | 8,991 |
+| RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB | 11.3–11.6 / 8.5 GiB | 0.177 | 5,352 |
+| RTX 4070 Ti SUPER | 2.8–2.9 s | 2.0–2.1 s | 11.0–13.1 / 7.0–7.1 GiB | 11.2–11.5 / 8.4 GiB | 0.188 | 6,719 |
+| RTX PRO 4000 Blackwell | 2.8 s | 2.1 s | 9.7–13.9 / 7.1–8.1 GiB | 11.4–11.7 / 8.6 GiB | 0.257 | 5,003 |
+| RTX 4080 | 2.7 s | 2.0 s | 8.6–9.9 / 6.9–7.1 GiB | 11.2–11.5 / 8.4 GiB | 0.244 | 5,464 |
+| CMP 170HX (40 GB reported) | 2.5 s | 1.9–2.0 s | 8.1–9.9 / 6.9–7.9 GiB | 11.3–11.6 / 8.5 GiB | 0.215 | 6,698 |
+| RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB | 11.2 / 8.4 GiB | 0.402 (list) | 4,071 |
+| A100 PCIe 40 GB | 1.9 s | 1.5 s | 8.0–10.2 / 7.1–9.1 GiB | 11.2–11.5 / 8.4 GiB | 0.601 | 3,153 |
+| RTX 5090 | 1.5–2.2 s | 1.1–1.4 s | 7.7–14.1 / 6.4–7.1 GiB | 10.9–11.7 / 8.5–8.6 GiB | 0.495 | 3,931 |
+| RTX 5080 | 1.8–1.9 s | 1.3 s | 8.4–13.1 / 6.9–7.5 GiB | 11.4–11.7 / 8.6 GiB | 0.224 | 8,687 |
+| H100 PCIe 80 GB | 1.5 s | 1.1–1.3 s | 7.4–10.0 / 7.2–7.8 GiB | 11.3–11.6 / 8.5–8.6 GiB | 2.430 | 988 |
+| RTX PRO 6000 Blackwell Workstation | 1.2 s | 0.9 s | 7.7–8.8 / 7.4 GiB | 11.3–11.6 / 8.5 GiB | 1.404 | 2,137 |
+| GB300 (Arm) | 0.9 s | 0.7 s | 9.7–13.1 / 6.6–6.7 GiB | 11.4–11.8 / 8.6–8.7 GiB | 9.377 | 427 |
 
 - Stiffness-matrix assembly of the same two meshes on each machine; CuPy on NVIDIA cards, MLX on the Apple M4, scikit-fem on CPUs.
 - The Apple M4 computes in float32 (Metal has no float64); its memory columns share one 24 GB unified memory.
+- The GB10 and GB300 are Arm machines; the GB10's GPU shares 128 GB with its CPU, so nvidia-smi reports no GPU memory use (the column shows CuPy's pool).
+- 13 GPUs were added on 2026-11-28 in rented a cloud provider containers; on all of them the mesh files, element counts and non-zero counts match the other rows.
 - How each row was measured, raw output, first-run and copy-back times: [docs/gpu-assembly.md](docs/gpu-assembly.md).
 - Chart data: [`docs/data/solver_benchmark.json`](docs/data/solver_benchmark.json), drawn by `src/solver_benchmark_chart.py`.
+
+![Lid-matrix assemblies per dollar of GPU rental](docs/images/price_performance.png)
+
+- $/h: what the rented a cloud provider container cost on 2026-11-28; "list" = measured on an own machine, priced at the cheapest verified a cloud provider offer of that GPU the same day. The RTX 5090 price is that of the first of its two containers.
+- Lid assemblies per $1 = 3600 / (middle of the lid time range × $/h); the assembly step only, without boot, setup or copy-back.
+- Highest: RTX 5060 Ti 16 GB (8,991), RTX 5080 (8,687), RTX 3080 20 GB (7,867). Fastest: GB300 (lid 0.9 s, 427 per $1), RTX PRO 6000 (1.2 s, 2,137 per $1).
+- Chart: `src/price_performance_chart.py`.
 
 ## Printing
 

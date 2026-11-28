@@ -31,6 +31,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `reinforcement_sections_figure.py` | before/after cross-sections of the reinforced spots |
 | `memory_bandwidth_plot.py` | plot of the memory-bandwidth recording during CPU assembly |
 | `solver_benchmark_chart.py` | bar chart of the solver benchmark, `docs/images/solver_benchmark.png` |
+| `price_performance_chart.py` | lid-matrix assemblies per dollar of GPU rental, `docs/images/price_performance.png` |
 | `load_tests_chart.py` | chart of every as-printed load test of the base, `docs/images/load_tests.png` |
 | `print_filament_chart.py` | filament per design, base and lid, `docs/images/print_filament.png` |
 | `printed_study_figures.py` | figures of the as-printed print-settings study (earlier layout) |

@@ -32,19 +32,34 @@ Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 
 ![Stiffness-matrix assembly time per machine](images/solver_benchmark.png)
 
-| Machine | Lid matrix (3.4 million unknowns, 264 million non-zeros) | Base matrix (2.7 million unknowns, 200 million non-zeros) | Peak GPU memory (lid / base) | Peak system RAM (lid / base) |
-|---|---|---|---|---|
-| scikit-fem, 40 processes on 2 × Xeon Gold 6230 | 351 s | 324 s | – | not measured |
-| scikit-fem, 24 processes on Threadripper PRO 5965WX | 243 s | 161 s | – | 31 / 19 GiB |
-| scikit-fem, 56 processes on a 64-core Arm Neoverse-N1 machine | 134 s | 99 s | – | 44 GB (whole run) |
-| MLX on Apple M4 (10-core GPU, 24 GB unified memory), float32 | 25.4–26.2 s | 16.0–16.5 s | 23.5 / 19.7 GiB | 12.6–19.8 / 14.5 GiB |
-| CuPy on one RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB |
-| CuPy on one Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB |
-| CuPy on RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB | 11.3–11.6 / 8.5 GiB |
-| CuPy on RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB | 11.2 / 8.4 GiB |
-| CuPy on RTX 5090 | 1.5–2.2 s | 1.1–1.4 s | 7.7–14.1 / 6.4–7.1 GiB | 10.9–11.7 / 8.5–8.6 GiB |
+![Lid-matrix assemblies per dollar of GPU rental](images/price_performance.png)
 
-Peak GPU memory is what nvidia-smi reported for the process, CUDA context and CuPy's cached memory pool included (the pool alone peaked at 5.5–7.9 GiB); it varies by 1–2 GiB between runs (up to 6 GiB on the RTX 5090). Peak system RAM is the resident memory of the process for the GPU rows, and the rise in used system memory during assembly for the CPU rows (all processes together). The RTX 4090 row was rerun on 2026-11-27. The RTX 5090 and RTX 3090 rows were measured on 2026-11-28 in rented containers (a cloud provider); the RTX 5090 row combines two rented containers, three runs per mesh in each. On each card the first run on the lid included compiling the CuPy kernels (10.0 s and 6.2 s on the two RTX 5090 containers, 10.2 s on the RTX 3090) and is left out of the times; the memory columns include it. Copying the matrix back to host memory took 4.6–21 s and 4.6–7.3 s in the two RTX 5090 containers and 0.4–0.6 s on the RTX 3090, against 0.3–0.6 s on the RTX 4090.
+| Matrix assembly | Lid, 3.4 million unknowns | Base, 2.7 million unknowns | Peak GPU memory (lid / base) | Peak system RAM (lid / base) | $/h | Lid assemblies per $1 |
+|---|---|---|---|---|---|---|
+| 40 CPU cores (2 × Xeon Gold 6230) | 351 s | 324 s | – | not measured | – | – |
+| 24 CPU cores (Threadripper PRO 5965WX) | 243 s | 161 s | – | 31 / 19 GiB | – | – |
+| 56 CPU cores (Arm Neoverse-N1, 64-core machine) | 134 s | 99 s | – | 44 GB (whole run) | – | – |
+| Apple M4 (10-core GPU, MLX, float32) | 25.4–26.2 s | 16.0–16.5 s | 23.5 / 19.7 GiB | 12.6–19.8 / 14.5 GiB | – | – |
+| 1 × RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB | – | – |
+| 1 × Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB | 0.098 (list) | 4,174 |
+| GB10 (Arm, 128 GB unified memory) | 7.6–8.0 s | 5.7–5.9 s | n/a (unified); CuPy pool 6.8–7.2 / 5.7 GiB | 11.3–11.6 / 8.5 GiB | 0.404 | 1,142 |
+| RTX 3080 20 GB (memory-modified) | 5.1–5.3 s | 3.5–3.6 s | 11.0–11.6 / 6.9–7.5 GiB | 11.3–11.6 / 8.5 GiB | 0.088 | 7,867 |
+| A40 | 5.1–5.2 s | 3.7–4.2 s | 9.9–12.5 / 7.0–7.1 GiB | 11.2–11.5 / 8.4 GiB | 0.469 | 1,490 |
+| RTX 5060 Ti 16 GB | 3.8–3.9 s | 2.8 s | 9.8–13.5 / 7.0–7.4 GiB | 11.4–11.7 / 8.6 GiB | 0.104 | 8,991 |
+| RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB | 11.3–11.6 / 8.5 GiB | 0.177 | 5,352 |
+| RTX 4070 Ti SUPER | 2.8–2.9 s | 2.0–2.1 s | 11.0–13.1 / 7.0–7.1 GiB | 11.2–11.5 / 8.4 GiB | 0.188 | 6,719 |
+| RTX PRO 4000 Blackwell | 2.8 s | 2.1 s | 9.7–13.9 / 7.1–8.1 GiB | 11.4–11.7 / 8.6 GiB | 0.257 | 5,003 |
+| RTX 4080 | 2.7 s | 2.0 s | 8.6–9.9 / 6.9–7.1 GiB | 11.2–11.5 / 8.4 GiB | 0.244 | 5,464 |
+| CMP 170HX (40 GB reported) | 2.5 s | 1.9–2.0 s | 8.1–9.9 / 6.9–7.9 GiB | 11.3–11.6 / 8.5 GiB | 0.215 | 6,698 |
+| RTX 4090 | 2.1–2.3 s | 1.6–1.7 s | 9.0–9.9 / 6.9–9.1 GiB | 11.2 / 8.4 GiB | 0.402 (list) | 4,071 |
+| A100 PCIe 40 GB | 1.9 s | 1.5 s | 8.0–10.2 / 7.1–9.1 GiB | 11.2–11.5 / 8.4 GiB | 0.601 | 3,153 |
+| RTX 5090 | 1.5–2.2 s | 1.1–1.4 s | 7.7–14.1 / 6.4–7.1 GiB | 10.9–11.7 / 8.5–8.6 GiB | 0.495 | 3,931 |
+| RTX 5080 | 1.8–1.9 s | 1.3 s | 8.4–13.1 / 6.9–7.5 GiB | 11.4–11.7 / 8.6 GiB | 0.224 | 8,687 |
+| H100 PCIe 80 GB | 1.5 s | 1.1–1.3 s | 7.4–10.0 / 7.2–7.8 GiB | 11.3–11.6 / 8.5–8.6 GiB | 2.430 | 988 |
+| RTX PRO 6000 Blackwell Workstation | 1.2 s | 0.9 s | 7.7–8.8 / 7.4 GiB | 11.3–11.6 / 8.5 GiB | 1.404 | 2,137 |
+| GB300 (Arm) | 0.9 s | 0.7 s | 9.7–13.1 / 6.6–6.7 GiB | 11.4–11.8 / 8.6–8.7 GiB | 9.377 | 427 |
+
+Peak GPU memory is what nvidia-smi reported for the process, CUDA context and CuPy's cached memory pool included (the pool alone peaked at 5.5–7.9 GiB); it varies by 1–2 GiB between runs (up to 6 GiB on the RTX 5090). Peak system RAM is the resident memory of the process for the GPU rows, and the rise in used system memory during assembly for the CPU rows (all processes together). The RTX 4090 row was rerun on 2026-11-27. The RTX 5090 and RTX 3090 rows were measured on 2026-11-28 in rented containers (a cloud provider), as were 13 more GPUs (section below); the RTX 5090 row combines two rented containers, three runs per mesh in each. On each card the first run on the lid included compiling the CuPy kernels (10.0 s and 6.2 s on the two RTX 5090 containers, 10.2 s on the RTX 3090) and is left out of the times; the memory columns include it. Copying the matrix back to host memory took 4.6–21 s and 4.6–7.3 s in the two RTX 5090 containers and 0.4–0.6 s on the RTX 3090, against 0.3–0.6 s on the RTX 4090.
 
 - CPU times are from [`src/cpu_assembly.py`](../src/cpu_assembly.py), one process per physical core, and include loading the mesh, which is single-threaded.
 - The 5965WX (24 cores, one socket) was measured on the final meshes: lid 712,564 elements, base 520,697 elements. The Xeon times are from an earlier mesh of the same shapes; its lid had 713,281 elements.
@@ -122,6 +137,208 @@ GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.7s on GPU + 0.4s copy 
 NVIDIA GeForce RTX 3090 | base.msh | peak VRAM 6.8 GiB (card had 9 MiB in use before) | peak system RAM of the process 8.5 GiB
 ```
 
+
+### Rented GPUs, 2026-11-28 (13 cards)
+
+Measured on 2026-11-28 in rented a cloud provider containers, one GPU each, with the same two meshes (MD5 checked on every host), the same script and the same package versions as the RTX 3090 and RTX 5090 rows: CUDA 13.0.1 runtime image, Python 3.12, CuPy 14.2.0, three runs per mesh. The first lid run compiles the CuPy kernels and is left out of the times; the memory columns include it.
+
+| Card | Reported by nvidia-smi | Host | PCIe link during the run | $/h paid | First lid run (compile) | Copy back (lid / base) |
+|---|---|---|---|---|---|---|
+| GB300 | NVIDIA GB300, 256703 MiB, driver 595.99.02 | aarch64 | gen 6 x16 | 9.377 | 10.3 s | 0.1 / 0.1 s |
+| RTX PRO 6000 Blackwell Workstation | NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 97887 MiB, driver 595.58.03 | x86_64 | gen 1 x8 | 1.404 | 5.6 s | 0.3 / 0.3 s |
+| H100 PCIe 80 GB | NVIDIA H100 PCIe, 81559 MiB, driver 620.70.06 | x86_64 | gen 4 x16 | 2.430 | 9.0 s | 0.3–0.4 / 0.6 s |
+| RTX 5080 | NVIDIA GeForce RTX 5080, 16303 MiB, driver 595.104.02 | x86_64 | gen 1 x8 | 0.224 | 6.1 s | 1.8–12.0 / 0.4–2.6 s |
+| A100 PCIe 40 GB | NVIDIA A100-PCIE-40GB, 40960 MiB, driver 595.91.07 | x86_64 | gen 4 x16 | 0.601 | 9.2 s | 0.6–4.7 / 0.4 s |
+| CMP 170HX | NVIDIA CMP 170HX, 40960 MiB, driver 610.57.04 | x86_64 | gen 2 x4 | 0.215 | 16.3 s | 1.9 / 1.5 s |
+| RTX 4080 | NVIDIA GeForce RTX 4080, 16376 MiB, driver 580.178.04 | x86_64 | gen 1 x8 | 0.244 | 12.3 s | 0.7–0.8 / 0.6 s |
+| RTX PRO 4000 Blackwell | NVIDIA RTX PRO 4000 Blackwell, 24467 MiB, driver 615.71.09 | x86_64 | gen 1 x16 | 0.257 | 16.0 s | 0.5 / 0.4 s |
+| RTX 4070 Ti SUPER | NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB, driver 580.178.04 | x86_64 | gen 1 x16 | 0.188 | 9.5 s | 0.6–0.7 / 0.5 s |
+| RTX 5060 Ti 16 GB | NVIDIA GeForce RTX 5060 Ti, 16311 MiB, driver 595.112.07 | x86_64 | gen 4 x8 | 0.104 | 13.3 s | 0.6 / 0.5 s |
+| A40 | NVIDIA A40, 46068 MiB, driver 595.91.07 | x86_64 | gen 3 x16 | 0.469 | 14.2 s | 1.3–1.6 / 1.0 s |
+| RTX 3080 20 GB | NVIDIA GeForce RTX 3080, 20480 MiB, driver 620.70.06 | x86_64 | gen 1 x8 | 0.088 | 20.9 s | 19.0–24.3 / 2.1–3.0 s |
+| GB10 | NVIDIA GB10, memory [N/A] (unified), driver 580.178.04 | aarch64 | gen 1 x1 (GPU on the same chip as the CPU) | 0.404 | 11.8 s | 0.2–0.8 / 0.2 s |
+
+- **GB10 and GB300** run on Arm hosts (aarch64); all pinned packages install there from wheels. The GB10's GPU shares 128 GB with its CPU and nvidia-smi gives no per-GPU memory figure, so its memory column shows CuPy's pool instead.
+- **CMP 170HX**: the rented card reported 40 GB; its host link was PCIe 2.0 x4.
+- **RTX 3080 20 GB**: a memory-modified card on an unverified host (reliability 0.956); copy back took 19–24 s on the lid, the slowest of all hosts.
+- **"RTX 4070 16 GB"** was asked for; the plain RTX 4070 has 12 GB, so the 16 GB card of the family, the RTX 4070 Ti SUPER, was measured.
+- **A100** and **H100**: the cheaper SXM offers were taken or did not boot; the PCIe versions were measured.
+- Copy back varies between hosts (RTX 5080: 0.4–12 s), as for the RTX 5090 containers; it is reported apart from the assembly time.
+- The PCIe link generation is what nvidia-smi showed when the run started; idle cards drop to a lower generation.
+
+Raw output, three rounds per card (lid, base):
+
+```
+# GB300
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 10.3s on GPU + 0.1s copy back; GPU memory pool 7.1 GiB
+NVIDIA GB300 | lid.msh | peak VRAM 9.7 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.8 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 0.7s on GPU + 0.1s copy back; GPU memory pool 5.7 GiB
+NVIDIA GB300 | base.msh | peak VRAM 6.6 GiB (card had 6 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 0.9s on GPU + 0.1s copy back; GPU memory pool 7.4 GiB
+NVIDIA GB300 | lid.msh | peak VRAM 13.1 GiB (card had 20 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 0.7s on GPU + 0.1s copy back; GPU memory pool 5.7 GiB
+NVIDIA GB300 | base.msh | peak VRAM 6.6 GiB (card had 38 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 0.9s on GPU + 0.1s copy back; GPU memory pool 7.1 GiB
+NVIDIA GB300 | lid.msh | peak VRAM 9.7 GiB (card had 45 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 0.7s on GPU + 0.1s copy back; GPU memory pool 5.9 GiB
+NVIDIA GB300 | base.msh | peak VRAM 6.7 GiB (card had 57 MiB in use before) | peak system RAM of the process 8.7 GiB
+# RTX PRO 6000 Blackwell Workstation
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 5.6s on GPU + 0.3s copy back; GPU memory pool 6.8 GiB
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition | lid.msh | peak VRAM 8.8 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.6 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 0.9s on GPU + 0.3s copy back; GPU memory pool 5.7 GiB
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition | base.msh | peak VRAM 7.4 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.2s on GPU + 0.3s copy back; GPU memory pool 7.1 GiB
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition | lid.msh | peak VRAM 7.7 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 0.9s on GPU + 0.3s copy back; GPU memory pool 5.7 GiB
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition | base.msh | peak VRAM 7.4 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.2s on GPU + 0.3s copy back; GPU memory pool 7.1 GiB
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition | lid.msh | peak VRAM 7.7 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 0.9s on GPU + 0.3s copy back; GPU memory pool 5.6 GiB
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition | base.msh | peak VRAM 7.4 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.5 GiB
+# H100 PCIe 80 GB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 9.0s on GPU + 0.3s copy back; GPU memory pool 7.5 GiB
+NVIDIA H100 PCIe | lid.msh | peak VRAM 9.6 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.6 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.3s on GPU + 0.6s copy back; GPU memory pool 5.5 GiB
+NVIDIA H100 PCIe | base.msh | peak VRAM 7.8 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.5s on GPU + 0.3s copy back; GPU memory pool 6.8 GiB
+NVIDIA H100 PCIe | lid.msh | peak VRAM 7.4 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.2s on GPU + 0.6s copy back; GPU memory pool 5.7 GiB
+NVIDIA H100 PCIe | base.msh | peak VRAM 7.2 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.5s on GPU + 0.4s copy back; GPU memory pool 7.4 GiB
+NVIDIA H100 PCIe | lid.msh | peak VRAM 10.0 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.1s on GPU + 0.6s copy back; GPU memory pool 5.7 GiB
+NVIDIA H100 PCIe | base.msh | peak VRAM 7.2 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.6 GiB
+# RTX 5080
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 6.1s on GPU + 1.8s copy back; GPU memory pool 7.8 GiB
+NVIDIA GeForce RTX 5080 | lid.msh | peak VRAM 8.4 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.7 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.3s on GPU + 2.6s copy back; GPU memory pool 5.6 GiB
+NVIDIA GeForce RTX 5080 | base.msh | peak VRAM 7.0 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.9s on GPU + 12.0s copy back; GPU memory pool 7.0 GiB
+NVIDIA GeForce RTX 5080 | lid.msh | peak VRAM 13.1 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.3s on GPU + 0.4s copy back; GPU memory pool 5.7 GiB
+NVIDIA GeForce RTX 5080 | base.msh | peak VRAM 7.5 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.8s on GPU + 6.0s copy back; GPU memory pool 7.7 GiB
+NVIDIA GeForce RTX 5080 | lid.msh | peak VRAM 10.0 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.3s on GPU + 0.4s copy back; GPU memory pool 5.7 GiB
+NVIDIA GeForce RTX 5080 | base.msh | peak VRAM 6.9 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.6 GiB
+# A100 PCIe 40 GB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 9.2s on GPU + 4.7s copy back; GPU memory pool 7.4 GiB
+NVIDIA A100-PCIE-40GB | lid.msh | peak VRAM 8.0 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.5 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.5s on GPU + 0.4s copy back; GPU memory pool 5.3 GiB
+NVIDIA A100-PCIE-40GB | base.msh | peak VRAM 9.1 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.9s on GPU + 0.6s copy back; GPU memory pool 7.9 GiB
+NVIDIA A100-PCIE-40GB | lid.msh | peak VRAM 10.2 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.5s on GPU + 0.4s copy back; GPU memory pool 5.6 GiB
+NVIDIA A100-PCIE-40GB | base.msh | peak VRAM 7.5 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 1.9s on GPU + 0.6s copy back; GPU memory pool 7.1 GiB
+NVIDIA A100-PCIE-40GB | lid.msh | peak VRAM 10.0 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.5s on GPU + 0.4s copy back; GPU memory pool 5.7 GiB
+NVIDIA A100-PCIE-40GB | base.msh | peak VRAM 7.1 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.4 GiB
+# CMP 170HX
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 16.3s on GPU + 1.9s copy back; GPU memory pool 7.8 GiB
+NVIDIA CMP 170HX | lid.msh | peak VRAM 8.1 GiB (card had 14 MiB in use before) | peak system RAM of the process 11.6 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.0s on GPU + 1.5s copy back; GPU memory pool 5.5 GiB
+NVIDIA CMP 170HX | base.msh | peak VRAM 7.9 GiB (card had 14 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.5s on GPU + 1.9s copy back; GPU memory pool 7.2 GiB
+NVIDIA CMP 170HX | lid.msh | peak VRAM 9.9 GiB (card had 14 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.9s on GPU + 1.5s copy back; GPU memory pool 5.3 GiB
+NVIDIA CMP 170HX | base.msh | peak VRAM 6.9 GiB (card had 14 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.5s on GPU + 1.9s copy back; GPU memory pool 6.8 GiB
+NVIDIA CMP 170HX | lid.msh | peak VRAM 9.8 GiB (card had 14 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 1.9s on GPU + 1.5s copy back; GPU memory pool 5.7 GiB
+NVIDIA CMP 170HX | base.msh | peak VRAM 7.1 GiB (card had 14 MiB in use before) | peak system RAM of the process 8.5 GiB
+# RTX 4080
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 12.3s on GPU + 0.7s copy back; GPU memory pool 6.8 GiB
+NVIDIA GeForce RTX 4080 | lid.msh | peak VRAM 9.8 GiB (card had 1 MiB in use before) | peak system RAM of the process 11.5 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.0s on GPU + 0.6s copy back; GPU memory pool 5.9 GiB
+NVIDIA GeForce RTX 4080 | base.msh | peak VRAM 7.1 GiB (card had 1 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.7s on GPU + 0.8s copy back; GPU memory pool 7.4 GiB
+NVIDIA GeForce RTX 4080 | lid.msh | peak VRAM 9.9 GiB (card had 1 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.0s on GPU + 0.6s copy back; GPU memory pool 5.9 GiB
+NVIDIA GeForce RTX 4080 | base.msh | peak VRAM 6.9 GiB (card had 1 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.7s on GPU + 0.7s copy back; GPU memory pool 7.2 GiB
+NVIDIA GeForce RTX 4080 | lid.msh | peak VRAM 8.6 GiB (card had 1 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.0s on GPU + 0.6s copy back; GPU memory pool 5.6 GiB
+NVIDIA GeForce RTX 4080 | base.msh | peak VRAM 6.9 GiB (card had 1 MiB in use before) | peak system RAM of the process 8.4 GiB
+# RTX PRO 4000 Blackwell
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 16.0s on GPU + 0.5s copy back; GPU memory pool 7.2 GiB
+NVIDIA RTX PRO 4000 Blackwell | lid.msh | peak VRAM 9.9 GiB (card had 1 MiB in use before) | peak system RAM of the process 11.7 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.1s on GPU + 0.4s copy back; GPU memory pool 5.7 GiB
+NVIDIA RTX PRO 4000 Blackwell | base.msh | peak VRAM 8.1 GiB (card had 1 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.8s on GPU + 0.5s copy back; GPU memory pool 7.1 GiB
+NVIDIA RTX PRO 4000 Blackwell | lid.msh | peak VRAM 9.7 GiB (card had 1 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.1s on GPU + 0.4s copy back; GPU memory pool 5.3 GiB
+NVIDIA RTX PRO 4000 Blackwell | base.msh | peak VRAM 7.1 GiB (card had 1 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.8s on GPU + 0.5s copy back; GPU memory pool 7.1 GiB
+NVIDIA RTX PRO 4000 Blackwell | lid.msh | peak VRAM 13.9 GiB (card had 1 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.1s on GPU + 0.4s copy back; GPU memory pool 5.6 GiB
+NVIDIA RTX PRO 4000 Blackwell | base.msh | peak VRAM 7.1 GiB (card had 1 MiB in use before) | peak system RAM of the process 8.6 GiB
+# RTX 4070 Ti SUPER
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 9.5s on GPU + 0.7s copy back; GPU memory pool 7.2 GiB
+NVIDIA GeForce RTX 4070 Ti SUPER | lid.msh | peak VRAM 13.1 GiB (card had 667 MiB in use before) | peak system RAM of the process 11.5 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.0s on GPU + 0.5s copy back; GPU memory pool 5.8 GiB
+NVIDIA GeForce RTX 4070 Ti SUPER | base.msh | peak VRAM 7.1 GiB (card had 667 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.9s on GPU + 0.6s copy back; GPU memory pool 7.1 GiB
+NVIDIA GeForce RTX 4070 Ti SUPER | lid.msh | peak VRAM 11.0 GiB (card had 667 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.1s on GPU + 0.5s copy back; GPU memory pool 5.7 GiB
+NVIDIA GeForce RTX 4070 Ti SUPER | base.msh | peak VRAM 7.0 GiB (card had 667 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 2.8s on GPU + 0.6s copy back; GPU memory pool 7.1 GiB
+NVIDIA GeForce RTX 4070 Ti SUPER | lid.msh | peak VRAM 12.9 GiB (card had 667 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.1s on GPU + 0.5s copy back; GPU memory pool 5.7 GiB
+NVIDIA GeForce RTX 4070 Ti SUPER | base.msh | peak VRAM 7.0 GiB (card had 667 MiB in use before) | peak system RAM of the process 8.4 GiB
+# RTX 5060 Ti 16 GB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 13.3s on GPU + 0.6s copy back; GPU memory pool 7.2 GiB
+NVIDIA GeForce RTX 5060 Ti | lid.msh | peak VRAM 9.8 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.7 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.8s on GPU + 0.5s copy back; GPU memory pool 5.7 GiB
+NVIDIA GeForce RTX 5060 Ti | base.msh | peak VRAM 7.4 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 3.9s on GPU + 0.6s copy back; GPU memory pool 7.1 GiB
+NVIDIA GeForce RTX 5060 Ti | lid.msh | peak VRAM 13.5 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.8s on GPU + 0.5s copy back; GPU memory pool 5.7 GiB
+NVIDIA GeForce RTX 5060 Ti | base.msh | peak VRAM 7.0 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.6 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 3.8s on GPU + 0.6s copy back; GPU memory pool 7.2 GiB
+NVIDIA GeForce RTX 5060 Ti | lid.msh | peak VRAM 9.8 GiB (card had 2 MiB in use before) | peak system RAM of the process 11.4 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.8s on GPU + 0.5s copy back; GPU memory pool 5.6 GiB
+NVIDIA GeForce RTX 5060 Ti | base.msh | peak VRAM 7.4 GiB (card had 2 MiB in use before) | peak system RAM of the process 8.6 GiB
+# A40
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 14.2s on GPU + 1.4s copy back; GPU memory pool 6.8 GiB
+NVIDIA A40 | lid.msh | peak VRAM 11.9 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.5 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 3.8s on GPU + 1.0s copy back; GPU memory pool 5.9 GiB
+NVIDIA A40 | base.msh | peak VRAM 7.1 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 5.1s on GPU + 1.6s copy back; GPU memory pool 7.4 GiB
+NVIDIA A40 | lid.msh | peak VRAM 9.9 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 4.2s on GPU + 1.0s copy back; GPU memory pool 5.7 GiB
+NVIDIA A40 | base.msh | peak VRAM 7.1 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.4 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 5.2s on GPU + 1.3s copy back; GPU memory pool 6.8 GiB
+NVIDIA A40 | lid.msh | peak VRAM 12.5 GiB (card had 0 MiB in use before) | peak system RAM of the process 11.2 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 3.7s on GPU + 1.0s copy back; GPU memory pool 5.3 GiB
+NVIDIA A40 | base.msh | peak VRAM 7.0 GiB (card had 0 MiB in use before) | peak system RAM of the process 8.4 GiB
+# RTX 3080 20 GB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 20.9s on GPU + 19.0s copy back; GPU memory pool 7.9 GiB
+NVIDIA GeForce RTX 3080 | lid.msh | peak VRAM 11.6 GiB (card had 10 MiB in use before) | peak system RAM of the process 11.6 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 3.6s on GPU + 3.0s copy back; GPU memory pool 5.7 GiB
+NVIDIA GeForce RTX 3080 | base.msh | peak VRAM 7.5 GiB (card had 10 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 5.3s on GPU + 24.3s copy back; GPU memory pool 7.4 GiB
+NVIDIA GeForce RTX 3080 | lid.msh | peak VRAM 11.0 GiB (card had 10 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 3.6s on GPU + 2.1s copy back; GPU memory pool 5.3 GiB
+NVIDIA GeForce RTX 3080 | base.msh | peak VRAM 7.1 GiB (card had 10 MiB in use before) | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 5.1s on GPU + 24.1s copy back; GPU memory pool 7.1 GiB
+NVIDIA GeForce RTX 3080 | lid.msh | peak VRAM 11.0 GiB (card had 10 MiB in use before) | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 3.5s on GPU + 2.5s copy back; GPU memory pool 5.8 GiB
+NVIDIA GeForce RTX 3080 | base.msh | peak VRAM 6.9 GiB (card had 10 MiB in use before) | peak system RAM of the process 8.5 GiB
+# GB10
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 11.8s on GPU + 0.2s copy back; GPU memory pool 7.2 GiB
+NVIDIA GB10 | lid.msh | peak VRAM n/a from nvidia-smi (unified memory); CuPy pool at end 4.3 GiB | peak system RAM of the process 11.6 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 5.7s on GPU + 0.2s copy back; GPU memory pool 5.7 GiB
+NVIDIA GB10 | base.msh | peak VRAM n/a from nvidia-smi (unified memory); CuPy pool at end 3.5 GiB | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 8.0s on GPU + 0.8s copy back; GPU memory pool 6.8 GiB
+NVIDIA GB10 | lid.msh | peak VRAM n/a from nvidia-smi (unified memory); CuPy pool at end 3.9 GiB | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 5.8s on GPU + 0.2s copy back; GPU memory pool 5.7 GiB
+NVIDIA GB10 | base.msh | peak VRAM n/a from nvidia-smi (unified memory); CuPy pool at end 3.5 GiB | peak system RAM of the process 8.5 GiB
+GPU assembly: 712564 tets, 3351420 dofs, nnz 263530746; 7.6s on GPU + 0.7s copy back; GPU memory pool 6.8 GiB
+NVIDIA GB10 | lid.msh | peak VRAM n/a from nvidia-smi (unified memory); CuPy pool at end 3.9 GiB | peak system RAM of the process 11.3 GiB
+GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 5.9s on GPU + 0.2s copy back; GPU memory pool 5.7 GiB
+NVIDIA GB10 | base.msh | peak VRAM n/a from nvidia-smi (unified memory); CuPy pool at end 3.5 GiB | peak system RAM of the process 8.5 GiB
+```
 
 ### Apple M4 (MLX)
 

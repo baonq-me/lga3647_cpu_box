@@ -14,5 +14,5 @@ Result data. Every number in the README and the documents traces to a file here.
 | `fea_results_before_after.json` | solid-plastic results of the earlier layout, before and after reinforcement |
 | `upright_lid_solid.json` | solid-plastic results of the current upright lid (100 N on top, upside down with 12 CPUs), before and after reinforcement |
 | `lab_machine_memory_bandwidth_intel_pcm.csv` | Intel PCM memory-bandwidth recording during CPU assembly |
-| `solver_benchmark.json` | solver benchmark: assembly time, peak GPU memory and peak system RAM per machine (the README table and chart) |
+| `solver_benchmark.json` | solver benchmark: assembly time, peak GPU memory, peak system RAM, rental price ($/h) and copy-back time per machine (the README tables and charts) |
 | `solver_logs/` | solver logs ([README](solver_logs/README.md)) |
