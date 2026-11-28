@@ -10,7 +10,7 @@ D = json.load(open(os.path.join(ROOT, "docs", "data", "label_points_benchmark.js
 BLUE, ORANGE, TEXT, TEXT2, GRID, SURFACE = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6", "#ffffff"
 rows = sorted(D["rows"], key=lambda r: -r["label_points_s"]["median"])          # fastest at the top
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10.5, "axes.edgecolor": GRID, "text.color": TEXT})
-fig, ax = plt.subplots(figsize=(10.5, 3.6), dpi=150); fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
+fig, ax = plt.subplots(figsize=(10.5, 1.0 * len(D["rows"]) + 1.0), dpi=150); fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
 top = max(r["label_points_s"]["range"][1] for r in rows)
 for i, r in enumerate(rows):
     d, l = r["draw_layers_s"]["median"], r["look_up_points_s"]["median"]; tot = r["label_points_s"]
@@ -28,5 +28,5 @@ ax.legend(handles=[Patch(color=BLUE, label="draw the 392 layers (PIL + SciPy)"),
 fig.suptitle("Label points from the G-code: one CPU core per machine (shorter is faster)", x=0.01, ha="left", y=0.99, fontsize=12.5, fontweight="bold", color=TEXT)
 fig.text(0.01, 0.01, "Bars: median of the rounds used; same script, Python 3.12 and packages everywhere; same labels on every machine. Data: docs/data/label_points_benchmark.json",
          fontsize=8.3, color=TEXT2, ha="left", va="bottom")
-fig.subplots_adjust(left=0.25, right=0.99, top=0.78, bottom=0.17)
+H = fig.get_figheight(); fig.subplots_adjust(left=0.25, right=0.99, top=1 - 0.8 / H, bottom=0.6 / H)   # fixed margins in inches
 out = os.path.join(ROOT, "docs", "images", "label_points_benchmark.png"); fig.savefig(out, facecolor=SURFACE); print(out)
