@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Safety Factor 15 Plan</title><style>
-:root{--mac:#7a5bc7;--sup:#c0389a;--bg:#fbfaf7;--fg:#1f2328;--muted:#c9c6bd;--card:#fff;--line:#e4e1d8;--acc:#257de0;--acc2:#f47230;--ok:#3f8f5a;--bad:#c0503a;--soft:#6b6f76;--gpu:#257de0;--cpu:#d49a3a;--setup:#9aa0a8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--setup:#6c7178;--sup:#e06ac0;--mac:#9a80e0}}
-:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--setup:#6c7178;--sup:#e06ac0;--mac:#9a80e0}
+:root{--dev:#b9a6e8;--mac:#7a5bc7;--sup:#c0389a;--bg:#fbfaf7;--fg:#1f2328;--muted:#c9c6bd;--card:#fff;--line:#e4e1d8;--acc:#257de0;--acc2:#f47230;--ok:#3f8f5a;--bad:#c0503a;--soft:#6b6f76;--gpu:#257de0;--cpu:#d49a3a;--setup:#9aa0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--setup:#6c7178;--sup:#e06ac0;--mac:#9a80e0;--dev:#5e4c8f}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--setup:#6c7178;--sup:#e06ac0;--mac:#9a80e0;--dev:#5e4c8f}
 body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px 16px}
 main{max-width:1040px;margin:auto} h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:30px 0 8px} .sub{color:var(--soft)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
@@ -18,7 +18,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 .legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
 .gantt{min-width:720px} .grow{display:flex;align-items:center;margin:6px 0} .glab{width:160px;flex:none;font-size:13px;font-weight:600} .glab small{display:block;font-weight:400;color:var(--soft)}
 .gtrack{position:relative;flex:1;height:28px;background:color-mix(in srgb,var(--muted) 25%,transparent);border-radius:5px}
-.seg{position:absolute;top:3px;height:22px;border-radius:4px;color:#fff;font-size:11px;line-height:22px;padding:0 4px;overflow:hidden;white-space:nowrap;box-sizing:border-box;border-right:1px solid var(--card)} .seg.gpu{background:var(--gpu)} .seg.cpu{background:var(--cpu)} .seg.setup{background:var(--setup)} .seg.mac{background:var(--mac)}
+.seg{position:absolute;top:3px;height:22px;border-radius:4px;color:#fff;font-size:11px;line-height:22px;padding:0 4px;overflow:hidden;white-space:nowrap;box-sizing:border-box;border-right:1px solid var(--card)} .seg.gpu{background:var(--gpu)} .seg.cpu{background:var(--cpu)} .seg.setup{background:var(--setup)} .seg.mac{background:var(--mac)} .seg.dev{background:var(--dev);color:var(--fg)}
 .ticks{position:relative;height:18px;margin-left:160px;font-size:11px;color:var(--soft)} .ticks span{position:absolute;transform:translateX(-50%)}
 .tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px} .thead{font-size:14.5px} .thead b{margin-right:4px}
@@ -30,7 +30,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 .sum{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center} .sum .big{font-size:30px;font-weight:700;text-align:right} .sum .muted{color:var(--soft)} .sum small{color:var(--soft)}
 </style></head><body><main>
 <h1>Thinner again: safety factor about 15×</h1>
-<p class="sub">Plan, 2026-11-28 (updated: pass rules confirmed, own machines only including the Mac, no lid tests). Goal: less filament. The printed base may drop from a carrying safety factor of 51.6× to about 15×. Same method as the last comparison: three variants, built, sliced, load-tested as printed on two meshes, the lightest one that passes wins.</p>
+<p class="sub">Plan, 2026-11-28 (updated: pass rules confirmed, own machines only including the Mac's GPU, no lid tests). Goal: less filament. The printed base may drop from a carrying safety factor of 51.6× to about 15×. Same method as the last comparison: three variants, built, sliced, load-tested as printed on two meshes, the lightest one that passes wins.</p>
 
 <h2>1. Where the box stands now</h2>
 <div class="tiles">
@@ -97,21 +97,24 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <div class="tile"><small>RTX 4090</small><b>16 runs</b><small>14 finer + 2 standard, then LC1 / LC2 · ≈ 95 min</small></div>
 <div class="tile"><small>Tesla T4</small><b>5 runs</b><small>1 finer + 4 standard · ≈ 96 min</small></div>
 <div class="tile"><small>RTX A3000 × 2</small><b>3 + 3 runs</b><small>standard · ≈ 75 min each</small></div>
-<div class="tile" style="border-color:var(--mac)"><small>Mac, Apple M4 (new)</small><b>3 runs</b><small>standard, CPU solver · ≈ 84 min (estimate)</small></div>
+<div class="tile" style="border-color:var(--mac)"><small>Mac, Apple M4 GPU (new)</small><b>3 runs</b><small>standard · ≈ 15 min each (estimate) after a 40-min port and check</small></div>
 </div>
 <div class="card scroll"><div class="gantt">
 <div class="ticks"><span style="left:0%">0</span><span style="left:21.4%">30 min</span><span style="left:42.9%">60</span><span style="left:64.3%">90</span><span style="left:85.7%">120</span><span style="left:100%">140</span></div>
-<div class="grow"><div class="glab">Mac (Apple M4)<small>prep, then 3 standard on CPU</small></div><div class="gtrack"><span class="seg cpu" style="left:0.0%;width:12.9%">prep</span><span class="seg mac" style="left:12.9%;width:60.0%">3 standard (CPU)</span><span class="seg cpu" style="left:88.6%;width:8.6%">publish</span></div></div><div class="grow"><div class="glab">RTX 4090<small>finer meshes</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:67.9%">14 finer + 2 standard</span><span class="seg gpu" style="left:82.1%;width:5.7%">LC1/2</span></div></div><div class="grow"><div class="glab">Tesla T4<small>1 finer + 4 standard</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:68.6%">1 finer + 4 standard</span></div></div><div class="grow"><div class="glab">RTX A3000 #1<small>standard</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:53.6%">3 standard</span></div></div><div class="grow"><div class="glab">RTX A3000 #2<small>standard</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:53.6%">3 standard</span></div></div>
-</div><p class="legend sub"><span style="background:var(--cpu)"></span>Mac prep / publish<span style="background:var(--mac)"></span>Mac solves (CPU)<span style="background:var(--setup)"></span>upload<span style="background:var(--gpu)"></span>GPU solves · <b>About 2 h 15 min</b> from start to published result (was 2 h 20 min without the Mac).</p></div>
+<div class="grow"><div class="glab">Mac (Apple M4)<small>prep, GPU solver, 3 standard</small></div><div class="gtrack"><span class="seg cpu" style="left:0.0%;width:12.9%">prep</span><span class="seg dev" style="left:12.9%;width:28.6%">port + check</span><span class="seg mac" style="left:41.4%;width:32.1%">3 standard (M4 GPU)</span><span class="seg cpu" style="left:88.6%;width:8.6%">publish</span></div></div><div class="grow"><div class="glab">RTX 4090<small>finer meshes</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:67.9%">14 finer + 2 standard</span><span class="seg gpu" style="left:82.1%;width:5.7%">LC1/2</span></div></div><div class="grow"><div class="glab">Tesla T4<small>1 finer + 4 standard</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:68.6%">1 finer + 4 standard</span></div></div><div class="grow"><div class="glab">RTX A3000 #1<small>standard</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:53.6%">3 standard</span></div></div><div class="grow"><div class="glab">RTX A3000 #2<small>standard</small></div><div class="gtrack"><span class="seg setup" style="left:12.9%;width:1.4%"></span><span class="seg gpu" style="left:14.3%;width:53.6%">3 standard</span></div></div>
+</div><p class="legend sub"><span style="background:var(--cpu)"></span>Mac prep / publish<span style="background:var(--dev)"></span>Mac GPU solver: port + check<span style="background:var(--mac)"></span>Mac GPU solves<span style="background:var(--setup)"></span>upload<span style="background:var(--gpu)"></span>GPU solves · <b>About 2 h 15 min</b> from start to published result (about the same as without the Mac: the port eats most of the gain; later studies get the Mac GPU for free).</p></div>
 <div class="grid2">
-<div class="card"><b>How the Mac solves</b>
-<ul><li>Same solver script, no GPU: material assembled with NumPy, solved with algebraic multigrid + CG (pyamg), as in the second-solver check of 2026-11-27</li>
-<li>Standard meshes only (about 0.5 million elements); the finer meshes may not fit in 24 GB</li>
-<li>Starts after it has built, sliced and meshed all variants</li></ul></div>
-<div class="card"><b>Guard rails</b>
-<ul><li>First Mac run is timed: if it takes more than 40 min or uses more than 20 GB, its other two runs go to the T4 and the A3000s</li>
-<li>True residual below 1e-8, like every GPU run</li>
-<li>Times: GPUs from the runs of 2026-11-27/28; the Mac's 28 min per run is an estimate</li></ul></div></div>
+<div class="card"><b>How the Mac's GPU solves</b>
+<div class="flow" style="margin-top:8px">
+<div class="step"><b>CPU, float64</b>G-code material + stiffness matrix (NumPy, as now)</div><span class="arrow">→</span>
+<div class="step" style="border-color:var(--mac)"><b>M4 GPU, float32</b>Jacobi-CG with MLX (Metal has no float64)</div><span class="arrow">⇄</span>
+<div class="step"><b>CPU, float64</b>true residual, correction: repeat until ≤ 1e-8</div></div>
+<ul><li>New: <code>ASM=cpu SOLVER=mlx</code> in <code>fea_solve.py</code> (mixed-precision iterative refinement); the CUDA path is untouched</li>
+<li>Standard meshes only (about 0.5 million elements, fits in 24 GB unified memory)</li></ul></div>
+<div class="card"><b>Check before it counts</b>
+<ul><li>One case of today's box, solved on the M4 GPU, against the same case from the RTX 4090: peak stress, deflection and safety factor within 0.5%, true float64 residual ≤ 2e-8</li>
+<li>Fails or stalls (float32 cannot reach 1e-8 for a stiff mesh) → the Mac solves on its CPU instead (multigrid, about 28 min per run)</li>
+<li>First real run timed; if slower than 30 min, its other runs go to the T4 and the A3000s</li></ul></div></div>
 
 <h2>7. Risks</h2>
 <div class="card"><ul>
@@ -119,6 +122,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <li><b>Holes in the print:</b> 1.2 mm walls are about three lines; the end wall keeps 1.0 mm behind the relief recess (two lines). The G-code check runs before any solve.</li>
 <li><b>Tip-over:</b> the footprint narrows from 66.4 to 64.0 / 62.8 mm; the tip-over angle (today 39.7°) is recomputed.</li>
 <li><b>Lid:</b> not load-tested by rule; in B3 its walls go from 2.4 to 1.2 mm with only the generator's geometry checks (fit, detents, removal) behind them.</li>
+<li><b>Mac GPU:</b> float32 only; the mixed-precision solver is new code and counts only after its check against the RTX 4090.</li>
 <li><b>Mesher:</b> gmsh on STLs can fail or make flat tetrahedra; retry with another <code>SUBDIV</code> as before.</li></ul></div>
 
 <h2>8. Recommendation</h2>
