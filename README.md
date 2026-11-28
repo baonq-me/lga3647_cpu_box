@@ -88,7 +88,14 @@
 | Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 5 h 3 m | 167 g | 392 |
 | Bambu Lab X2D, Bambu Studio 2.9.1 | Lid | 2 h 6 m | 86 g | 300 |
 
-- [`models/lga3647_cpu_box.3mf`](models/lga3647_cpu_box.3mf): X2D project with the base, the settings of the load test. Details: [docs/printing.md](docs/printing.md).
+- Material: PETG (Generic PETG preset), 0.4 mm nozzle.
+- Layer height: 0.20 mm.
+- Walls: 4 loops; top / bottom shells: 5 / 5 layers.
+- Infill: 15% gyroid.
+- Temperatures: nozzle 255 °C, bed 70 °C, textured PEI plate.
+- Maximum volumetric speed: 12 mm³/s.
+- Supports: off; brim: off.
+- Orientation: base upright, bottom on the bed; lid upside down, top face on the bed (as exported).
 
 ## Repository layout
 
