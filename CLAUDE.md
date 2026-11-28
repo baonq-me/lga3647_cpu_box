@@ -68,6 +68,9 @@ outside the repository, never in it.
   in scikit-fem's degree-of-freedom numbering.
 - `src/cpu_assembly.py`: multi-process scikit-fem assembly, used for timing
   comparisons and as the CPU fallback.
+- `src/mlx_assembly.py`: the same assembly on an Apple GPU with MLX (float32,
+  sort-and-scatter merging since MLX has no sparse matrices); benchmark only,
+  `fea_solve.py` does not use it.
 - As-printed model: `src/gcode_regions.py` reads sliced G-code and labels any
   point as solid (with bead direction), infill zone or gap;
   `src/printed_material.py` turns that into a 6×6 stiffness;

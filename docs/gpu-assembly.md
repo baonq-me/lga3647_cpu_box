@@ -35,6 +35,7 @@ Kc = csp.coo_matrix((Ke.ravel(), (rows, cols)), shape=(N, N)).tocsr()
 | scikit-fem, 40 processes on 2 × Xeon Gold 6230 | 351 s | 324 s | – | not measured |
 | scikit-fem, 24 processes on Threadripper PRO 5965WX | 243 s | 161 s | – | 31 / 19 GiB |
 | scikit-fem, 56 processes on a 64-core Arm Neoverse-N1 machine | 134 s | 99 s | – | 44 GB (whole run) |
+| MLX on Apple M4 (10-core GPU, 24 GB unified memory), float32 | 25.4–26.2 s | 16.0–16.5 s | 23.5 / 19.7 GiB | 12.6–19.8 / 14.5 GiB |
 | CuPy on one RTX A3000 (12 GB laptop GPU) | 9.4 s | 6.4 s | 10.2 / 7.3 GiB | 11.2 / 8.4 GiB |
 | CuPy on one Tesla T4 | 8.8 s | 6.1 s | 13.8 / 6.9 GiB | 11.3 / 8.5 GiB |
 | CuPy on RTX 3090 | 3.8 s | 2.6–2.7 s | 9.7–11.1 / 6.8–7.1 GiB | 11.3–11.6 / 8.5 GiB |
@@ -118,6 +119,33 @@ NVIDIA GeForce RTX 3090 | lid.msh | peak VRAM 9.7 GiB (card had 9 MiB in use bef
 GPU assembly: 520697 tets, 2652351 dofs, nnz 199503261; 2.7s on GPU + 0.4s copy back; GPU memory pool 5.7 GiB
 NVIDIA GeForce RTX 3090 | base.msh | peak VRAM 6.8 GiB (card had 9 MiB in use before) | peak system RAM of the process 8.5 GiB
 ```
+
+
+### Apple M4 (MLX)
+
+Apple GPUs have no CUDA, so [`src/mlx_assembly.py`](../src/mlx_assembly.py) does the same assembly with MLX on Metal. Measured 2026-11-28 on a Mac mini with an Apple M4 (10-core GPU, 24 GB unified memory), macOS 26.7, MLX 0.32.5, Python 3.12; three runs per mesh.
+
+- **float32:** Metal has no float64, so the matrix is computed in single precision. On a 38,894-element lid mesh it agrees with scikit-fem's float64 matrix to 2.6e-6 relative (largest entry), against 1e-15 for the CuPy assembly. The non-zero counts of the lid and base matrices are the same as on the CUDA cards.
+- **Merging without sparse matrices:** MLX has no sparse format. Each batch's coordinate triplets are sorted by row × N + column (64-bit key) and equal entries are summed with a scatter-add (32-bit row and column, because MLX's GPU scatter does not take 64-bit integers); similar-sized pieces are merged pairwise, as in the CuPy version. The final merges of about 264 million entries dominate the time and the memory.
+- **Memory:** "peak GPU memory" is MLX's peak allocation; "peak system RAM" is the resident memory of the process. On Apple silicon both come from the same 24 GB, so they overlap and are not added. The lid run comes within 0.5 GiB of the machine's memory; about 0.4–0.5 GB of swap was in use during the runs, and turning off MLX's buffer cache did not change the time (25.3 s).
+- Compared with the CuPy cards the M4 is about 12 times slower than an RTX 4090 on the lid (25.8 s against 2.2 s) and about 5 times faster than 56 Arm cores with scikit-fem.
+
+```
+Apple GPU assembly (MLX, float32): 712564 tets, 3351420 dofs, nnz 263530746; 25.6s on GPU + 0.4s to SciPy; peak GPU memory 23.5 GiB
+Apple M4 | lid.msh | peak system RAM of the process 12.6 GiB | MLX 0.32.5
+Apple GPU assembly (MLX, float32): 520697 tets, 2652351 dofs, nnz 199503261; 16.0s on GPU + 0.2s to SciPy; peak GPU memory 19.7 GiB
+Apple M4 | base.msh | peak system RAM of the process 14.5 GiB | MLX 0.32.5
+Apple GPU assembly (MLX, float32): 712564 tets, 3351420 dofs, nnz 263530746; 26.2s on GPU + 0.3s to SciPy; peak GPU memory 23.5 GiB
+Apple M4 | lid.msh | peak system RAM of the process 19.8 GiB | MLX 0.32.5
+Apple GPU assembly (MLX, float32): 520697 tets, 2652351 dofs, nnz 199503261; 16.5s on GPU + 0.2s to SciPy; peak GPU memory 19.7 GiB
+Apple M4 | base.msh | peak system RAM of the process 14.5 GiB | MLX 0.32.5
+Apple GPU assembly (MLX, float32): 712564 tets, 3351420 dofs, nnz 263530746; 25.4s on GPU + 0.3s to SciPy; peak GPU memory 23.5 GiB
+Apple M4 | lid.msh | peak system RAM of the process 19.8 GiB | MLX 0.32.5
+Apple GPU assembly (MLX, float32): 520697 tets, 2652351 dofs, nnz 199503261; 16.2s on GPU + 0.2s to SciPy; peak GPU memory 19.7 GiB
+Apple M4 | base.msh | peak system RAM of the process 14.5 GiB | MLX 0.32.5
+```
+
+MLX assembly is used for this benchmark only; `fea_solve.py` does not call it.
 
 With assembly on the GPU, one load case takes 129–262 s when two run at once on the card, and all 12 cases took 1081 s.
 
