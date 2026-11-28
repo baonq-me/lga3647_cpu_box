@@ -92,13 +92,13 @@
 - Stiffness-matrix assembly of the same two meshes on each machine; CuPy on NVIDIA cards, MLX on the Apple M4, scikit-fem on CPUs.
 - The Apple M4 computes in float32 (Metal has no float64); its memory columns share one 24 GB unified memory.
 - The GB10 and GB300 are Arm machines; the GB10's GPU shares 128 GB with its CPU, so nvidia-smi reports no GPU memory use (the column shows CuPy's pool).
-- 13 GPUs were added on 2026-11-28 in rented a cloud provider containers; on all of them the mesh files, element counts and non-zero counts match the other rows.
+- 13 GPUs were added on 2026-11-28 in rented cloud containers; on all of them the mesh files, element counts and non-zero counts match the other rows.
 - How each row was measured, raw output, first-run and copy-back times: [docs/gpu-assembly.md](docs/gpu-assembly.md).
 - Chart data: [`docs/data/solver_benchmark.json`](docs/data/solver_benchmark.json), drawn by `src/solver_benchmark_chart.py`.
 
 ![Lid-matrix assemblies per dollar of GPU rental](docs/images/price_performance.png)
 
-- $/h: what the rented a cloud provider container cost on 2026-11-28; "list" = measured on an own machine, priced at the cheapest verified a cloud provider offer of that GPU the same day. The RTX 5090 price is that of the first of its two containers.
+- $/h: what the rented cloud container cost on 2026-11-28; "list" = measured on an own machine, priced at the cheapest verified rental offer of that GPU the same day. The RTX 5090 price is that of the first of its two containers.
 - Lid assemblies per $1 = 3600 / (middle of the lid time range × $/h); the assembly step only, without boot, setup or copy-back.
 - Highest: RTX 5060 Ti 16 GB (8,991), RTX 5080 (8,687), RTX 3080 20 GB (7,867). Fastest: GB300 (lid 0.9 s, 427 per $1), RTX PRO 6000 (1.2 s, 2,137 per $1).
 - Chart: `src/price_performance_chart.py`.

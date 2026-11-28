@@ -1,5 +1,5 @@
 {
-    "what": "Stiffness-matrix assembly time of the same two meshes on each machine (lid: 712,564 quadratic tetrahedra, 3.4 million unknowns; base: 520,697, 2.7 million). Ranges are over repeated runs; first runs that compiled GPU kernels are left out. Price: usd_h is what the rented container cost per hour on a cloud provider (price_kind 'paid'), or for machines measured on own hardware the cheapest verified a cloud provider offer of the same GPU on 2026-11-28 ('list'); lid assemblies per $1 = 3600 / (lid time × usd_h), assembly only, no boot or setup.",
+    "what": "Stiffness-matrix assembly time of the same two meshes on each machine (lid: 712,564 quadratic tetrahedra, 3.4 million unknowns; base: 520,697, 2.7 million). Ranges are over repeated runs; first runs that compiled GPU kernels are left out. Price: usd_h is what the rented container cost per hour (price_kind 'paid'), or for machines measured on own hardware the cheapest verified rental offer of the same GPU on 2026-11-28 ('list'); lid assemblies per $1 = 3600 / (lid time × usd_h), assembly only, no boot or setup.",
     "source": "docs/gpu-assembly.md (how each row was measured, raw output)",
     "rows": [
         {

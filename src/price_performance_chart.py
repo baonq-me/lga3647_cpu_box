@@ -1,7 +1,7 @@
 """Price/performance of the solver benchmark: lid-matrix assemblies per US dollar of GPU rental, from docs/data/solver_benchmark.json
 -> docs/images/price_performance.png.   usage: price_performance_chart.py
-Lid assemblies per $1 = 3600 / (middle of the measured lid time range in s × price in $/h).  Price: what the rented a cloud provider container
-cost per hour ('paid'), or, for GPUs measured on own machines, the cheapest verified a cloud provider offer of the same GPU on 2026-11-28 ('list',
+Lid assemblies per $1 = 3600 / (middle of the measured lid time range in s × price in $/h).  Price: what the rented cloud container
+cost per hour ('paid'), or, for GPUs measured on own machines, the cheapest verified rental offer of the same GPU on 2026-11-28 ('list',
 hatched).  Assembly step only: boot, setup and copy-back are not counted."""
 import os, json
 import matplotlib; matplotlib.use("Agg")
@@ -28,7 +28,7 @@ ax.grid(axis="x", color=GRID, lw=0.8, zorder=0); ax.tick_params(axis="both", len
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.set_xlabel("Lid-matrix assemblies per $1 of GPU rental (longer is better)", color=TEXT2)
 fig.suptitle("Price/performance: lid-matrix assemblies per dollar", x=0.01, ha="left", y=0.995, fontsize=12.5, fontweight="bold", color=TEXT)
-fig.text(0.01, 0.005, "Price: a cloud provider container paid on 2026-11-28; hatched = own machine, cheapest verified a cloud provider offer of that GPU that day. Assembly only. Data: docs/data/solver_benchmark.json",
+fig.text(0.01, 0.005, "Price: rented container paid on 2026-11-28; hatched = own machine, cheapest verified rental offer of that GPU that day. Assembly only. Data: docs/data/solver_benchmark.json",
          fontsize=8.2, color=TEXT2, ha="left", va="bottom")
 fig.tight_layout(rect=(0, 0.03, 1, 0.97))
 out = os.path.join(ROOT, "docs", "images", "price_performance.png"); fig.savefig(out, facecolor=SURFACE); print(out)

@@ -27,7 +27,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 
 <h1>Benchmark plan: seven rented GPUs</h1>
 <p class="card rec" style="margin-top:8px"><b>Run on 2026-11-28.</b> Executed with 13 GPUs in the end: the seven below (A100 as PCIe, the SXM offers being gone) plus A40, RTX PRO 4000, RTX 4080, RTX PRO 6000, H100 PCIe and GB300, added during the run. Results: <code>docs/gpu-assembly.md</code> and the README solver benchmark.</p>
-<p class="sub">Plan, 2026-11-28; option A chosen; runs start only on the instruction "execute the plan". Cards: A100, RTX 5080, RTX 5060 Ti 16 GB, RTX 4070 Ti SUPER 16 GB, RTX 3080 20 GB, GB10 and CMP 170HX. Widened from A100 and 170HX; the A30 is not offered on a cloud provider; the H100, A40 and RTX PRO 4000 were dropped. Goal: add rows to the solver benchmark, which times the stiffness-matrix assembly of the same lid and base meshes. The method is the one used for the RTX 3090 and RTX 5090 rows. When the runs are done: update <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the data and the chart, then commit and push.</p>
+<p class="sub">Plan, 2026-11-28; option A chosen; runs start only on the instruction "execute the plan". Cards: A100, RTX 5080, RTX 5060 Ti 16 GB, RTX 4070 Ti SUPER 16 GB, RTX 3080 20 GB, GB10 and CMP 170HX. Widened from A100 and 170HX; the A30 is not offered for rent; the H100, A40 and RTX PRO 4000 were dropped. Goal: add rows to the solver benchmark, which times the stiffness-matrix assembly of the same lid and base meshes. The method is the one used for the RTX 3090 and RTX 5090 rows. When the runs are done: update <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the data and the chart, then commit and push.</p>
 
 <h2>1. Where the benchmark stands</h2>
 <div class="card">
@@ -55,14 +55,14 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <li><b>A100</b>: GA100, data-centre, full FP64, 40 GB HBM2: what full FP64 and HBM bring.</li>
 <li><b>RTX 5080</b>: GB203, consumer Blackwell, 16 GB GDDR7: the step below the RTX 5090.</li>
 <li><b>RTX 5060 Ti 16 GB</b>: GB206, the smallest current Blackwell desktop card with 16 GB GDDR7 on PCIe x8: the low end of the generation.</li>
-<li><b>RTX 4070 Ti SUPER 16 GB</b>: AD103, Ada with 16 GB, between the RTX 3090 and RTX 4090 rows. Asked for as "RTX 4070 16 GB": the plain RTX 4070 has 12 GB and none with 16 GB is offered, so the 16 GB card of the 4070 family stands in (a cloud provider name "RTX 4070S Ti").</li>
+<li><b>RTX 4070 Ti SUPER 16 GB</b>: AD103, Ada with 16 GB, between the RTX 3090 and RTX 4090 rows. Asked for as "RTX 4070 16 GB": the plain RTX 4070 has 12 GB and none with 16 GB is offered, so the 16 GB card of the 4070 family stands in (listed for rent as "RTX 4070S Ti").</li>
 <li><b>RTX 3080 20 GB</b>: GA102 with 20 GB, a memory-modified card: Ampere one step below the RTX 3090 row.</li>
 <li><b>GB10</b>: Grace Blackwell desktop chip (DGX Spark class), 20 Arm cores and a Blackwell GPU sharing 128 GB LPDDR5X: comparable with the Apple M4 row (also unified memory), but CUDA and float64.</li>
-<li><b>CMP 170HX</b>: GA100 mining part, HBM2e, reduced FP64 and FMA throughput, narrow PCIe link: the A100's chip with the mining limits. a cloud provider lists it with 40–64 GB; the real amount is read from the rented card.</li>
+<li><b>CMP 170HX</b>: GA100 mining part, HBM2e, reduced FP64 and FMA throughput, narrow PCIe link: the A100's chip with the mining limits. the rental listings give 40–64 GB; the real amount is read from the rented card.</li>
 </ul>
 </div>
 
-<h2>2. What is on offer (a cloud provider snapshot)</h2>
+<h2>2. What is on offer (rental offers, snapshot)</h2>
 <div class="card">
 <p style="margin-top:0">Taken 2026-11-28 with the filters of the existing rental script: one GPU, CUDA ≥ 13, reliability ≥ 0.98, network ≥ 300/200 Mbit/s, ≥ 24 GB RAM, ≥ 40 GB disk, direct SSH port, offers in China left out. Prices are per hour and change by the minute.</p>
 <div class="scroll"><table>
@@ -76,7 +76,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <tr><td><b>CMP 170HX</b></td><td>40–64 GB</td><td class="num">$0.470</td><td>2.0 x16, 6.3 GB/s</td><td>144 GB</td><td class="num">$0.471, $0.510</td><td class="num">$0.215 (2.0 x4, 1.5 GB/s)</td></tr>
 </table></div>
 <ul class="sub" style="margin-bottom:0">
-<li><b>A30</b>: not among the GPU models a cloud provider lists today, on-demand or interruptible.</li>
+<li><b>A30</b>: not among the GPU models offered for rent today, on-demand or interruptible.</li>
 <li><b>GB10</b>: Arm64 host (aarch64). Every pinned package has an aarch64 wheel for Python 3.12: CuPy 14.2.0, NumPy, SciPy, manifold3d, shapely and matplotlib, while scikit-fem, meshio and trimesh are pure Python. The CUDA 13.0.1 image is multi-architecture.</li>
 <li><b>RTX 3080 20 GB</b>: only three offers exist, all below the script's reliability floor of 0.98. For this card the floor is 0.95, which admits the verified host at $0.202/h.</li>
 <li><b>Memory of every card</b>: the row reports what <code>nvidia-smi</code> shows on the rented card (name, total memory, driver), not the listing.</li>
@@ -98,7 +98,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <ul>
 <li><b>Meshes</b>: the same two files as every other row: lid 712,564 tetrahedra (nnz 263,530,746) and base 520,697 tetrahedra (nnz 199,503,261). A row only counts if its log shows these exact counts.</li>
 <li><b>Script</b>: <code>gpu_bench.py</code> (scratch, outside the repository) loads the mesh and calls <code>gpu_assembly.assemble</code>. It prints the assembly line, the peak VRAM from <code>nvidia-smi</code> and the peak system RAM of the process.</li>
-<li><b>Software</b>: CUDA 13.0.1 runtime image, Python 3.12, the pinned versions from <code>requirements.txt</code>, CuPy 14.2.0 (<code>cupy-cuda13x[ctk]</code>), and <code>src/</code> of the current commit. They are installed with uv, as for the RTX 3090 and 5090; this is proven and takes about 1 min. The image just published to Docker Hub has the same versions, but a cloud provider's SSH launch mode replaces its entrypoint, so it stays for the load-test queue.</li>
+<li><b>Software</b>: CUDA 13.0.1 runtime image, Python 3.12, the pinned versions from <code>requirements.txt</code>, CuPy 14.2.0 (<code>cupy-cuda13x[ctk]</code>), and <code>src/</code> of the current commit. They are installed with uv, as for the RTX 3090 and 5090; this is proven and takes about 1 min. The image just published to Docker Hub has the same versions, but the rental host's SSH launch mode replaces its entrypoint, so it stays for the load-test queue.</li>
 <li><b>Runs</b>: three rounds of lid and base per card. The first lid run compiles the CuPy kernels and is left out of the times; the memory columns include it.</li>
 <li><b>Reported</b>: the assembly time range, copy-back time (separately, as for the RTX 5090), peak GPU memory, peak system RAM, plus card name, total memory and driver from <code>nvidia-smi</code>.</li>
 </ul>
@@ -198,5 +198,5 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <div class="card rec">
 <p style="margin:0"><b>Option A (chosen)</b>: rent the A100 SXM4 first as a trial, then the RTX 5080, RTX 5060 Ti 16 GB, RTX 4070 Ti SUPER 16 GB, RTX 3080 20 GB, GB10 and CMP 170HX at once, each at the cheapest offer under its price cap. Run the same three rounds of lid and base on each, record each card's real memory from <code>nvidia-smi</code>, and destroy each instance when its card is done. Then publish the new rows in <code>README.md</code>, <code>docs/gpu-assembly.md</code>, the JSON and the chart, and commit and push. Expected total cost about $0.36, with a maximum budget of $3; about 50 min to the push. Starts on "execute the plan".</p>
 </div>
-<p class="sub">Prices from the a cloud provider offer list of 2026-11-28; all benchmark numbers in section 1 are from <code>docs/data/solver_benchmark.json</code>. No new number goes into the repository until it has been measured.</p>
+<p class="sub">Prices from the rental offer list of 2026-11-28; all benchmark numbers in section 1 are from <code>docs/data/solver_benchmark.json</code>. No new number goes into the repository until it has been measured.</p>
 </main></body></html>
