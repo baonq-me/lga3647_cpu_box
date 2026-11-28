@@ -10,7 +10,9 @@ case "$PY" in */*) PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")";; esac
 JOBS=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); cd "$1" || exit 1
 ST=state/$(basename "$JOBS" .txt)        # one state folder per job list, so that several lists (one per GPU) can share a work folder
 mkdir -p runs logs $ST/lock $ST/done $ST/failed
-for l in $ST/lock/*; do [ -e "$l" ] && [ ! -e "$ST/done/$(basename "$l")" ] && rmdir "$l"; done      # locks left by an interrupted run
+for l in $ST/lock/*; do [ -e "$l" ] && [ ! -e "$ST/done/$(basename "$l")" ] && rm -rf "$l"; done     # locks left by an interrupted run (files; directories in older work folders)
+# A job is claimed by creating its lock file with bash's noclobber (O_EXCL: only one process can create it).  Not with mkdir: the uutils
+# mkdir of Ubuntu 26.04 (0.10.0) can report success to two processes creating the same directory at once, which ran a job twice.
 run_job() {   # gpu, job number, line
   set -- $1 $2 $3; local gpu=$1 n=$2; shift 2; local label=$1 variant=$2 case=$3; shift 3
   local part=lid; [[ $case == *base* ]] && part=base
@@ -32,7 +34,7 @@ worker() {    # gpu, "wait" = only take a job while that GPU has 14 GB free
     if [ "$2" = wait ]; then
       free=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits -i $gpu 2>/dev/null); [ "${free:-0}" -lt 14000 ] && { sleep 20; continue; }
     fi
-    mkdir $ST/lock/$n 2>/dev/null || continue
+    ( set -C; : > $ST/lock/$n ) 2>/dev/null || continue
     if run_job $gpu $n "$line"; then touch $ST/done/$n; else touch $ST/failed/$n; fi
     echo "$(date +%H:%M:%S) gpu $gpu job $n ($line): $([ -e $ST/done/$n ] && echo done || echo FAILED)" >> logs/queue.txt
   done < "$JOBS"
