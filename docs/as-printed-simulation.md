@@ -1,8 +1,8 @@
 # Load test of the printed base, upright layout
 
-> **This is the base with 3.0 mm floor and walls** (2026-11-27). Since 2026-11-28 the floor is 2.0 mm and the walls are 1.8 mm; that base was load-tested as printed in the same way, as one of three thinner variants: [thinner-walls report](lga3647_cpu_box_thinner_walls_report.html), data in [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json). The data files read below are those of the 3.0 mm base.
+> **This is the base with 3.0 mm floor and walls** (2026-11-27). Since 2026-11-28 the floor is 2.0 mm and the walls are 1.8 mm; that base was load-tested as printed in the same way, as one of three thinner variants: [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), data in [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json). The data files read below are those of the 3.0 mm base.
 
-Simulated structural test of the base of the box with the CPUs standing upright (closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall). Every run uses a model of the part as the printer builds it: walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL. The lid was not tested, and no run uses solid plastic. Nothing has been printed or physically tested. Plan: [load-test-plan.md](load-test-plan.md).
+Simulated structural test of the base of the box with the CPUs standing upright (closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall). Every run uses a model of the part as the printer builds it: walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL. The lid was not tested, and no run uses solid plastic. Plan: [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html).
 
 ## Load cases
 
@@ -101,7 +101,7 @@ The across-layer stiffness is 0.89 of the along-bead value, the mean upright-to-
 
 ## Single-CPU removal (geometry)
 
-A straight lift is free of contact in every slot tested (first, middle, last; both orientations). The free tilt is 0.25° when seated and 1.00° half-way out. 16.07 mm of each CPU's side edges stand above the 60 mm side walls. An interactive 3D model of the box, in which a CPU can be taken out and put back, is in [`lga3647_cpu_box_interactive_3d.html`](lga3647_cpu_box_interactive_3d.html) (download and open in a browser).
+A straight lift is free of contact in every slot tested (first, middle, last; both orientations). The free tilt is 0.25° when seated and 1.00° half-way out. 16.07 mm of each CPU's side edges stand above the 60 mm side walls. An interactive 3D model of the box, in which a CPU can be taken out and put back, is in [`html/lga3647_cpu_box_interactive_3d.html`](html/lga3647_cpu_box_interactive_3d.html) (download and open in a browser).
 
 ![Removal sweep](images/removal_sweep.png)
 
@@ -138,8 +138,6 @@ Per-iteration times are from the performance test before the run ([`data/gpu_per
 - Other print settings, drops, heat and creep.
 - Bond quality between beads and layers comes from data sheets; the across-bead stiffness is an assumption. Print defects are not modelled.
 - Peak stresses at corners depend on the mesh; both meshes are given where a case was run twice. LC1 and LC2 were run on the standard mesh only.
-- No physical test.
-
 ## Reproduce
 
 ```sh

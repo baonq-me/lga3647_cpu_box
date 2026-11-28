@@ -112,7 +112,7 @@ legend = '<div class="legend"><span><i style="background:var(--s2)"></i>before r
 doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LGA-3647 12-CPU box: visual report</title><style>{css}</style></head><body><main>
 <h1>LGA-3647 12-CPU box: visual report</h1>
-<p class=mut>Reinforcement, PETG printability and strength, from simulation and slicer analysis. Nothing has been physically printed or load-tested.</p>
+<p class=mut>Reinforcement, PETG printability and strength, from simulation and slicer analysis.</p>
 <div class=card><b>The box prints in PETG without supports and carries {N} CPUs with a wide margin. The lid, its weakest part, is now stiffer and less stressed.</b><br>
 With 100 N stacked on the lid the safety factor rose from {sf5b:.1f}× to {sf5:.1f}× and the sag fell from {L5[0]['disp_max']:.2f} to {L5[2]['disp_max']:.2f} mm. From CPU weight alone the smallest safety factor is {sf_cpu:.0f}×.</div>
 <div class=tiles>
@@ -173,12 +173,12 @@ With 100 N stacked on the lid the safety factor rose from {sf5b:.1f}× to {sf5:.
 <p class=mut>Checked two ways: on a small mesh the GPU matrix equals the CPU matrix to rounding error (relative difference 1e-15), and two full load cases rerun on the same meshes reproduce the earlier stresses and deflections to six digits. The before/after numbers in this report come from a complete rerun with GPU assembly on freshly generated meshes; deflections match the first run to four digits and corner peak stresses within about 5%.</p>
 
 <h2>7. Limits of this check</h2>
-<ul><li><b>No physical test.</b> Fit, the lid's click detent and single-CPU removal are untested.</li>
+<ul>
 <li><b>Corner stresses are estimates</b> that depend on mesh size; the same 0.5–0.6 mm mesh was used before and after, so the comparison is like for like.</li>
 <li><b>Solid material assumed</b>; the real lid top and floor have 15% infill in the middle.</li>
 <li><b>Material numbers are from data sheets</b>, not from your filament. Drops, heat and creep were not simulated.</li>
 <li><b>ESD:</b> plain PETG is insulating; use ESD-safe PETG or an antistatic liner.</li></ul>
 <p class=mut>Method: linear-elastic finite elements, {F['LC1_base_on_table']['dofs'] / 1e6:.1f} million unknowns for the base and {F['LC5_lid_stack_100N']['dofs'] / 1e6:.1f} million for the lid, all 12 before/after runs assembled and solved on an RTX 4090; an earlier run of the same cases was cross-checked with a different solver on the lab machine. CPU data: Intel TMSDG 616776. Material data: Prusament and Ultimaker PETG data sheets.</p>
 </main></body></html>"""
-p = OUT + "lga3647_cpu_box_visual_report_reinforcement_petg_strength.html"
+p = OUT + "html" + os.sep + "lga3647_cpu_box_visual_report_reinforcement_petg_strength.html"
 open(p, "w").write(doc); print(p, round(os.path.getsize(p) / 1e6, 2), "MB", "scripts:", doc.count("<script"))

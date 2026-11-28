@@ -1,4 +1,4 @@
-"""Static HTML report of the thinner-wall comparison: docs/lga3647_cpu_box_thinner_walls_report.html.
+"""Static HTML report of the thinner-wall comparison: docs/html/lga3647_cpu_box_thinner_walls_report.html.
 Every number is read from docs/data/thinner_walls_comparison.json; images are embedded (JPEG), no JavaScript.
 usage: build_thinner_walls_report.py"""
 import os, io, json, base64, html
@@ -126,9 +126,8 @@ ul{{margin:6px 0;padding-left:20px}} code{{font-size:13px}}
 <h2>6. Notes and limits</h2>
 <div class="card"><ul>{''.join(f'<li>{e(n)}</li>' for n in D['notes'])}
 <li>Thinner walls leave smaller infill zones, so the measured infill density in them rises: {max(V['A++']['infill_zone_density']):.2f} for A++, {max(w['infill_zone_density']):.2f} for the final box, against {max(cur['infill_zone_density']):.2f} before. Above 0.39, the top of the infill table, its stiffness is extrapolated (A++ only). The stresses above are taken in solid plastic.</li>
-<li>The lid was not load-tested. Its inner corner gussets follow the side-wall thickness so the CPUs stay clear; {cur['filament']['lid_g'] - w['filament']['lid_g']:.1f} g of the saving is in the lid.</li>
-<li>Nothing has been printed or physically tested.</li></ul></div>
+<li>The lid was not load-tested. Its inner corner gussets follow the side-wall thickness so the CPUs stay clear; {cur['filament']['lid_g'] - w['filament']['lid_g']:.1f} g of the saving is in the lid.</li></ul></div>
 <p class="sub">Data: <code>docs/data/thinner_walls_comparison.json</code>; solver logs: <code>docs/data/solver_logs/thinner_walls/</code>; built by <code>src/build_thinner_walls_report.py</code>.</p>
 </main></body></html>"""
-out = os.path.join(DOCS, "lga3647_cpu_box_thinner_walls_report.html"); open(out, "w").write(page)
+out = os.path.join(DOCS, "html", "lga3647_cpu_box_thinner_walls_report.html"); open(out, "w").write(page)
 print(out, f"{os.path.getsize(out) / 1e6:.2f} MB")

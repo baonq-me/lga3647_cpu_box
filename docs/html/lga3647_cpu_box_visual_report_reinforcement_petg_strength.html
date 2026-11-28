@@ -15,7 +15,7 @@ img{max-width:100%;height:auto;display:block;border-radius:8px}figure{margin:10p
 table{border-collapse:collapse;width:100%;font-size:14px;background:var(--surface)}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{color:var(--t2);font-weight:600}.num{text-align:right;white-space:nowrap}td:first-child{min-width:160px}
 details{margin:10px 0}summary{cursor:pointer;color:var(--t2);font-size:14px}li{margin:.25em 0}</style></head><body><main>
 <h1>LGA-3647 12-CPU box: visual report</h1>
-<p class=mut>Reinforcement, PETG printability and strength, from simulation and slicer analysis. Nothing has been physically printed or load-tested.</p>
+<p class=mut>Reinforcement, PETG printability and strength, from simulation and slicer analysis.</p>
 <div class=card><b>The box prints in PETG without supports and carries 12 CPUs with a wide margin. The lid, its weakest part, is now stiffer and less stressed.</b><br>
 With 100 N stacked on the lid the safety factor rose from 5.9× to 8.0× and the sag fell from 0.56 to 0.33 mm. From CPU weight alone the smallest safety factor is 33×.</div>
 <div class=tiles>
@@ -76,7 +76,7 @@ With 100 N stacked on the lid the safety factor rose from 5.9× to 8.0× and the
 <p class=mut>Checked two ways: on a small mesh the GPU matrix equals the CPU matrix to rounding error (relative difference 1e-15), and two full load cases rerun on the same meshes reproduce the earlier stresses and deflections to six digits. The before/after numbers in this report come from a complete rerun with GPU assembly on freshly generated meshes; deflections match the first run to four digits and corner peak stresses within about 5%.</p>
 
 <h2>7. Limits of this check</h2>
-<ul><li><b>No physical test.</b> Fit, the lid's click detent and single-CPU removal are untested.</li>
+<ul>
 <li><b>Corner stresses are estimates</b> that depend on mesh size; the same 0.5–0.6 mm mesh was used before and after, so the comparison is like for like.</li>
 <li><b>Solid material assumed</b>; the real lid top and floor have 15% infill in the middle.</li>
 <li><b>Material numbers are from data sheets</b>, not from your filament. Drops, heat and creep were not simulated.</li>

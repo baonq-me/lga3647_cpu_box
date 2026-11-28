@@ -1,4 +1,4 @@
-"""Build docs/lga3647_cpu_box_interactive_3d.html: one self-contained HTML5 page with a 3D scene of the box in which
+"""Build docs/html/lga3647_cpu_box_interactive_3d.html: one self-contained HTML5 page with a 3D scene of the box in which
 CPUs can be taken out of their slots and put back by dragging.
 usage: build_interactive_3d.py THREE_DIR
 THREE_DIR holds three.min.js and OrbitControls.js of three.js r147 (MIT licence; https://unpkg.com/three@0.147.0/build/three.min.js and
@@ -196,5 +196,5 @@ requestAnimationFrame(frame);
 """
 html = (html.replace("__THREE__", three).replace("__ORBIT__", orbit).replace("__PARAMS__", json.dumps(P)).replace("__BASE__", soup(base)).replace("__LID__", soup(lid))
         .replace("__CPUCOL__", cpu_col).replace("__CPU__", soup(cpu_slot)).replace("__STILL__", still))
-out = os.path.join(ROOT, "docs", "lga3647_cpu_box_interactive_3d.html"); open(out, "w").write(html)
+out = os.path.join(ROOT, "docs", "html", "lga3647_cpu_box_interactive_3d.html"); open(out, "w").write(html)
 print(out, round(len(html) / 1e6, 2), "MB; triangles:", len(base.faces), len(lid.faces), len(cpu.faces))

@@ -7,7 +7,7 @@ Guidance for AI coding agents working in this repository.
 A 3D-printable storage box for 12 bare LGA-3647 CPUs: a Python generator that
 writes the STLs, a finite-element check of the shape in PETG (stiffness matrix
 assembled on the GPU), and the documents and pictures that record the results.
-Nothing here has been printed or load-tested.
+The box has been printed; the strength numbers come from simulation.
 
 The layout changed on 2026-11-27 from CPUs lying on a long edge to CPUs upright
 on a short edge. Geometry, models and renders are upright; the base was
@@ -16,7 +16,7 @@ floor and walls). On 2026-11-28 the floor became 2.0 mm and the side walls 1.8 m
 (end walls stay 3.0 mm: the last slot's relief recess goes into one), from
 three variants load-tested as printed
 (`docs/data/thinner_walls_comparison.json`, built into
-`docs/lga3647_cpu_box_thinner_walls_report.html` by
+`docs/html/lga3647_cpu_box_thinner_walls_report.html` by
 `src/build_thinner_walls_report.py`); `docs/as-printed-simulation.md` stays the
 record of the 3.0 mm base. The solid-plastic results in `docs/simulation.md`, `docs/images/stress/`
 and the visual HTML report are for the earlier layout; the upright lid was
@@ -25,15 +25,17 @@ simulated in solid plastic on 2026-11-28 (`docs/data/upright_lid_solid.json`,
 upright box only; the earlier layout is described in `docs/`.
 
 Layout: generator, simulation and figure scripts → `src/` (flat, scripts import
-their siblings) · STLs, slicer project, GLB → `models/` · documents, report,
-result data, images → `docs/`, one topic per file · `Dockerfile` (with
-`.dockerignore`): container for the as-printed GPU load test.
+their siblings) · STLs, slicer project, GLB → `models/` · markdown documents
+with figures → `docs/`, one topic per file · every HTML page (reports, plans,
+3D page) → `docs/html/` · result data → `docs/data/` · images →
+`docs/images/` · one file per day of changes → `changelog/YYYY-MM-DD.md` ·
+`Dockerfile` (with `.dockerignore`): container for the as-printed GPU load test.
 
 ## Commands
 
 ```sh
 python3 -m venv venv && venv/bin/pip install -r requirements.txt
-venv/bin/python src/make_lga3647_box.py                    # 14 checks + STLs in models/
+venv/bin/python src/make_lga3647_box.py                    # 15 checks + STLs in models/
 venv/bin/python src/make_lga3647_cpu.py                    # simplified CPU model, models/lga3647_cpu_model.stl
 venv/bin/pip install -r requirements-gpu.txt               # NVIDIA GPU, CUDA 13
 PY=venv/bin/python GPU=0 src/run_all_cases.sh work         # mesh + 12 load cases
@@ -41,7 +43,9 @@ venv/bin/python src/test_gpu_assembly.py work/final/lid.msh compare   # GPU vs C
 venv/bin/python src/stress_images.py work docs/images/stress
 venv/bin/python src/reinforcement_sections_figure.py
 venv/bin/python src/render_box.py                          # renders + GLB
-venv/bin/python src/build_visual_report.py                 # docs/*.html from docs/data and docs/images
+venv/bin/python src/build_visual_report.py                 # docs/html/ report from docs/data and docs/images
+venv/bin/python src/load_tests_chart.py                    # docs/images/load_tests.png (README load-test chart)
+venv/bin/python src/print_filament_chart.py                # docs/images/print_filament.png
 # as-printed study (docs/as-printed-simulation.md lists the full sequence)
 venv/bin/python src/slice_print_variants.py WORK/gcode     # macOS + Bambu Studio: G-code per print setting
 venv/bin/python src/printed_material.py                    # self-test of the direction-dependent stiffness
@@ -101,7 +105,7 @@ outside the repository, never in it.
 ## Rules that are easy to break
 
 - **The generator's checks are the acceptance test for geometry.** After any
-  change to a dimension or feature, run it; all 14 checks must pass and it
+  change to a dimension or feature, run it; all 15 checks must pass and it
   must exit 0. Do not loosen a check to make it pass.
 - **The mesh geometry is a second copy of the shape.** `fea_mesh.py` reads the
   generator's constants but builds its own solids. A new or changed feature
@@ -114,8 +118,6 @@ outside the repository, never in it.
   recording, or slicer output. After a new simulation run, update the JSON,
   the logs, the pictures, the tables and the HTML report in the same change.
 - **State facts only.** No claims of strength or quality beyond the numbers.
-  Keep the statement that nothing was printed or physically tested until
-  someone has done so.
 - **Compare like with like.** Before/after comparisons use the same mesh sizes
   (base 1.5 / 0.6 mm, lid 1.2 / 0.5 mm). Corner peak stresses move by about 5%
   between two meshes of the same shape; do not report smaller differences as
@@ -172,5 +174,10 @@ outside the repository, never in it.
   repository layout lists folders only; explanations go to `docs/`.
 - No host names, IP addresses, user names, machine paths or access tokens in
   files or commit messages. Hardware model names are fine.
+- `docs/` holds markdown files led by figures and tables (charts, pictures);
+  a text-only document does not belong there. HTML pages go in `docs/html/`.
+- Every change gets a bullet in `changelog/YYYY-MM-DD.md` for the day it is
+  made (create the file if it is the first change that day, and add its row
+  to `changelog/README.md`); name the commit hash once it exists.
 - Git: commit message describes the change only, no co-author or tool
-  attribution lines. Commit and push only when the owner asks.
+  attribution lines. Commit and push to `main` when a task is done.

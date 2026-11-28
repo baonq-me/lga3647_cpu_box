@@ -2,8 +2,6 @@
 
 3D-printable storage box for 12 bare LGA-3647 CPUs (Intel Xeon Scalable, non-fabric package): base and lid from a Python generator, checked by finite-element simulation in PETG.
 
-- Not printed or physically tested; strength numbers are from simulation, print numbers from slicer output.
-
 ![Box loaded with 12 CPUs](docs/images/renders/lga3647_cpu_box_01_front_right.png)
 
 ## The box
@@ -39,29 +37,28 @@
 - Lowest carrying safety factor: **51.6×** 1–2 mm from the peak (both meshes); 3.0 mm walls: 50.0×. The lowest peak value, 5.56×, sits at the sharp corner where a divider meets the top of the side wall and changes with the mesh.
 - Levering a CPU against a divider, limit force: 10.8 N (one rail segment 8.4 N); 3.0 mm walls: 10.1 N (8.1 N). A CPU weighs 1.1 N.
 - Tip-over of the loaded, closed box: 39.7° over a long edge.
-- Variant comparison, method, checks: [thinner-walls report](docs/lga3647_cpu_box_thinner_walls_report.html), [data](docs/data/thinner_walls_comparison.json). Load test with 3.0 mm walls: [docs/as-printed-simulation.md](docs/as-printed-simulation.md).
-- [Interactive 3D model](docs/lga3647_cpu_box_interactive_3d.html): take a CPU out and put it back with the mouse (download and open).
+- Variant comparison, method, checks: [thinner-walls report](docs/html/lga3647_cpu_box_thinner_walls_report.html), [data](docs/data/thinner_walls_comparison.json). Load test with 3.0 mm walls: [docs/as-printed-simulation.md](docs/as-printed-simulation.md).
+- [Interactive 3D model](docs/html/lga3647_cpu_box_interactive_3d.html): take a CPU out and put it back with the mouse (download and open).
 
-| Divider levered, 10 N | Base held by one end |
+![Safety factor and limit force of every load test](docs/images/load_tests.png)
+
+| On a table, 12 CPUs | Bridged at both short ends |
 |---|---|
-| ![Divider levered sideways](docs/images/stress_printed_thin_walls/LC7_base_divider_lever_10N.png) | ![Base held by one end](docs/images/stress_printed_thin_walls/LC3_base_held_one_end.png) |
+| ![LC1](docs/images/stress_printed_thin_walls/LC1_base_on_table.png) | ![LC2](docs/images/stress_printed_thin_walls/LC2_base_carried_by_ends.png) |
 
-## Lid (solid plastic)
-
-- Current upright lid, solid PETG (not as printed); before = without chamfer and gusset, 3.0 mm lid top; after = the lid in `models/`.
-
-| Load case | Peak stress, MPa (before → after) | Largest deflection, mm (before → after) | Safety factor (before → after) |
-|---|---|---|---|
-| Lid with 100 N spread on top | 2.913 → 1.952 | 0.341 → 0.219 | 8.9× → 12.8× |
-| Box upside-down, 12 CPUs on the lid | 0.370 → 0.261 | 0.044 → 0.031 | 37.7× → 52.1× |
-
-| Lid under 100 N, before: peak 2.91 MPa, sag 0.34 mm | After: peak 1.95 MPa, sag 0.22 mm |
+| Held by one short end | Standing on its end |
 |---|---|
-| ![Lid stress without reinforcement](docs/images/stress_lid_upright/LC5_before.png) | ![Lid stress with reinforcement](docs/images/stress_lid_upright/LC5_lid_stack_100N.png) |
+| ![LC3](docs/images/stress_printed_thin_walls/LC3_base_held_one_end.png) | ![LC4](docs/images/stress_printed_thin_walls/LC4_base_on_end_cpus_on_rails.png) |
 
-- Reinforced: lid ceiling corner (1.5 mm chamfer, gusset along the long sides, lid top 3.0 → 3.6 mm), plinth step (1 mm fillet), divider-to-side-wall joints (1.2 mm fillet). Data: [`docs/data/upright_lid_solid.json`](docs/data/upright_lid_solid.json); details: [docs/simulation.md](docs/simulation.md).
+| Lying on its long side | Divider levered, 10 N |
+|---|---|
+| ![LC4b](docs/images/stress_printed_thin_walls/LC4b_base_on_long_side.png) | ![LC7](docs/images/stress_printed_thin_walls/LC7_base_divider_lever_10N.png) |
 
-![Before and after cross-sections](docs/images/reinforcement_before_after_sections.png)
+| One rail segment, 10 N | |
+|---|---|
+| ![LC8](docs/images/stress_printed_thin_walls/LC8_base_rail_segment_10N.png) | |
+
+- Chart data: [`docs/data/thinner_walls_comparison.json`](docs/data/thinner_walls_comparison.json), drawn by `src/load_tests_chart.py`.
 
 ## Solver benchmark
 
@@ -99,10 +96,12 @@
 |---|---|
 | [`models/`](models/README.md) | current box: base and lid STLs, X2D project, GLB, CPU model |
 | [`src/`](src/README.md) | generator, meshing, solver, GPU assembly, figures, report builders |
-| [`docs/`](docs/README.md) | documents, reports, plans, interactive 3D page |
+| [`docs/`](docs/README.md) | documents (markdown with figures) |
+| [`docs/html/`](docs/html/README.md) | HTML reports, plans, interactive 3D page |
 | [`docs/data/`](docs/data/README.md) | result data |
 | [`docs/data/solver_logs/`](docs/data/solver_logs/README.md) | solver logs |
 | [`docs/images/`](docs/images/README.md) | renders, stress pictures, figures |
+| [`changelog/`](changelog/README.md) | one file per day of changes |
 
 ## Reproduce
 
@@ -115,7 +114,6 @@ PY=venv/bin/python src/run_all_cases.sh work         # 12 load cases
 
 ## Limits
 
-- No physical test: fit, the lid's detent and single-CPU removal are untested.
 - Corner stresses depend on mesh size; the same mesh sizes were used before and after.
 - Only the base was simulated as printed, for one set of print settings; the lid was simulated in solid plastic only.
 - The lid model is solid material; a print has 15% infill inside the lid top.
@@ -126,10 +124,10 @@ PY=venv/bin/python src/run_all_cases.sh work         # 12 load cases
 ## Documents
 
 - [Design](docs/design.md)
-- [Thinner walls: comparison and load test of the current base](docs/lga3647_cpu_box_thinner_walls_report.html) (static HTML)
+- [Thinner walls: comparison and load test of the current base](docs/html/lga3647_cpu_box_thinner_walls_report.html) (static HTML)
 - [Load test of the printed base with 3.0 mm walls](docs/as-printed-simulation.md)
-- [Load-test plan](docs/load-test-plan.md)
-- [Interactive 3D model](docs/lga3647_cpu_box_interactive_3d.html) (static page with JavaScript, download to view)
+- [Load-test plan](docs/html/lga3647_cpu_box_upright_load_test_plan.html) (static HTML)
+- [Interactive 3D model](docs/html/lga3647_cpu_box_interactive_3d.html) (static page with JavaScript, download to view)
 - [GPU assembly](docs/gpu-assembly.md)
 - [Printing](docs/printing.md)
 - [Memory bandwidth during CPU assembly](docs/memory-bandwidth.md)

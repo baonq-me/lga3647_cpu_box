@@ -1,9 +1,9 @@
-"""Mouse-interaction tests of docs/lga3647_cpu_box_interactive_3d.html, driven through a real browser.
+"""Mouse-interaction tests of docs/html/lga3647_cpu_box_interactive_3d.html, driven through a real browser.
 usage: test_interactive_3d.py [SCREENSHOT_DIR]      needs `pip install playwright` and Google Chrome (software WebGL is used, no GPU needed)
 Each test moves the real mouse pointer (down / move / up) and then reads the page's state; exit code 1 if a test fails."""
 import sys, os, math
 from playwright.sync_api import sync_playwright
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); URL = "file://" + os.path.join(ROOT, "docs", "lga3647_cpu_box_interactive_3d.html")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); URL = "file://" + os.path.join(ROOT, "docs", "html", "lga3647_cpu_box_interactive_3d.html")
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else None
 results = []
 def check(name, cond, detail=""):

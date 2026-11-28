@@ -1,6 +1,10 @@
 # Printing in PETG
 
-All numbers are slicer output. Nothing has been printed.
+All numbers are slicer output.
+
+![Filament per design, base and lid](images/print_filament.png)
+
+Drawn by `src/print_filament_chart.py` from [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json).
 
 ## Orientation
 

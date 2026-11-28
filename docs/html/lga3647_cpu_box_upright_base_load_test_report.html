@@ -70,7 +70,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style></head><body><main>
 <h1>LGA-3647 box: load test of the printed base</h1>
 <p class="mut">Upright layout (CPUs standing on a short edge), simulated on a model of the part as the printer builds it. Run of 27 November 2026.</p>
-<div class="status">Simulation only. Nothing has been printed or physically tested. The lid was not tested.</div>
+<div class="status">Simulation results. The lid was not tested.</div>
 <div class="lead"><p><b>Carrying 12 CPUs is safe in every way tested.</b> The lowest safety factor is 9.84× (standing on its end, finer mesh), against a criterion of 3.</p>
 <p><b>Levering a CPU against a divider is the weak point.</b> A sideways force of about 8 to 10 N on the top of a divider reaches a strength limit in this model; a CPU weighs 1.1 N.</p></div>
 <div class="tiles">
@@ -121,7 +121,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="scroll"><table><tr><th>Card</th><th>Cases</th><th>Time of those cases</th><th>Per solver iteration (measured beforehand)</th></tr><tr><td class="k">RTX 4090</td><td>LC3, LC4, LC4b, LC8, LC3 finer, LC4 finer, LC4b finer, LC7 finer</td><td class="num">36.0 min</td><td class="num">3.0 ms</td></tr><tr><td class="k">RTX A3000</td><td>LC1, LC2, LC7</td><td class="num">69.1 min</td><td class="num">20.8 ms</td></tr><tr><td class="k">Tesla T4</td><td>LC8 finer</td><td class="num">25.7 min</td><td class="num">15.2 ms</td></tr></table></div>
 <p class="small mut">Started 13:50; finished: RTX 4090 (7 cases) 14:21; RTX A3000, first (1 case) 14:13; RTX A3000, second (2 cases) 14:40; Tesla T4 (1 case, finer mesh) 14:19; CPU-only machine (second-solver check) 14:31. Wall-clock times of the queues, from their logs. The plan estimated about 31 minutes; the RTX 4090 and the Tesla T4 kept to it, the second RTX A3000 needed 50 minutes for its two cases. "Lying on its long side" was rerun afterwards with a corrected support.</p>
 <h2>8. Not covered</h2>
-<div class="chips"><span class="chip">the lid (stacking, upside-down, side squeeze)</span><span class="chip">solid-plastic runs and the before/after reinforcement comparison</span><span class="chip">other print settings</span><span class="chip">drops, heat, creep</span><span class="chip">print defects</span><span class="chip">any physical test</span></div>
+<div class="chips"><span class="chip">the lid (stacking, upside-down, side squeeze)</span><span class="chip">solid-plastic runs and the before/after reinforcement comparison</span><span class="chip">other print settings</span><span class="chip">drops, heat, creep</span><span class="chip">print defects</span></div>
 <h2>9. Open decision</h2>
 <div class="dec"><div><span class="def" style="display:block">Cheaper change</span><h3>Round the two corners</h3>Round the notch where the divider narrows above the side wall and add a fillet where the divider meets the wall top. The stress is concentrated there.</div>
 <div><span class="def" style="display:block">Stronger change</span><h3>Thicker dividers</h3>1.6 → 2.0 mm. The pitch grows from 10.0 to 10.4 mm and the box by about 5 mm.</div>

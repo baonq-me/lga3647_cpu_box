@@ -19,9 +19,9 @@ have = [(c, n) for c, n in NAMES if c in B]; st = B[have[0][0]]; s_ = st["gcode_
 runs = [r for lab in R.values() for r in lab.values() if "true_rel_res" in r]
 worst_carry = min(((sf(B[c]), n) for c, n in have if c in CARRY), default=(None, None))
 w("# Load test of the printed base, upright layout\n")
-w("> **This is the base with 3.0 mm floor and walls** (2026-11-27). Since 2026-11-28 the floor is 2.0 mm and the walls are 1.8 mm; that base was load-tested as printed in the same way, as one of three thinner variants: [thinner-walls report](lga3647_cpu_box_thinner_walls_report.html), data in [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json). The data files read below are those of the 3.0 mm base.\n")
+w("> **This is the base with 3.0 mm floor and walls** (2026-11-27). Since 2026-11-28 the floor is 2.0 mm and the walls are 1.8 mm; that base was load-tested as printed in the same way, as one of three thinner variants: [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), data in [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json). The data files read below are those of the 3.0 mm base.\n")
 w("Simulated structural test of the base of the box with the CPUs standing upright (closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall). Every run uses a model of the part as the printer builds it: "
-  "walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL. The lid was not tested, and no run uses solid plastic. Nothing has been printed or physically tested. Plan: [load-test-plan.md](load-test-plan.md).\n")
+  "walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL. The lid was not tested, and no run uses solid plastic. Plan: [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html).\n")
 w("## Load cases\n")
 w("| ID | Support | Load |\n|---|---|---|")
 w("| LC1 | whole bottom | 12 CPUs (13.2 N) on the slot floors + self-weight |")
@@ -106,7 +106,7 @@ g = RM["grip"]; s6 = RM["slots"]["slot6_normal"]
 w(("A straight lift is free of contact in every slot tested (first, middle, last; both orientations). " if all(v["straight_lift_clear"] for v in RM["slots"].values()) else "A straight lift is NOT free of contact in every slot tested. ")
   + f"The free tilt is {abs(s6['window_seated_deg'][0] - s6['window_seated_deg'][1]):.2f}° when seated and {abs(s6['window_at_half_height_deg'][0] - s6['window_at_half_height_deg'][1]):.2f}° half-way out. "
   f"{g['cpu_end_exposed_above_side_wall_mm']} mm of each CPU's side edges stand above the {g['side_wall_height_above_floor_mm']:.0f} mm side walls. An interactive 3D model of the box, in which a CPU can be taken out and put back, is in "
-  "[`lga3647_cpu_box_interactive_3d.html`](lga3647_cpu_box_interactive_3d.html) (download and open in a browser).\n")
+  "[`html/lga3647_cpu_box_interactive_3d.html`](html/lga3647_cpu_box_interactive_3d.html) (download and open in a browser).\n")
 w("![Removal sweep](images/removal_sweep.png)\n")
 if TIP:
     w("## Tipping over (geometry)\n")
@@ -134,7 +134,6 @@ w("- Solid-plastic runs and the before/after reinforcement comparison for the up
 w("- Other print settings, drops, heat and creep.")
 w("- Bond quality between beads and layers comes from data sheets; the across-bead stiffness is an assumption. Print defects are not modelled.")
 w("- Peak stresses at corners depend on the mesh; both meshes are given where a case was run twice. LC1 and LC2 were run on the standard mesh only.")
-w("- No physical test.\n")
 w("## Reproduce\n")
 w("```sh\nvenv/bin/python src/slice_print_variants.py WORK/gcode baseline          # macOS, Bambu Studio installed\n(cd WORK && SUBDIV=2.5 venv/bin/python src/fea_mesh_stl.py base stl 1.5 0.6 && SUBDIV=2.5 venv/bin/python src/fea_mesh_stl.py base stl_fine 1.2 0.45)\n"
   "PY=venv/bin/python GPUS=\"0\" src/run_printed_queue.sh WORK jobs.txt        # lines: LABEL VARIANT CASE [NAME=value ...] [MESH=folder]\n"

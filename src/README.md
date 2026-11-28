@@ -4,7 +4,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 
 | File | Content |
 |---|---|
-| `make_lga3647_box.py` | generator: all dimensions, the geometry (manifold3d), 14 checks, STLs in `models/` |
+| `make_lga3647_box.py` | generator: all dimensions, the geometry (manifold3d), 15 checks, STLs in `models/` |
 | `make_lga3647_cpu.py` | simplified CPU model, `models/lga3647_cpu_model.stl` |
 | `fea_mesh.py` | gmsh meshes rebuilt from the generator's constants (solid-plastic study) |
 | `fea_mesh_stl.py` | tetrahedral mesh of a part taken from its STL (as-printed study); rejects flat tetrahedra |
@@ -31,10 +31,12 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `reinforcement_sections_figure.py` | before/after cross-sections of the reinforced spots |
 | `memory_bandwidth_plot.py` | plot of the memory-bandwidth recording during CPU assembly |
 | `solver_benchmark_chart.py` | bar chart of the solver benchmark, `docs/images/solver_benchmark.png` |
+| `load_tests_chart.py` | chart of every as-printed load test of the base, `docs/images/load_tests.png` |
+| `print_filament_chart.py` | filament per design, base and lid, `docs/images/print_filament.png` |
 | `printed_study_figures.py` | figures of the as-printed print-settings study (earlier layout) |
 | `render_box.py` | renders in `docs/images/renders/` and the GLB in `models/` |
 | `build_as_printed_doc.py` | writes `docs/as-printed-simulation.md` from `docs/data` |
-| `build_thinner_walls_report.py` | writes `docs/lga3647_cpu_box_thinner_walls_report.html` from `docs/data/thinner_walls_comparison.json` |
-| `build_visual_report.py` | writes the static HTML report of the solid-plastic study |
-| `build_interactive_3d.py` | writes the interactive 3D page `docs/lga3647_cpu_box_interactive_3d.html` |
+| `build_thinner_walls_report.py` | writes `docs/html/lga3647_cpu_box_thinner_walls_report.html` from `docs/data/thinner_walls_comparison.json` |
+| `build_visual_report.py` | writes the static HTML report of the solid-plastic study, `docs/html/` |
+| `build_interactive_3d.py` | writes the interactive 3D page `docs/html/lga3647_cpu_box_interactive_3d.html` |
 | `test_interactive_3d.py` | mouse-interaction tests of the 3D page through a real browser |
