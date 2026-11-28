@@ -22,7 +22,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 .ticks{position:relative;height:18px;margin-left:160px;font-size:11px;color:var(--soft)} .ticks span{position:absolute;transform:translateX(-50%)}
 </style></head><body><main>
 <h1>Thinner again: safety factor about 15×</h1>
-<p class="sub">Plan, 2026-11-28. Goal: less filament. The printed base may drop from a carrying safety factor of 51.6× to about 15×. Same method as the last comparison: three variants, built, sliced, load-tested as printed on two meshes, the lightest one that passes wins.</p>
+<p class="sub">Plan, 2026-11-28 (updated: pass rules confirmed, own machines only, no lid tests). Goal: less filament. The printed base may drop from a carrying safety factor of 51.6× to about 15×. Same method as the last comparison: three variants, built, sliced, load-tested as printed on two meshes, the lightest one that passes wins.</p>
 
 <h2>1. Where the box stands now</h2>
 <div class="tiles">
@@ -67,7 +67,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <ul class="pro"><li>Lightest: −79 g (−31%)</li><li>Thins the plinth, where LC3 peaks: most likely to land near 15×</li></ul>
 <ul class="con"><li>Lid walls 1.2 mm are not load-tested (no lid tests); only the base runs cover the narrower plinth</li><li>Lid rim fit (lead-in, detents) to be checked on a print</li></ul></div></div>
 
-<h2>4. Pass rules (open choice, defaults proposed)</h2>
+<h2>4. Pass rules (confirmed)</h2>
 <div class="card"><ul>
 <li><b>Base, carrying</b> (LC3, LC4, LC4b): lowest safety factor 1–2 mm from the peak, both meshes, <b>≥ 15×</b>. The peak at the sharp divider corner stays reported but does not decide (it changes with the mesh, today 5.56×).</li>
 <li><b>Base, levering</b> (LC7, LC8): limit force <b>≥ 5 N</b> (4.5 × one CPU's weight), same metric.</li>
@@ -90,21 +90,21 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <tr><td>LC8 one rail segment</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
 </table><p class="sub">LC1 (on a table) and LC2 (bridged) were at 915× and more; they run only for the winner. 30 runs, then 2–4 for the winner. No lid runs.</p></div>
 
-<h2>6. Machines</h2>
-<div class="grid2">
-<div class="card rec"><b>Own GPUs + one rented 4 × RTX 4090 node</b><span class="tag">recommended</span>
-<ul class="pro"><li>About 40 minutes to all results, renting included</li><li>Under $2 at the rates seen on 2026-11-28 ($1.28–1.87 per hour for 4 cards)</li></ul>
-<ul class="con"><li>Rental may fail to boot (3-minute rule, try the next offer); results copied back through the T4 machine as last time</li></ul></div>
-<div class="card"><b>Own GPUs only</b> (RTX 4090, 2 × RTX A3000, Tesla T4)
-<ul class="pro"><li>No rental, no copy-back, no cost</li></ul>
-<ul class="con"><li>About 2 to 2.5 hours: the RTX 4090 takes every finer mesh, the slower cards one standard-mesh case each</li><li>The RTX 4090 is shared with another user's jobs</li></ul></div></div>
+<h2>6. Machines: own GPUs only</h2>
+<div class="card scroll"><table><tr><th>GPU</th><th>Runs</th><th>Time per run (from 2026-11-27/28)</th><th class="num">Busy</th></tr>
+<tr><td>RTX 4090</td><td>all 15 finer-mesh runs + 1 standard, then the winner's LC1 / LC2</td><td>finer 4.8–7.8 min, standard 2.4–4.2 min</td><td class="num">≈ 110 min</td></tr>
+<tr><td>RTX A3000 #1</td><td>4 standard-mesh runs</td><td>about 25 min</td><td class="num">≈ 100 min</td></tr>
+<tr><td>RTX A3000 #2</td><td>4 standard-mesh runs</td><td>about 25 min</td><td class="num">≈ 100 min</td></tr>
+<tr><td>Tesla T4</td><td>6 standard-mesh runs</td><td>about 16 min</td><td class="num">≈ 96 min</td></tr></table>
+<p class="sub">One run per card at a time (two runs on one RTX 4090 were slower than one after the other). The queue is resumable: if the RTX 4090 is busy with another user's jobs, its finer-mesh runs move to the other cards. Meshing on the Mac (gmsh does not load on the RTX 4090 / A3000 machine); the T4 machine gets its meshes and G-code uploaded separately.</p></div>
 <div class="card scroll"><div class="gantt">
-<div class="ticks"><span style="left:0%">0</span><span style="left:20%">10 min</span><span style="left:40%">20</span><span style="left:60%">30</span><span style="left:80%">40</span><span style="left:100%">50</span></div>
-<div class="grow"><div class="glab">Mac<small>build, slice, mesh</small></div><div class="gtrack"><span class="seg cpu" style="left:0;width:36%">build + slice + mesh 6 meshes</span></div></div>
-<div class="grow"><div class="glab">Rented 4090 × 4<small>finer meshes</small></div><div class="gtrack"><span class="seg setup" style="left:0;width:14%">rent</span><span class="seg setup" style="left:36%;width:6%">upload</span><span class="seg gpu" style="left:42%;width:52%">15 finer-mesh runs, 4 cards</span></div></div>
-<div class="grow"><div class="glab">Own RTX 4090<small>standard meshes</small></div><div class="gtrack"><span class="seg gpu" style="left:36%;width:50%">10 standard runs</span></div></div>
-<div class="grow"><div class="glab">A3000 × 2, T4<small>standard meshes</small></div><div class="gtrack"><span class="seg gpu" style="left:36%;width:60%">5 standard runs</span></div></div>
-</div><p class="legend sub"><span style="background:var(--cpu)"></span>Mac<span style="background:var(--setup)"></span>renting / upload<span style="background:var(--gpu)"></span>solves · Times from the runs of 2026-11-28 (RTX 4090: standard 2.4–4.2 min, finer 4.8–7.8 min per case); the thinner bases have fewer elements, so this is an upper estimate. Total from start to published result: about 1.5 hours.</p></div>
+<div class="ticks"><span style="left:0%">0</span><span style="left:21.4%">30 min</span><span style="left:42.9%">60</span><span style="left:64.3%">90</span><span style="left:85.7%">120</span><span style="left:100%">140</span></div>
+<div class="grow"><div class="glab">Mac<small>build, slice, mesh</small></div><div class="gtrack"><span class="seg cpu" style="left:0;width:13%">prep</span><span class="seg cpu" style="left:91%;width:9%">publish</span></div></div>
+<div class="grow"><div class="glab">RTX 4090<small>finer meshes</small></div><div class="gtrack"><span class="seg setup" style="left:13%;width:2%"></span><span class="seg gpu" style="left:15%;width:69%">15 finer + 1 standard</span><span class="seg gpu" style="left:84%;width:6%;opacity:.7">LC1/2</span></div></div>
+<div class="grow"><div class="glab">RTX A3000 #1<small>standard meshes</small></div><div class="gtrack"><span class="seg setup" style="left:13%;width:2%"></span><span class="seg gpu" style="left:15%;width:71%">4 standard runs</span></div></div>
+<div class="grow"><div class="glab">RTX A3000 #2<small>standard meshes</small></div><div class="gtrack"><span class="seg setup" style="left:13%;width:2%"></span><span class="seg gpu" style="left:15%;width:71%">4 standard runs</span></div></div>
+<div class="grow"><div class="glab">Tesla T4<small>standard meshes</small></div><div class="gtrack"><span class="seg setup" style="left:13%;width:2%"></span><span class="seg gpu" style="left:15%;width:69%">6 standard runs</span></div></div>
+</div><p class="legend sub"><span style="background:var(--cpu)"></span>Mac<span style="background:var(--setup)"></span>upload<span style="background:var(--gpu)"></span>solves · Upper estimate: the thinner bases have fewer elements. <b>About 2 h 20 min</b> from start to published result.</p></div>
 
 <h2>7. Risks</h2>
 <div class="card"><ul>
@@ -115,6 +115,6 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 <li><b>Mesher:</b> gmsh on STLs can fail or make flat tetrahedra; retry with another <code>SUBDIV</code> as before.</li></ul></div>
 
 <h2>8. Recommendation</h2>
-<div class="card rec">Run all three variants in one go, own GPUs plus one rented 4 × RTX 4090 node. The lightest base that passes wins: <b>B3</b> (−79 g) if its base passes, else <b>B2</b> (−59 g) if the levering rule holds. The lid is not load-tested, so B3's 1.2 mm lid walls rest on geometry checks only; choose B2 instead if that is not acceptable. Decisions needed before starting: the pass rules in section 4 (15× carrying, 5 N levering) and whether to rent.</div>
+<div class="card rec">Run all three variants in one go on the own GPUs (RTX 4090, 2 × RTX A3000, Tesla T4), about 2 h 20 min. Pass: carrying ≥ 15× and levering ≥ 5 N. The lightest base that passes wins: <b>B3</b> (−79 g) if its base passes, else <b>B2</b> (−59 g), else <b>B1</b> (−40 g). The lid is not load-tested, so B3's 1.2 mm lid walls rest on geometry checks only. Ready to start.</div>
 <p class="sub">Volumes from the generator; filament is an estimate until step 2; strength numbers come only from the runs.</p>
 </main></body></html>
