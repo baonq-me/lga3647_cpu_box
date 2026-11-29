@@ -13,6 +13,7 @@ Documents in markdown, each led by figures and tables; no walls of text (tables,
 | `label-points-perf-counters.md` | CPU counters (instructions per cycle, stalls, cache misses) of the G-code labelling step on one AWS Graviton4 core |
 | `gpu-assembly.md` | GPU assembly method and the solver benchmark: every row, how it was measured, raw output |
 | `memory-bandwidth.md` | memory bandwidth during multi-process CPU assembly |
+| `skills/` | agent skills in `SKILL.md` format, e.g. the load-test procedure ([README](skills/README.md)) |
 | `html/` | HTML reports, plans and the interactive 3D page ([README](html/README.md)) |
 | `data/` | result data and solver logs ([README](data/README.md)) |
 | `images/` | renders, stress pictures and figures ([README](images/README.md)) |

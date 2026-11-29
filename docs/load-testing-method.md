@@ -5,6 +5,7 @@
 | What this page is | the method, not the results; written so another 3D-print project can follow the same steps |
 | What it reuses | the scripts in [`src/`](../src/); the pipeline table says which ones are specific to this box |
 | Results of this box | [safety-factor-15.md](safety-factor-15.md) (current), [as-printed-simulation.md](as-printed-simulation.md), [simulation.md](simulation.md) |
+| Step-by-step procedure for agents | [skills/load-test/SKILL.md](skills/load-test/SKILL.md): commands, gates, checks and the publishing checklist for this box |
 
 What the method produces, for the current base:
 
