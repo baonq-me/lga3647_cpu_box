@@ -46,6 +46,10 @@ venv/bin/python src/reinforcement_sections_figure.py
 venv/bin/python src/render_box.py                          # renders + GLB
 venv/bin/python src/build_visual_report.py                 # docs/html/ report from docs/data and docs/images
 venv/bin/python src/load_tests_chart.py                    # docs/images/load_tests.png (README load-test chart)
+venv/bin/python src/as_printed_mesh_chart.py               # docs/images/as_printed_mesh_comparison.png (before build_as_printed_doc.py)
+venv/bin/python src/solid_before_after_chart.py            # docs/images/solid_safety_factor_before_after.png
+venv/bin/python src/copy_back_chart.py                     # docs/images/copy_back_time.png
+venv/bin/python src/design_dimensions_figure.py            # docs/images/design_dimensions.png
 venv/bin/python src/print_filament_chart.py                # docs/images/print_filament.png
 # as-printed study (docs/as-printed-simulation.md lists the full sequence)
 venv/bin/python src/slice_print_variants.py WORK/gcode     # macOS + Bambu Studio: G-code per print setting
@@ -184,7 +188,9 @@ outside the repository, never in it.
   from there; never copy them into a tracked file, a command line that is
   logged, or a commit message.
 - `docs/` holds markdown files led by figures and tables (charts, pictures);
-  a text-only document does not belong there. HTML pages go in `docs/html/`.
+  a text-only document does not belong there. No walls of text: no paragraph
+  over about three lines; prose goes into tables, short bullets, figures or
+  mermaid diagrams, long raw output into `<details>` blocks. HTML pages go in `docs/html/`.
 - Every change gets a bullet in `changelog/YYYY-MM-DD.md` for the day it is
   made (create the file if it is the first change that day, and add its row
   to `changelog/README.md`); name the commit hash once it exists.

@@ -1,21 +1,51 @@
 # Simulation
 
-> **Layout changed on 2026-11-27.** The CPUs now stand upright on a short edge (56.5 mm across the slot, 76 mm tall); before, they stood on a long edge. Geometry, STLs, renders and print figures are for the upright layout. **This document describes the earlier layout** (closed size 88.3 × 129.8 × 63.6 mm, dividers 56.8 mm tall); nothing here has been rerun for the upright layout. Plan: [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html).
+![Solid PETG, safety factor before and after the reinforcement](images/solid_safety_factor_before_after.png)
 
-Static, linear-elastic finite-element analysis of the base and the lid in PETG.
+Static, linear-elastic finite-element analysis of the base and the lid in PETG. Values: tables below; chart by [`src/solid_before_after_chart.py`](../src/solid_before_after_chart.py).
+
+| Layout | CPUs stand | Size | What this document holds |
+|---|---|---|---|
+| Upright (since 2026-11-27) | on a short edge, 56.5 mm across the slot, 76 mm tall | — | the upright lid of 2026-11-28 only (next section) |
+| **Earlier layout** | on a long edge | closed 88.3 × 129.8 × 63.6 mm, dividers 56.8 mm tall | every section from [Method](#method) down |
+
+> **Layout changed on 2026-11-27.** Geometry, STLs, renders and print figures are for the upright layout. Nothing for the earlier layout has been rerun for the upright layout. Plan: [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html).
 
 ## Upright lid (2026-11-28)
 
-The lid of the upright box of 2026-11-28 (side walls 1.8 mm, end walls 3.0 mm, lid walls 2.4 mm; the lid is now 1.8 mm, not simulated again), solid PETG, meshed from the generator's constants at the lid mesh size (1.2 / 0.5 mm) and solved with the same method as below. "Before" leaves out the lid chamfer and gussets and has a 3.0 mm lid top; "after" is the lid in `models/`. Data: [`data/upright_lid_solid.json`](data/upright_lid_solid.json); logs: [`data/solver_logs/upright_lid/`](data/solver_logs/upright_lid/); pictures: [`images/stress_lid_upright/`](images/stress_lid_upright/).
+| LC5, 100 N on top: before | LC5: after |
+|---|---|
+| ![LC5 before](images/stress_lid_upright/LC5_before.png) | ![LC5 after](images/stress_lid_upright/LC5_lid_stack_100N.png) |
+| **LC6, upside-down: before** | **LC6: after** |
+| ![LC6 before](images/stress_lid_upright/LC6_before.png) | ![LC6 after](images/stress_lid_upright/LC6_lid_inverted_cpus.png) |
 
 | Case | Peak stress (MPa) | Across-layer tension (MPa) | Deflection (mm) | Safety factor |
 |---|---|---|---|---|
 | LC5 lid with 100 N on top, before → after | 2.913 → 1.952 | 1.846 → 1.278 | 0.341 → 0.219 | 8.9× → 12.8× |
 | LC6 box upside-down, 12 CPUs on the lid, before → after | 0.370 → 0.261 | 0.436 → 0.315 | 0.044 → 0.031 | 37.7× → 52.1× |
 
+| Setup | |
+|---|---|
+| Shape | lid of the upright box of 2026-11-28: side walls 1.8 mm, end walls 3.0 mm, lid walls 2.4 mm |
+| Now | the lid walls are 1.8 mm; not simulated again |
+| Material | solid PETG |
+| Mesh | from the generator's constants, lid mesh size 1.2 / 0.5 mm; same method as below |
+| Before | no lid chamfer, no gussets, 3.0 mm lid top |
+| After | the lid in `models/` |
+| Files | data [`data/upright_lid_solid.json`](data/upright_lid_solid.json) · logs [`data/solver_logs/upright_lid/`](data/solver_logs/upright_lid/) · pictures [`images/stress_lid_upright/`](images/stress_lid_upright/) |
+
 The sections below are the earlier layout (CPUs on a long edge).
 
 ## Method
+
+```mermaid
+flowchart LR
+  A["Generator constants<br/>src/make_lga3647_box.py"] --> B["gmsh solids and mesh<br/>src/fea_mesh.py"]
+  B --> C["Stiffness matrix on the GPU<br/>src/gpu_assembly.py"]
+  C --> D["Conjugate gradients on the GPU<br/>src/fea_solve.py"]
+  D --> E["Results and logs<br/>docs/data"]
+  D --> F["Stress pictures<br/>src/stress_images.py"]
+```
 
 | | |
 |---|---|
@@ -53,25 +83,30 @@ In LC5 and LC6 the dividers are not counted as support for the lid.
 
 ## Results
 
-"Before" is the shape without the reinforcement features and with a 3.0 mm lid top; "after" is the shape in `models/`. Peak stress is the largest element-average von Mises stress away from the clamped supports. Across-layer tension is the largest σzz away from the supports. Safety factor = min(39 / peak stress, 16.4 / across-layer tension).
-
 | Case | Peak stress (MPa) | | Across-layer tension (MPa) | | Deflection (mm) | | Safety factor | |
 |---|---|---|---|---|---|---|---|---|
 | | before | after | before | after | before | after | before | after |
 | LC1 base on a table | 0.001 | 0.001 | 0.001 | 0.000 | 0.000 | 0.000 | 27,623× | 27,476× |
-| LC2 base bridged at both ends | 0.079 | 0.084 | 0.045 | 0.044 | 0.003 | 0.003 | 366× | 372× |
+| LC2 base bridged at both ends | 0.079 | 0.084 | 0.045 | 0.044 | 0.003 | 0.003 | 365× | 372× |
 | LC3 base held by one end | 0.560 | 0.543 | 0.492 | 0.493 | 0.026 | 0.025 | 33.3× | 33.3× |
 | LC4 box standing on its end | 0.313 | 0.325 | 0.148 | 0.152 | 0.045 | 0.042 | 111× | 108× |
 | LC5 lid, 100 N on top | 4.126 | 2.885 | 2.795 | 2.039 | 0.557 | 0.335 | 5.9× | 8.0× |
 | LC6 lid, box upside-down | 0.522 | 0.395 | 0.649 | 0.472 | 0.071 | 0.047 | 25.3× | 34.7× |
 
-Intermediate step for LC5, chamfer and gussets only with the 3.0 mm lid top (from an earlier run): peak 3.59 MPa, across-layer tension 2.61 MPa, sag 0.485 mm, safety factor 6.3×.
+| Term | Meaning |
+|---|---|
+| Before | the shape without the reinforcement features, with a 3.0 mm lid top |
+| After | the shape in `models/` |
+| Peak stress | largest element-average von Mises stress away from the clamped supports |
+| Across-layer tension | largest σzz away from the supports |
+| Safety factor | min(39 / peak stress, 16.4 / across-layer tension) |
 
-In every run the sum of the support reactions equals the applied load to 8 digits and the true residual of the solve is below 1.2e-8. Full numbers per run: [`data/fea_results_before_after.json`](data/fea_results_before_after.json). Solver logs: [`data/solver_logs/`](data/solver_logs/).
+- **LC5 intermediate step** (chamfer and gussets only, 3.0 mm lid top, from an earlier run): peak 3.59 MPa, across-layer tension 2.61 MPa, sag 0.485 mm, safety factor 6.3×.
+- **Balance:** in every run the sum of the support reactions equals the applied load to 8 digits.
+- **Convergence:** the true residual of every solve is below 1.2e-8.
+- **Files:** full numbers per run [`data/fea_results_before_after.json`](data/fea_results_before_after.json) · solver logs [`data/solver_logs/`](data/solver_logs/).
 
 ## Stress pictures, final shape
-
-Colour scales are capped at the 99.9th percentile and differ per picture; deformation is exaggerated. Black arrows show the direction of the applied load; magenta cones mark where the part is held. Arrows show direction only, their length is not scaled to the force. LC4 and LC6 are drawn with the box top-up, so the arrows show gravity as it acts in those positions.
 
 | | |
 |---|---|
@@ -79,35 +114,56 @@ Colour scales are capped at the 99.9th percentile and differ per picture; deform
 | ![LC3](images/stress/LC3_base_held_one_end.png) | ![LC4](images/stress/LC4_base_on_end_cpus_on_rails.png) |
 | ![LC5](images/stress/LC5_lid_stack_100N.png) | ![LC6](images/stress/LC6_lid_inverted_cpus.png) |
 
+| Mark | Meaning |
+|---|---|
+| Colour scale | capped at the 99.9th percentile; differs per picture |
+| Deformation | exaggerated |
+| Black arrows | direction of the applied load; length not scaled to the force |
+| Magenta cones | where the part is held |
+| LC4 and LC6 | drawn with the box top-up, so the arrows show gravity as it acts in those positions |
+
 LC5 on the original shape:
 
 ![LC5 before](images/stress/LC5_before.png)
 
 ## What the results led to
 
-- The three highest-stress spots on the original shape were sharp inside corners: the lid ceiling corner, the plinth step, and the divider-to-side-wall joints. Each got a chamfer, gusset or fillet ([design.md](design.md)).
-- The lid chamfer and gussets alone lowered the LC5 peak stress from 4.13 to 3.59 MPa. Thickening the lid top from 3.0 to 3.6 mm brought it to 2.88 MPa.
-- The divider fillets made the box 6% stiffer in LC4 (0.045 → 0.042 mm); the peak stress there did not fall (0.313 → 0.325 MPa).
-- The base cases changed by a few percent or less.
+| Change | Effect |
+|---|---|
+| Three highest-stress spots on the original shape were sharp inside corners: lid ceiling corner, plinth step, divider-to-side-wall joints | each got a chamfer, gusset or fillet ([design.md](design.md)) |
+| Lid chamfer and gussets alone | LC5 peak stress 4.13 → 3.59 MPa |
+| Lid top thickened from 3.0 to 3.6 mm | LC5 peak stress → 2.88 MPa |
+| Divider fillets | box 6% stiffer in LC4 (0.045 → 0.042 mm); peak stress there did not fall (0.313 → 0.325 MPa) |
+| Base cases | changed by a few percent or less |
+
+![Cross-sections of the three reinforced spots, before and after](images/reinforcement_before_after_sections.png)
+
+The same three spots, drawn on the current upright shape by [`src/reinforcement_sections_figure.py`](../src/reinforcement_sections_figure.py) (not the earlier layout).
 
 ## Cross-checks
 
-- Four runs of an earlier pass (LC3, LC4, and LC5 on two lid variants) were also solved on a CPU-only machine with a different solver (pyamg smoothed-aggregation multigrid + conjugate gradients) and gave the same results.
-- Two full load cases were rerun with GPU assembly on unchanged meshes and reproduced stresses and deflections to six digits.
-- Between two independently generated meshes of the same shape, deflections agree to four digits and corner peak stresses within about 5%.
+| Check | Result |
+|---|---|
+| Four runs of an earlier pass (LC3, LC4, and LC5 on two lid variants) on a CPU-only machine with a different solver (pyamg smoothed-aggregation multigrid + conjugate gradients) | same results |
+| Two full load cases rerun with GPU assembly on unchanged meshes | stresses and deflections reproduced to six digits |
+| Two independently generated meshes of the same shape | deflections agree to four digits; corner peak stresses within about 5% |
 
 ## Limits
 
-- Corner peak stresses depend on mesh size. The same mesh sizes were used before and after.
-- Solid, isotropic material is assumed. A print is layered and has sparse infill inside thick sections.
-- Material values are from data sheets, not from measured prints.
-- Static loads only: no drops, heat or creep.
+| Limit | What it means |
+|---|---|
+| Mesh size | corner peak stresses depend on it; the same mesh sizes were used before and after |
+| Material model | solid, isotropic material is assumed; a print is layered and has sparse infill inside thick sections |
+| Material values | from data sheets, not from measured prints |
+| Loads | static only: no drops, heat or creep |
 
 ## Reproduce
 
 ```sh
 PY=venv/bin/python GPU=0 src/run_all_cases.sh work
 venv/bin/python src/stress_images.py work docs/images/stress
+venv/bin/python src/solid_before_after_chart.py
 ```
 
-During assembly the CuPy memory pool peaked at 5.7–7.8 GiB per case. Without a GPU, `ASM=cpu venv/bin/python src/fea_solve.py CASE DIR` assembles with scikit-fem and solves with pyamg.
+- **GPU memory:** during assembly the CuPy memory pool peaked at 5.7–7.8 GiB per case.
+- **Without a GPU:** `ASM=cpu venv/bin/python src/fea_solve.py CASE DIR` assembles with scikit-fem and solves with pyamg.

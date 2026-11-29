@@ -1,8 +1,18 @@
 # Load test of the printed base, upright layout
 
-> **This is the base with 3.0 mm floor and walls** (2026-11-27). On 2026-11-28 the floor became 2.0 mm and the side walls 1.8 mm ([thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json)); since 2026-11-29 the side walls are 1.2 mm, the end walls 2.4 mm, the dividers 1.4 mm and the lid walls 1.8 mm ([safety-factor-15.md](safety-factor-15.md)). Each was load-tested as printed in the same way. The data files read below are those of the 3.0 mm base.
+| Date | Base | Load test as printed | Record |
+|---|---|---|---|
+| **2026-11-27** | **3.0 mm floor and walls** | **this document** | the data files read below |
+| 2026-11-28 | floor 2.0 mm, side walls 1.8 mm | in the same way | [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json) |
+| since 2026-11-29 | side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm, lid walls 1.8 mm | in the same way | [safety-factor-15.md](safety-factor-15.md) |
 
-Simulated structural test of the base of the box with the CPUs standing upright (closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall). Every run uses a model of the part as the printer builds it: walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL. The lid was not tested, and no run uses solid plastic. Plan: [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html).
+| | |
+|---|---|
+| Test | simulated structural test of the base of the box with the CPUs standing upright |
+| Size | closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall |
+| Model | the part as the printer builds it: walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL |
+| Not run | the lid was not tested; no run uses solid plastic |
+| Plan | [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html) |
 
 ## Load cases
 
@@ -28,12 +38,33 @@ Simulated structural test of the base of the box with the CPUs standing upright 
 | LC7 divider levered, 10 N | 42.780 | 13.372 | 20.936 | 8.844 | 5.536 | 0.78× | bond across layers |
 | LC8 one rail segment, 10 N | 57.276 | 12.651 | 25.452 | 11.249 | 4.977 | 0.64× | bond across layers |
 
-Peak stress is the largest element-average von Mises stress in solid plastic away from the supports. Safety factor = the lowest of 39 MPa / peak stress, 16.4 MPa / tension across layers and 16.4 MPa / tension across beads. Loads: LC1 to LC4b carry 12 CPUs (13.2 N) and the base's own weight; LC7 and LC8 are 10 N from levering a CPU against the middle divider.
+| Term | Meaning |
+|---|---|
+| Peak stress | the largest element-average von Mises stress in solid plastic away from the supports |
+| Safety factor | the lowest of 39 MPa / peak stress, 16.4 MPa / tension across layers and 16.4 MPa / tension across beads |
+| Loads | LC1 to LC4b carry 12 CPUs (13.2 N) and the base's own weight; LC7 and LC8 are 10 N from levering a CPU against the middle divider |
 
-- **Carrying cases (LC1 to LC4b):** the lowest safety factor is 36.0× on the standard mesh and 9.84× (LC4 standing on its end) when the finer mesh is included. The plan's criterion of at least 3 is met. The lower figure comes from a sharp inside corner and still depends on the mesh (see below); 1 to 2 mm away from that corner both meshes agree and the stress is several times lower. LC1, LC2 were run on the standard mesh only.
-- **LC7 divider levered:** 0.55 mm of movement per newton. At 10 N the stress 1 to 2 mm away from the two corners that carry the load is 36 / 36 MPa (standard / finer mesh; yield 39) and the tension across layers 13.9 / 16.2 MPa (bond 16.4). On those values a limit is reached at about 10 N; taking the value right at the corner, which still rises with a finer mesh, at about 7 N. A CPU weighs 1.1 N.
-- **LC8 one rail segment:** 0.50 mm of movement per newton. At 10 N the stress 1 to 2 mm away from the two corners that carry the load is 48 / 48 MPa (standard / finer mesh; yield 39) and the tension across layers 17.1 / 17.6 MPa (bond 16.4). On those values a limit is reached at about 8 N; taking the value right at the corner, which still rises with a finer mesh, at about 6 N. A CPU weighs 1.1 N.
-- Levering results are linear, small-deflection values for a thin plate; they rank shapes and are not failure loads. The model leaves out the neighbouring CPU, which stops a divider after the 0.61 mm thickness clearance is used up.
+**Carrying cases (LC1 to LC4b)**
+
+- Lowest safety factor: 36.0× on the standard mesh; 9.84× (LC4 standing on its end) when the finer mesh is included.
+- The plan's criterion of at least 3 is met.
+- The lower figure comes from a sharp inside corner and still depends on the mesh (see below).
+- 1 to 2 mm away from that corner both meshes agree and the stress is several times lower.
+- LC1, LC2 were run on the standard mesh only.
+
+**Levering a CPU against the middle divider**
+
+| Quantity | LC7 divider levered | LC8 one rail segment |
+|---|---|---|
+| Movement per newton | 0.55 mm | 0.50 mm |
+| Stress 1 to 2 mm from the two corners that carry the load, at 10 N, standard / finer mesh (yield 39) | 36 / 36 MPa | 48 / 48 MPa |
+| Tension across layers there, standard / finer mesh (bond 16.4) | 13.9 / 16.2 MPa | 17.1 / 17.6 MPa |
+| A limit is reached, on those values | about 10 N | about 8 N |
+| A limit is reached, taking the value right at the corner (still rises with a finer mesh) | about 7 N | about 6 N |
+
+- A CPU weighs 1.1 N.
+- Levering results are linear, small-deflection values for a thin plate; they rank shapes and are not failure loads.
+- The model leaves out the neighbouring CPU, which stops a divider after the 0.61 mm thickness clearance is used up.
 
 | | |
 |---|---|
@@ -43,6 +74,10 @@ Peak stress is the largest element-average von Mises stress in solid plastic awa
 Colour scales are capped at the 99.9th percentile and differ per picture. Black arrows show the load direction, magenta cones where the part is held.
 
 ## Finer mesh
+
+![Standard against finer mesh](images/as_printed_mesh_comparison.png)
+
+Chart: [`src/as_printed_mesh_chart.py`](../src/as_printed_mesh_chart.py).
 
 The same cases on a second STL mesh with 1,044,663 elements (standard: 546,094). Corner peaks depend on the mesh, deflections much less.
 
@@ -75,7 +110,27 @@ Lowest safety factor of a carrying case over both meshes: 9.84× (LC4 standing o
 
 ## The printed model
 
-Print settings: Bambu Lab X2D, 0.4 mm nozzle, Generic PETG, 4 walls, 5 top and 5 bottom layers, 15% gyroid infill, 0.2 mm layers. The results hold for these settings only.
+```mermaid
+flowchart LR
+  A["Base STL"] --> B["Slice<br/>Bambu Studio"]
+  B --> C["Read the toolpaths<br/>solid, infill zone or gap"]
+  A --> D["Mesh the STL"]
+  C --> E["Material per point"]
+  D --> E
+  E --> F["Assemble and solve<br/>on the GPU"]
+  F --> G["Stresses and<br/>safety factors"]
+```
+
+| Print setting | Value |
+|---|---|
+| Printer | Bambu Lab X2D, 0.4 mm nozzle |
+| Filament | Generic PETG |
+| Walls | 4 |
+| Solid layers | 5 top and 5 bottom |
+| Infill | 15% gyroid |
+| Layers | 0.2 mm |
+
+The results hold for these settings only.
 
 | Step | What is done | Script |
 |---|---|---|
@@ -85,7 +140,13 @@ Print settings: Bambu Lab X2D, 0.4 mm nozzle, Generic PETG, 4 walls, 5 top and 5
 | Material | Bead stiffness 1600 MPa along the bead, 1420 MPa across it and 1420 MPa across layers, turned to the local bead directions; the infill pattern's effective stiffness in infill zones; 1% of solid in gaps. | `src/printed_material.py` |
 | Assemble and solve | Stiffness matrix with per-point material and conjugate gradients on the GPU; stresses from the same per-point stiffness. | `src/gpu_assembly.py`, `src/fea_solve.py` |
 
-The across-layer stiffness is 0.89 of the along-bead value, the mean upright-to-flat ratio of the Prusament, Bambu PETG HF and Ultimaker PETG data sheets; the across-bead value is set equal to it (published values range from 0.5 to 0.94). Strength limits: 39 MPa yield along the beads, 16.4 MPa across layers, and the same 16.4 MPa across beads within a layer.
+| Material value | Basis |
+|---|---|
+| Across-layer stiffness: 0.89 of the along-bead value | the mean upright-to-flat ratio of the Prusament, Bambu PETG HF and Ultimaker PETG data sheets |
+| Across-bead stiffness: set equal to the across-layer value | published values range from 0.5 to 0.94 |
+| Strength along the beads | 39 MPa yield |
+| Strength across layers | 16.4 MPa |
+| Strength across beads within a layer | the same 16.4 MPa |
 
 ### Checks
 
@@ -101,13 +162,17 @@ The across-layer stiffness is 0.89 of the along-bead value, the mean upright-to-
 
 ## Single-CPU removal (geometry)
 
-A straight lift is free of contact in every slot tested (first, middle, last; both orientations). The free tilt is 0.25° when seated and 1.00° half-way out. 16.07 mm of each CPU's side edges stand above the 60 mm side walls. An interactive 3D model of the box, in which a CPU can be taken out and put back, is in [`html/lga3647_cpu_box_interactive_3d.html`](html/lga3647_cpu_box_interactive_3d.html) (download and open in a browser).
-
 ![Removal sweep](images/removal_sweep.png)
 
-## Tipping over (geometry)
+| Item | Result |
+|---|---|
+| Straight lift | free of contact in every slot tested (first, middle, last; both orientations) |
+| Free tilt, seated | 0.25° |
+| Free tilt, half-way out | 1.00° |
+| Grip | 16.07 mm of each CPU's side edges stand above the 60 mm side walls |
+| Interactive 3D model | a CPU can be taken out and put back: [`html/lga3647_cpu_box_interactive_3d.html`](html/lga3647_cpu_box_interactive_3d.html) (download and open in a browser) |
 
-Tilt at which the centre of gravity passes over the edge of the 68.8 × 129.8 mm footprint:
+## Tipping over (geometry)
 
 | State | Mass | Centre of gravity above the table | Tips over a long edge at | Tips over a short edge at |
 |---|---|---|---|---|
@@ -117,7 +182,9 @@ Tilt at which the centre of gravity passes over the edge of the 68.8 × 129.8 mm
 | base only, empty | 186 g | 28.4 mm | 50° | 66° |
 | base only, one CPU in an end slot | 298 g | 33.1 mm | 46° | 53° |
 
-Footprint 68.8 x 129.8 mm (the plinth). Uniform-solid centroids of base and lid; printed parts have sparse infill in the floor and lid top, which shifts these by a few millimetres at most.
+- Tilt at which the centre of gravity passes over the edge of the 68.8 × 129.8 mm footprint.
+- Footprint 68.8 x 129.8 mm (the plinth).
+- Uniform-solid centroids of base and lid; printed parts have sparse infill in the floor and lid top, which shifts these by a few millimetres at most.
 
 ## Solver time
 
@@ -127,17 +194,30 @@ Footprint 68.8 x 129.8 mm (the plinth). Uniform-solid centroids of base and lid;
 | RTX A3000 | 20.8 ms | LC1, LC2, LC7 | 69.1 min |
 | Tesla T4 | 15.2 ms | LC8 finer | 25.7 min |
 
-Started 13:50; finished: RTX 4090 (7 cases) 14:21; RTX A3000, first (1 case) 14:13; RTX A3000, second (2 cases) 14:40; Tesla T4 (1 case, finer mesh) 14:19; CPU-only machine (second-solver check) 14:31. Wall-clock times of the queues, from their logs. The plan estimated about 31 minutes; the RTX 4090 and the Tesla T4 kept to it, the second RTX A3000 needed 50 minutes for its two cases.
+| Queue | Started | Finished |
+|---|---|---|
+| RTX 4090 (7 cases) | 13:50 | 14:21 |
+| RTX A3000, first (1 case) | 13:50 | 14:13 |
+| RTX A3000, second (2 cases) | 13:50 | 14:40 |
+| Tesla T4 (1 case, finer mesh) | 13:50 | 14:19 |
+| CPU-only machine (second-solver check) | 13:50 | 14:31 |
 
-Per-iteration times are from the performance test before the run ([`data/gpu_perf_upright_base.json`](data/gpu_perf_upright_base.json)); case times are from the result files and include reading the G-code where a case was the first on its machine.
+- Wall-clock times of the queues, from their logs.
+- The plan estimated about 31 minutes; the RTX 4090 and the Tesla T4 kept to it, the second RTX A3000 needed 50 minutes for its two cases.
+- Per-iteration times are from the performance test before the run ([`data/gpu_perf_upright_base.json`](data/gpu_perf_upright_base.json)).
+- Case times are from the result files and include reading the G-code where a case was the first on its machine.
 
 ## Not covered
 
-- The lid: stacking, lid resting on the dividers, upside-down and side squeeze were taken out of the plan.
-- Solid-plastic runs and the before/after reinforcement comparison for the upright layout.
-- Other print settings, drops, heat and creep.
-- Bond quality between beads and layers comes from data sheets; the across-bead stiffness is an assumption. Print defects are not modelled.
-- Peak stresses at corners depend on the mesh; both meshes are given where a case was run twice. LC1 and LC2 were run on the standard mesh only.
+| Not covered | Detail |
+|---|---|
+| The lid | stacking, lid resting on the dividers, upside-down and side squeeze were taken out of the plan |
+| Solid plastic | solid-plastic runs and the before/after reinforcement comparison for the upright layout |
+| Other conditions | other print settings, drops, heat and creep |
+| Bond quality | between beads and layers it comes from data sheets; the across-bead stiffness is an assumption |
+| Print defects | not modelled |
+| Corner peaks | depend on the mesh; both meshes are given where a case was run twice; LC1 and LC2 were run on the standard mesh only |
+
 ## Reproduce
 
 ```sh
@@ -146,5 +226,6 @@ venv/bin/python src/slice_print_variants.py WORK/gcode baseline          # macOS
 PY=venv/bin/python GPUS="0" src/run_printed_queue.sh WORK jobs.txt        # lines: LABEL VARIANT CASE [NAME=value ...] [MESH=folder]
 venv/bin/python src/collect_printed_results.py WORK/runs docs/data/as_printed_results.json
 venv/bin/python src/stress_images.py printed WORK/runs/baseline docs/images/stress_printed
+venv/bin/python src/as_printed_mesh_chart.py
 venv/bin/python src/build_as_printed_doc.py
 ```

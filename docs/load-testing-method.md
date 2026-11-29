@@ -1,6 +1,10 @@
 # How the load tests are done (a method to reuse in other 3D-print projects)
 
-This page describes the method, not the results. It is written so that another project with a 3D-printed part can follow the same steps, reuse the scripts in [`src/`](../src/) and know which parts are specific to this box. Results of this box: [safety-factor-15.md](safety-factor-15.md) (current), [as-printed-simulation.md](as-printed-simulation.md), [simulation.md](simulation.md).
+| | |
+|---|---|
+| What this page is | the method, not the results; written so another 3D-print project can follow the same steps |
+| What it reuses | the scripts in [`src/`](../src/); the pipeline table says which ones are specific to this box |
+| Results of this box | [safety-factor-15.md](safety-factor-15.md) (current), [as-printed-simulation.md](as-printed-simulation.md), [simulation.md](simulation.md) |
 
 What the method produces, for the current base:
 
@@ -12,17 +16,33 @@ Where the time of one run goes (RTX 4090, one case end to end):
 
 ![One load case end to end on one RTX 4090](images/step_timing_rtx4090.png)
 
-## The idea in one paragraph
+## The idea
 
-A printed part is not solid plastic. It has walls and skins made of beads with a direction, sparse infill inside, small unfilled gaps, and weak bonds between layers. So every load test here runs on a model of the part **as the printer builds it**: the part is sliced with the real print settings, the G-code is read back and turned into a material at every point of a tetrahedral mesh of the STL, and a linear-elastic finite-element solve runs on a GPU. Each case is run on two meshes. The safety factor is taken where both meshes agree, not at the sharp-corner peak. A design passes when it meets rules that are written down before any run.
+| A printed part has… | So the model… |
+|---|---|
+| walls and skins of beads with a direction | gives each point the bead's direction-dependent stiffness |
+| sparse infill inside | gives infill zones the pattern's effective stiffness |
+| small unfilled gaps | makes gaps nearly empty (1% of solid) |
+| weak bonds between layers and beads | checks tension across layers and beads against a lower strength |
 
+```mermaid
+flowchart LR
+  G[Generator .py] --> S[STL]
+  S --> SL[Slicer<br/>real print settings] --> GC[G-code]
+  S --> M[gmsh tet mesh<br/>standard + finer]
+  GC --> MAT[Material per point<br/>beads / infill / gaps]
+  M --> MAT
+  MAT --> CHK{Mass vs slicer<br/>points outside part}
+  CHK -- ok --> SOL[GPU assembly<br/>+ CG solve]
+  CHK -- mismatch --> STOP[run stops]
+  SOL --> R[res_*.json<br/>field_*.npz]
+  R --> SF[Agreed safety factor<br/>lower of 2 meshes]
+  SF --> P{Pass rules<br/>set before running}
 ```
-generator (.py) -> STL -> slicer (G-code) ----------------------------+
-                     \-> gmsh tet mesh (standard + finer) ------------+-> per-point material -> GPU assembly -> CG solve
-                                                                       |      (beads, infill, gaps)                |
-                                                                       +-- checks: mass vs slicer, points outside -+
-                                                         results (res_*.json, field_*.npz) -> agreed safety factor -> pass/fail
-```
+
+- Every case runs on a model of the part **as the printer builds it**, on two meshes.
+- The safety factor is read where both meshes agree, not at the sharp-corner peak.
+- A design passes when it meets rules written down before any run.
 
 ## Pipeline
 
@@ -71,13 +91,13 @@ Write down every way the part is held or pushed in real use, then turn each into
 | Misuse | LC7 | whole bottom | 10 N levering on 20 mm of a divider's top edge |
 | Misuse | LC8 | whole bottom | 10 N on one small rail segment |
 
-Rules that worked:
-
-- **Carrying** cases use the real weights. Their result is a safety factor.
-- **Misuse** cases (levering, prying, pressing with a finger) use a round load (10 N). The solve is linear, so the result is given as a **limit force** = 10 N × safety factor, which is easy to compare with what a hand does. Linear small-deflection results for thin walls rank shapes; they are not failure loads.
-- Supports are fully clamped node sets. Clamps cause false stress peaks, so stresses are read **away from the supports** (elements touching a clamped node are left out).
-- Self-weight comes from the as-printed density (infill counts as partly empty).
-- If a load in real life is shared by a neighbouring part (here: the next CPU stops a divider), say in the results that the model leaves it out.
+| Rule that worked | Detail |
+|---|---|
+| Carrying cases use real weights | result: a safety factor |
+| Misuse cases use a round load (10 N) | the solve is linear, so result = **limit force** = 10 N × SF; linear thin-wall results rank shapes, they are not failure loads |
+| Supports are clamped node sets | clamps cause false peaks, so elements touching a clamped node are left out of the stress reading |
+| Self-weight from the as-printed density | infill counts as partly empty |
+| Name what the model leaves out | e.g. the next CPU stops a levered divider in real life |
 
 ## Safety factor
 
@@ -87,10 +107,13 @@ SF = min( 39 / von Mises in solid plastic,
           16.4 / tension across beads within the layer )
 ```
 
-- Read only in **solid** regions (walls, skins), away from supports. Infill-zone stress is recorded but does not decide.
-- **Corner**: the largest value anywhere. At a sharp inside corner a linear model has no finite answer, so this value keeps rising as the mesh gets finer (here LC4: 48× on the standard mesh, 21× on the finer one).
-- **Agreed**: the largest value in the ring 1–2 mm from that peak. The two meshes agree there, so this is the number used for decisions. Both are stored for every run.
-- Each case is run on **two meshes**: standard (1.5 mm elements, 0.6 mm in refinement boxes) and finer (1.2 / 0.45 mm). The lower of the two agreed values counts. Cases far from any limit (here LC1, LC2) can be run on the standard mesh only.
+| Term | Meaning | Used for |
+|---|---|---|
+| Where it is read | solid regions (walls, skins), away from supports; infill-zone stress is recorded but does not decide | every case |
+| Corner | largest value anywhere; at a sharp inside corner a linear model has no finite answer, so it rises with a finer mesh (LC4 here: 48× standard, 21× finer) | stored, not decisive |
+| Agreed | largest value 1–2 mm from that peak, where both meshes agree | decisions |
+| Two meshes | standard 1.5 mm elements (0.6 mm in refinement boxes), finer 1.2 / 0.45 mm; the lower agreed value counts | every case near a limit |
+| One mesh only | cases far from any limit (here LC1, LC2) | screening |
 
 ## Pass rules: write them before running
 
@@ -120,13 +143,20 @@ Choosing the thresholds before seeing results keeps the study honest; naming the
 
 ## Print checks around the load test
 
-- **Hole check** (`gcode_holes.py GCODE STL OUT_PREFIX`): reports missing area per layer and writes pictures of the worst layers. Closed infill pockets inside thick sections show up here; they are not windows, and the as-printed model already treats them as gaps.
-- **Thin edges**: a feature thinner than one line width (0.42 mm with a 0.4 nozzle) may be dropped by the slicer. Check the last layers of rims, chamfers and edges in the G-code, not just the STL: a part can come out shorter than its STL, which changes how mating parts sit.
-- **Parts that are not load-tested** (here the lid, by the owner's choice) rest on the generator's geometry checks and the G-code checks only. Say so in every result.
+| Check | How | What it catches |
+|---|---|---|
+| Hole check | `gcode_holes.py GCODE STL OUT_PREFIX`: missing area per layer, pictures of the worst layers | holes the STL does not have; closed infill pockets inside thick sections (not windows; the model already treats them as gaps) |
+| Thin edges | read the last layers of rims, chamfers and edges in the G-code | features thinner than one line width (0.42 mm, 0.4 nozzle) that the slicer drops; a part can come out shorter than its STL |
+| Parts not load-tested | generator geometry checks + G-code checks only (here the lid, owner's choice) | say so in every result |
 
 ## Running it
 
-Tools: Python venv with numpy, scipy, trimesh, manifold3d, shapely, gmsh, scikit-fem, CuPy (cupy-cuda12x or 13x for the driver) and pyamg; Bambu Studio for slicing.
+| Tool | For |
+|---|---|
+| Python venv: numpy, scipy, trimesh, manifold3d, shapely | geometry, G-code reading |
+| gmsh | meshing |
+| scikit-fem, CuPy (cupy-cuda12x or 13x for the driver), pyamg | assembly and solve |
+| Bambu Studio | slicing |
 
 ```sh
 # 1. slice (Mac with Bambu Studio)
@@ -145,28 +175,39 @@ venv/bin/python src/stress_images.py printed WORK/runs/baseline docs/images/stre
 
 A single run directly: `GCODE=WORK/gcode/baseline/base.gcode OUT=WORK/runs/x venv/bin/python src/fea_solve.py LC3_base_held_one_end WORK/stl`. Without `GCODE` the material is solid isotropic plastic (quick screening only).
 
-Hardware and time (this box: about 0.55 million quadratic tetrahedra on the standard mesh, 1.04 million on the finer one): one case end to end in 6 min 45 s on an RTX 4090, with 11.6 GiB GPU memory at peak during assembly (chart above). A 96 GB card can run two jobs at a time. Machines without a GPU fall back to `ASM=cpu` and pyamg (much slower). Details: [gpu-assembly.md](gpu-assembly.md).
+| Hardware and time (this box) | |
+|---|---|
+| Mesh size | about 0.55 million quadratic tetrahedra (standard), 1.04 million (finer) |
+| One case end to end, RTX 4090 | 6 min 45 s, 11.6 GiB GPU memory at peak during assembly (chart at the top) |
+| 96 GB card | two jobs at a time |
+| No GPU | `ASM=cpu` and pyamg, much slower |
+| Details | [gpu-assembly.md](gpu-assembly.md) |
 
 ## Lessons that apply to any project
 
-1. **Mass agreement first.** If the model mass is not within a fraction of a percent of the slicer's, the STL, mesh and G-code are not the same shape. Nothing else matters until that is fixed.
-2. **Never decide on a corner peak.** Run two meshes and use the value 1–2 mm away; report both.
-3. **Express misuse as a limit force** in newtons, against a load a person can apply.
-4. **Rules and fallback before running.** Variants that change one thing at a time (walls, then dividers, then lid) show what each change costs.
-5. **Same check case on every new machine** before its results count.
-6. **The job queue must claim jobs atomically.** `mkdir` as a lock is not safe everywhere: the uutils `mkdir` of Ubuntu 26.04 told two processes they had both created the same folder (57 of 300 tries), and a job ran twice. `run_printed_queue.sh` now claims a job by creating a lock file with bash `noclobber` (O_EXCL, enforced by the kernel).
-7. **Run long queues under pm2/nohup**, give each GPU its own job list sized to its speed, and make the queue skip finished jobs so it can be restarted.
-8. **Mesh where gmsh loads** (here on the Mac) and copy the meshes to the GPU machine; `rsync` may be missing there (use `tar | ssh`).
-9. **Keep every number in a data file** and write the markdown and charts from it, so a rerun updates the documents without hand edits.
-10. **Check thin features in the G-code**, not in the STL: the slicer silently drops anything thinner than one line.
+| # | Lesson | Why |
+|---|---|---|
+| 1 | Mass agreement first | model mass off the slicer's by more than a fraction of a percent = STL, mesh and G-code are not the same shape; fix that before anything else |
+| 2 | Never decide on a corner peak | run two meshes, use the value 1–2 mm away, report both |
+| 3 | Misuse as a limit force | newtons compare directly with what a hand can apply |
+| 4 | Rules and fallback before running | one change per variant (walls, then dividers, then lid) shows what each change costs |
+| 5 | Same check case on every new machine | before its results count |
+| 6 | Claim queue jobs atomically | uutils `mkdir` (Ubuntu 26.04) told two processes they both created the same folder (57 of 300 tries) and a job ran twice; `run_printed_queue.sh` now uses a lock file with bash `noclobber` (O_EXCL, enforced by the kernel) |
+| 7 | Long queues under pm2/nohup | one job list per GPU sized to its speed; finished jobs are skipped on restart |
+| 8 | Mesh where gmsh loads | here on the Mac; copy meshes to the GPU machine (`tar \| ssh` where `rsync` is missing) |
+| 9 | Every number in a data file | markdown and charts are written from it, so a rerun needs no hand edits |
+| 10 | Thin features in the G-code, not the STL | the slicer silently drops anything thinner than one line |
 
 ## What this method does not cover
 
-- Measured material: values are from data sheets; across-bead stiffness is an assumption; bond quality of a real print varies.
-- Print defects beyond what the G-code shows (under-extrusion, warping, stringing).
-- Non-linear behaviour: large deflections, contact (except one lid case with a simple penalty contact), buckling, failure progression.
-- Drops (only an energy-based screening exists: `DROP_*` cases), heat and creep (only a stiffness scale, `SCALE=`).
-- Other print settings: results hold for the settings that were sliced.
+| Not covered | Status |
+|---|---|
+| Measured material | data-sheet values; across-bead stiffness assumed; real bond quality varies |
+| Print defects | only what the G-code shows (no under-extrusion, warping, stringing) |
+| Non-linear behaviour | no large deflection, buckling or failure progression; one lid case with simple penalty contact |
+| Drops | energy-based screening only (`DROP_*` cases) |
+| Heat and creep | stiffness scale only (`SCALE=`) |
+| Other print settings | results hold for the sliced settings |
 
 ## Adapting it to a new part: checklist
 

@@ -1,7 +1,7 @@
 """Write docs/as-printed-simulation.md (load test of the printed upright base) from the result files in docs/data:
 as_printed_results.json (collect_printed_results.py), printed_petg_material.json, as_printed_checks.json, removal_sweep.json,
 gpu_perf_upright_base.json.  Every number in the document is read from those files.     usage: build_as_printed_doc.py"""
-import os, json
+import os, json, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(ROOT, "docs", "data")
 L = lambda n: json.load(open(os.path.join(D, n)))
 R, MAT, CK, RM, PERF = L("as_printed_results.json"), L("printed_petg_material.json"), L("as_printed_checks.json"), L("removal_sweep.json"), L("gpu_perf_upright_base.json")
@@ -19,9 +19,16 @@ have = [(c, n) for c, n in NAMES if c in B]; st = B[have[0][0]]; s_ = st["gcode_
 runs = [r for lab in R.values() for r in lab.values() if "true_rel_res" in r]
 worst_carry = min(((sf(B[c]), n) for c, n in have if c in CARRY), default=(None, None))
 w("# Load test of the printed base, upright layout\n")
-w("> **This is the base with 3.0 mm floor and walls** (2026-11-27). On 2026-11-28 the floor became 2.0 mm and the side walls 1.8 mm ([thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json)); since 2026-11-29 the side walls are 1.2 mm, the end walls 2.4 mm, the dividers 1.4 mm and the lid walls 1.8 mm ([safety-factor-15.md](safety-factor-15.md)). Each was load-tested as printed in the same way. The data files read below are those of the 3.0 mm base.\n")
-w("Simulated structural test of the base of the box with the CPUs standing upright (closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall). Every run uses a model of the part as the printer builds it: "
-  "walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL. The lid was not tested, and no run uses solid plastic. Plan: [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html).\n")
+w("| Date | Base | Load test as printed | Record |\n|---|---|---|---|")
+w("| **2026-11-27** | **3.0 mm floor and walls** | **this document** | the data files read below |")
+w("| 2026-11-28 | floor 2.0 mm, side walls 1.8 mm | in the same way | [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json) |")
+w("| since 2026-11-29 | side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm, lid walls 1.8 mm | in the same way | [safety-factor-15.md](safety-factor-15.md) |\n")
+w("| | |\n|---|---|")
+w("| Test | simulated structural test of the base of the box with the CPUs standing upright |")
+w("| Size | closed box 68.8 × 129.8 × 83.1 mm, dividers 76.3 mm tall |")
+w("| Model | the part as the printer builds it: walls, solid skins and sparse infill are read from the sliced G-code, on a mesh of the STL |")
+w("| Not run | the lid was not tested; no run uses solid plastic |")
+w("| Plan | [load-test plan](html/lga3647_cpu_box_upright_load_test_plan.html) |\n")
 w("## Load cases\n")
 w("| ID | Support | Load |\n|---|---|---|")
 w("| LC1 | whole bottom | 12 CPUs (13.2 N) on the slot floors + self-weight |")
@@ -35,24 +42,39 @@ w("## Result\n")
 w("| Case | Peak stress (MPa) | 99.9th-percentile stress (MPa) | Tension across layers (MPa) | Tension across beads (MPa) | Deflection (mm) | Safety factor | Decided by |\n|---|---|---|---|---|---|---|---|")
 for c, n in have:
     r = B[c]; w(f"| {n} | {r['vm_solid_max_away']:.3f} | {r['vm_p999']:.3f} | {r['szz_tension_solid_max_away']:.3f} | {r['across_bead_tension_max_away']:.3f} | {r['disp_max']:.3f} | {fx(sf(r))} | {limit(r)} |")
-w(f"\nPeak stress is the largest element-average von Mises stress in solid plastic away from the supports. Safety factor = the lowest of {YIELD:.0f} MPa / peak stress, {BOND} MPa / tension across layers and {BOND} MPa / tension across beads. "
-  "Loads: LC1 to LC4b carry 12 CPUs (13.2 N) and the base's own weight; LC7 and LC8 are 10 N from levering a CPU against the middle divider.\n")
+w("\n| Term | Meaning |\n|---|---|")
+w("| Peak stress | the largest element-average von Mises stress in solid plastic away from the supports |")
+w(f"| Safety factor | the lowest of {YIELD:.0f} MPa / peak stress, {BOND} MPa / tension across layers and {BOND} MPa / tension across beads |")
+w("| Loads | LC1 to LC4b carry 12 CPUs (13.2 N) and the base's own weight; LC7 and LC8 are 10 N from levering a CPU against the middle divider |\n")
 if worst_carry[0] is not None:
     lows_all = [(min(sf(B[c]), sf(F[c])) if c in F else sf(B[c]), n) for c, n in have if c in CARRY]
-    w(f"- **Carrying cases (LC1 to LC4b):** the lowest safety factor is {fx(worst_carry[0])} on the standard mesh and {fx(min(lows_all)[0])} ({min(lows_all)[1]}) when the finer mesh is included. The plan's criterion of at least 3 is {'met' if min(lows_all)[0] >= 3 else 'NOT met'}. "
-      "The lower figure comes from a sharp inside corner and still depends on the mesh (see below); 1 to 2 mm away from that corner both meshes agree and the stress is several times lower. LC1, LC2 were run on the standard mesh only.")
-for c in ("LC7_base_divider_lever_10N", "LC8_base_rail_segment_10N"):
-    if c in B:
-        r = B[c]; per = r["disp_max"] / 10; lim = min(YIELD / (r["vm_solid_max_away"] / 10), BOND / (max(r["szz_tension_solid_max_away"], 1e-12) / 10), BOND / (max(r["across_bead_tension_max_away"], 1e-12) / 10))
-        nc = NC.get(c, {}); lt, pk = nc.get("layer_tension", {}), nc.get("peak", {})
+    w("**Carrying cases (LC1 to LC4b)**\n")
+    w(f"- Lowest safety factor: {fx(worst_carry[0])} on the standard mesh; {fx(min(lows_all)[0])} ({min(lows_all)[1]}) when the finer mesh is included.")
+    w(f"- The plan's criterion of at least 3 is {'met' if min(lows_all)[0] >= 3 else 'NOT met'}.")
+    w("- The lower figure comes from a sharp inside corner and still depends on the mesh (see below).")
+    w("- 1 to 2 mm away from that corner both meshes agree and the stress is several times lower.")
+    w("- LC1, LC2 were run on the standard mesh only.\n")
+LEVC = [c for c in ("LC7_base_divider_lever_10N", "LC8_base_rail_segment_10N") if c in B]
+if LEVC:
+    cols = {}
+    for c in LEVC:
+        r = B[c]; nc = NC.get(c, {}); lt, pk = nc.get("layer_tension", {}), nc.get("peak", {})
         corner_n = BOND / (max(r["szz_tension_solid_max_away"], F.get(c, r)["szz_tension_solid_max_away"]) / 10)
-        txt = f"- **{dict(NAMES)[c].split(',')[0]}:** {per:.2f} mm of movement per newton. "
+        col = {"move": f"{r['disp_max'] / 10:.2f} mm"}
         if lt and pk:
             away_t = max(lt["baseline"]["from_1_to_2mm"], lt["baseline_fine"]["from_1_to_2mm"]); away_v = max(pk["baseline"]["from_1_to_2mm"], pk["baseline_fine"]["from_1_to_2mm"])
-            txt += (f"At 10 N the stress 1 to 2 mm away from the two corners that carry the load is {pk['baseline']['from_1_to_2mm']:.0f} / {pk['baseline_fine']['from_1_to_2mm']:.0f} MPa (standard / finer mesh; yield {YIELD:.0f}) and the tension across layers {lt['baseline']['from_1_to_2mm']:.1f} / {lt['baseline_fine']['from_1_to_2mm']:.1f} MPa (bond {BOND}). "
-                    f"On those values a limit is reached at about {min(YIELD / (away_v / 10), BOND / (away_t / 10)):.0f} N; taking the value right at the corner, which still rises with a finer mesh, at about {corner_n:.0f} N. ")
-        w(txt + "A CPU weighs 1.1 N.")
-w("- Levering results are linear, small-deflection values for a thin plate; they rank shapes and are not failure loads. The model leaves out the neighbouring CPU, which stops a divider after the 0.61 mm thickness clearance is used up.\n")
+            col.update(stress=f"{pk['baseline']['from_1_to_2mm']:.0f} / {pk['baseline_fine']['from_1_to_2mm']:.0f} MPa", tension=f"{lt['baseline']['from_1_to_2mm']:.1f} / {lt['baseline_fine']['from_1_to_2mm']:.1f} MPa",
+                       away=f"about {min(YIELD / (away_v / 10), BOND / (away_t / 10)):.0f} N", corner=f"about {corner_n:.0f} N")
+        cols[c] = col
+    w("**Levering a CPU against the middle divider**\n")
+    w("| Quantity | " + " | ".join(dict(NAMES)[c].split(",")[0] for c in LEVC) + " |\n|---|" + "---|" * len(LEVC))
+    for key, label in (("move", "Movement per newton"), ("stress", f"Stress 1 to 2 mm from the two corners that carry the load, at 10 N, standard / finer mesh (yield {YIELD:.0f})"),
+                       ("tension", f"Tension across layers there, standard / finer mesh (bond {BOND})"), ("away", "A limit is reached, on those values"),
+                       ("corner", "A limit is reached, taking the value right at the corner (still rises with a finer mesh)")):
+        if all(key in cols[c] for c in LEVC): w(f"| {label} | " + " | ".join(cols[c][key] for c in LEVC) + " |")
+    w("\n- A CPU weighs 1.1 N.")
+w("- Levering results are linear, small-deflection values for a thin plate; they rank shapes and are not failure loads.")
+w("- The model leaves out the neighbouring CPU, which stops a divider after the 0.61 mm thickness clearance is used up.\n")
 pics = [c for c in ("LC3_base_held_one_end", "LC4b_base_on_long_side", "LC7_base_divider_lever_10N", "LC8_base_rail_segment_10N") if c in B and os.path.exists(os.path.join(ROOT, "docs", "images", "stress_printed", c + ".png"))]
 if pics:
     w("| | |\n|---|---|")
@@ -60,6 +82,9 @@ if pics:
     w("\nColour scales are capped at the 99.9th percentile and differ per picture. Black arrows show the load direction, magenta cones where the part is held.\n")
 if F:
     w("## Finer mesh\n")
+    if os.path.exists(os.path.join(ROOT, "docs", "images", "as_printed_mesh_comparison.png")):
+        w("![Standard against finer mesh](images/as_printed_mesh_comparison.png)\n")
+        w("Chart: [`src/as_printed_mesh_chart.py`](../src/as_printed_mesh_chart.py).\n")
     w(f"The same cases on a second STL mesh with {next(iter(F.values()))['tets']:,} elements (standard: {st['tets']:,}). Corner peaks depend on the mesh, deflections much less.\n")
     w("| Case | Peak stress, standard / finer (MPa) | Tension across layers, standard / finer (MPa) | Deflection, standard / finer (mm) | Safety factor, standard / finer |\n|---|---|---|---|---|")
     for c, n in have:
@@ -80,7 +105,12 @@ if F:
     lows = [(min(sf(B[c]), sf(F[c])), n) for c, n in have if c in F and c in CARRY]
     if lows: w(f"\nLowest safety factor of a carrying case over both meshes: {fx(min(lows)[0])} ({min(lows)[1]}).\n")
 w("## The printed model\n")
-w(f"Print settings: Bambu Lab X2D, 0.4 mm nozzle, Generic PETG, {s_['wall_loops']} walls, {s_['top_shell_layers']} top and {s_['bottom_shell_layers']} bottom layers, {s_['sparse_infill_density']} {s_['sparse_infill_pattern']} infill, {s_['layer_height']} mm layers. The results hold for these settings only.\n")
+w("```mermaid\nflowchart LR\n  A[\"Base STL\"] --> B[\"Slice<br/>Bambu Studio\"]\n  B --> C[\"Read the toolpaths<br/>solid, infill zone or gap\"]\n  A --> D[\"Mesh the STL\"]\n"
+  "  C --> E[\"Material per point\"]\n  D --> E\n  E --> F[\"Assemble and solve<br/>on the GPU\"]\n  F --> G[\"Stresses and<br/>safety factors\"]\n```\n")
+w("| Print setting | Value |\n|---|---|")
+w("| Printer | Bambu Lab X2D, 0.4 mm nozzle |\n| Filament | Generic PETG |")
+w(f"| Walls | {s_['wall_loops']} |\n| Solid layers | {s_['top_shell_layers']} top and {s_['bottom_shell_layers']} bottom |\n| Infill | {s_['sparse_infill_density']} {s_['sparse_infill_pattern']} |\n| Layers | {s_['layer_height']} mm |")
+w("\nThe results hold for these settings only.\n")
 so = MAT["solid"]
 w("| Step | What is done | Script |\n|---|---|---|")
 w("| Slice | The base STL is sliced with Bambu Studio's command line. | `src/slice_print_variants.py` |")
@@ -88,8 +118,10 @@ w("| Read the toolpaths | Every layer is drawn on a 0.1 mm grid from the extrusi
 w("| Mesh | The STL itself is meshed, 1.5 mm elements with 0.6 mm at the stress concentrations; the finer mesh uses 1.2 and 0.45 mm. | `src/fea_mesh_stl.py` |")
 w(f"| Material | Bead stiffness {so['E_L']:.0f} MPa along the bead, {so['E_T']:.0f} MPa across it and {so['E_Z']:.0f} MPa across layers, turned to the local bead directions; the infill pattern's effective stiffness in infill zones; 1% of solid in gaps. | `src/printed_material.py` |")
 w("| Assemble and solve | Stiffness matrix with per-point material and conjugate gradients on the GPU; stresses from the same per-point stiffness. | `src/gpu_assembly.py`, `src/fea_solve.py` |\n")
-w("The across-layer stiffness is 0.89 of the along-bead value, the mean upright-to-flat ratio of the Prusament, Bambu PETG HF and Ultimaker PETG data sheets; the across-bead value is set equal to it (published values range from 0.5 to 0.94). "
-  f"Strength limits: {YIELD:.0f} MPa yield along the beads, {BOND} MPa across layers, and the same {BOND} MPa across beads within a layer.\n")
+w("| Material value | Basis |\n|---|---|")
+w("| Across-layer stiffness: 0.89 of the along-bead value | the mean upright-to-flat ratio of the Prusament, Bambu PETG HF and Ultimaker PETG data sheets |")
+w("| Across-bead stiffness: set equal to the across-layer value | published values range from 0.5 to 0.94 |")
+w(f"| Strength along the beads | {YIELD:.0f} MPa yield |\n| Strength across layers | {BOND} MPa |\n| Strength across beads within a layer | the same {BOND} MPa |\n")
 w("### Checks\n")
 w("| Check | Result |\n|---|---|")
 w(f"| Model mass against the slicer's filament mass | {st['model_mass_g']:.1f} g against {st['slicer_mass_g']} g ({100 * (st['model_mass_g'] / st['slicer_mass_g'] - 1):+.1f}%) |")
@@ -102,19 +134,22 @@ for c, r in CPU.items():
 ga = CK["gpu_assembly_test"]
 w(f"| Per-point GPU assembly against scikit-fem (earlier test, {ga['mesh'].split(' (')[0]}) | constant direction-dependent stiffness: relative difference {ga['direction_dependent_constant_vs_scikit_fem']:.1e}; varying in space: {ga['direction_dependent_varying_vs_scikit_fem_higher_order_rule']:.1e} (different integration rule there) |\n")
 w("## Single-CPU removal (geometry)\n")
-g = RM["grip"]; s6 = RM["slots"]["slot6_normal"]
-w(("A straight lift is free of contact in every slot tested (first, middle, last; both orientations). " if all(v["straight_lift_clear"] for v in RM["slots"].values()) else "A straight lift is NOT free of contact in every slot tested. ")
-  + f"The free tilt is {abs(s6['window_seated_deg'][0] - s6['window_seated_deg'][1]):.2f}° when seated and {abs(s6['window_at_half_height_deg'][0] - s6['window_at_half_height_deg'][1]):.2f}° half-way out. "
-  f"{g['cpu_end_exposed_above_side_wall_mm']} mm of each CPU's side edges stand above the {g['side_wall_height_above_floor_mm']:.0f} mm side walls. An interactive 3D model of the box, in which a CPU can be taken out and put back, is in "
-  "[`html/lga3647_cpu_box_interactive_3d.html`](html/lga3647_cpu_box_interactive_3d.html) (download and open in a browser).\n")
 w("![Removal sweep](images/removal_sweep.png)\n")
+g = RM["grip"]; s6 = RM["slots"]["slot6_normal"]
+w("| Item | Result |\n|---|---|")
+w("| Straight lift | " + ("free of contact in every slot tested (first, middle, last; both orientations)" if all(v["straight_lift_clear"] for v in RM["slots"].values()) else "NOT free of contact in every slot tested") + " |")
+w(f"| Free tilt, seated | {abs(s6['window_seated_deg'][0] - s6['window_seated_deg'][1]):.2f}° |")
+w(f"| Free tilt, half-way out | {abs(s6['window_at_half_height_deg'][0] - s6['window_at_half_height_deg'][1]):.2f}° |")
+w(f"| Grip | {g['cpu_end_exposed_above_side_wall_mm']} mm of each CPU's side edges stand above the {g['side_wall_height_above_floor_mm']:.0f} mm side walls |")
+w("| Interactive 3D model | a CPU can be taken out and put back: [`html/lga3647_cpu_box_interactive_3d.html`](html/lga3647_cpu_box_interactive_3d.html) (download and open in a browser) |\n")
 if TIP:
     w("## Tipping over (geometry)\n")
-    w("Tilt at which the centre of gravity passes over the edge of the 68.8 × 129.8 mm footprint:\n")
     w("| State | Mass | Centre of gravity above the table | Tips over a long edge at | Tips over a short edge at |\n|---|---|---|---|---|")
     for k, v in TIP.items():
         if k != "note": w(f"| {k} | {v['mass_g']:.0f} g | {v['centre_of_gravity_height_mm']:.1f} mm | {v['tips_over_a_long_edge_at_deg']:.0f}° | {v['tips_over_a_short_edge_at_deg']:.0f}° |")
-    w("\n" + TIP["note"] + "\n")
+    w("\n- Tilt at which the centre of gravity passes over the edge of the 68.8 × 129.8 mm footprint.")
+    for x in re.split(r"(?<=[.;])\s+(?=[A-Z])", TIP["note"]): w(f"- {x}")
+    w("")
 w("## Solver time\n")
 P1 = PERF["single"]
 w("| Card | Time per solver iteration | Cases run on it | Time of those cases |\n|---|---|---|---|")
@@ -126,17 +161,24 @@ for name, key in (("NVIDIA GeForce RTX 4090", "rtx4090_alone"), ("NVIDIA RTX A30
     lst = by.get(name, [])
     w(f"| {name.replace('NVIDIA ', '').replace('GeForce ', '').replace(' Laptop GPU', '')} | {P1[key]['ms_per_iteration']:.1f} ms | {', '.join(a for a, _ in lst) or 'none'} | {sum(b for _, b in lst) / 60:.1f} min |")
 run = CK.get("load_test_run_2026_11_27")
-if run: w("\nStarted " + run["started"] + "; finished: " + "; ".join(f"{k} {v}" for k, v in run["finished"].items()) + ". " + run["note"])
-w("\nPer-iteration times are from the performance test before the run ([`data/gpu_perf_upright_base.json`](data/gpu_perf_upright_base.json)); case times are from the result files and include reading the G-code where a case was the first on its machine.\n")
+if run:
+    w("\n| Queue | Started | Finished |\n|---|---|---|")
+    for k, v in run["finished"].items(): w(f"| {k} | {run['started']} | {v} |")
+    w("")
+    for x in re.split(r"(?<=[.;])\s+(?=[A-Z])", run["note"]): w(f"- {x}")
+w("- Per-iteration times are from the performance test before the run ([`data/gpu_perf_upright_base.json`](data/gpu_perf_upright_base.json)).")
+w("- Case times are from the result files and include reading the G-code where a case was the first on its machine.\n")
 w("## Not covered\n")
-w("- The lid: stacking, lid resting on the dividers, upside-down and side squeeze were taken out of the plan.")
-w("- Solid-plastic runs and the before/after reinforcement comparison for the upright layout.")
-w("- Other print settings, drops, heat and creep.")
-w("- Bond quality between beads and layers comes from data sheets; the across-bead stiffness is an assumption. Print defects are not modelled.")
-w("- Peak stresses at corners depend on the mesh; both meshes are given where a case was run twice. LC1 and LC2 were run on the standard mesh only.")
+w("| Not covered | Detail |\n|---|---|")
+w("| The lid | stacking, lid resting on the dividers, upside-down and side squeeze were taken out of the plan |")
+w("| Solid plastic | solid-plastic runs and the before/after reinforcement comparison for the upright layout |")
+w("| Other conditions | other print settings, drops, heat and creep |")
+w("| Bond quality | between beads and layers it comes from data sheets; the across-bead stiffness is an assumption |")
+w("| Print defects | not modelled |")
+w("| Corner peaks | depend on the mesh; both meshes are given where a case was run twice; LC1 and LC2 were run on the standard mesh only |\n")
 w("## Reproduce\n")
 w("```sh\nvenv/bin/python src/slice_print_variants.py WORK/gcode baseline          # macOS, Bambu Studio installed\n(cd WORK && SUBDIV=2.5 venv/bin/python src/fea_mesh_stl.py base stl 1.5 0.6 && SUBDIV=2.5 venv/bin/python src/fea_mesh_stl.py base stl_fine 1.2 0.45)\n"
   "PY=venv/bin/python GPUS=\"0\" src/run_printed_queue.sh WORK jobs.txt        # lines: LABEL VARIANT CASE [NAME=value ...] [MESH=folder]\n"
-  "venv/bin/python src/collect_printed_results.py WORK/runs docs/data/as_printed_results.json\nvenv/bin/python src/stress_images.py printed WORK/runs/baseline docs/images/stress_printed\nvenv/bin/python src/build_as_printed_doc.py\n```")
+  "venv/bin/python src/collect_printed_results.py WORK/runs docs/data/as_printed_results.json\nvenv/bin/python src/stress_images.py printed WORK/runs/baseline docs/images/stress_printed\nvenv/bin/python src/as_printed_mesh_chart.py\nvenv/bin/python src/build_as_printed_doc.py\n```")
 open(os.path.join(ROOT, "docs", "as-printed-simulation.md"), "w").write("\n".join(o) + "\n")
 print("written;", len(have), "cases,", len(F), "on the finer mesh,", len(CPU), "cross-check; largest residual", max(r["true_rel_res"] for r in runs))

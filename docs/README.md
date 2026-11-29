@@ -1,6 +1,6 @@
 # docs
 
-Documents in markdown, each led by figures and tables. HTML reports, plans and the 3D page are in [`html/`](html/README.md).
+Documents in markdown, each led by figures and tables; no walls of text (tables, short bullets, figures, mermaid diagrams; raw output folded in `<details>`). HTML reports, plans and the 3D page are in [`html/`](html/README.md).
 
 | File | Content |
 |---|---|
