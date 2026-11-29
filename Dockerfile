@@ -21,7 +21,8 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/python VIRTUAL_ENV=/opt/venv PATH=/opt/venv/bin:$
 # same versions as requirements.txt / requirements-gpu.txt; [ctk] adds the CUDA headers CuPy needs to compile its kernels
 RUN uv venv --python 3.12 /opt/venv \
  && uv pip install --no-cache numpy==2.5.5 scipy==1.18.1 scikit-fem==12.0.2 meshio==5.3.5 manifold3d==3.5.5 trimesh==5.2.2 \
-      shapely==2.2.0 matplotlib==3.11.2 pillow==13.0.0 "cupy-cuda13x[ctk]==14.2.0"
+      shapely==2.2.0 matplotlib==3.11.2 pillow==13.0.0 "cupy-cuda13x[ctk]==14.2.0" \
+      nvmath-python==1.0.1 nvidia-cudss-cu13==0.8.0.10
 
 WORKDIR /app
 COPY src/ src/

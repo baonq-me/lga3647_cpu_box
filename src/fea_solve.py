@@ -1,14 +1,19 @@
 """Linear-elastic FEA of the CPU box: quadratic tetrahedra, stiffness matrix assembled on the GPU
-(gpu_assembly.py), Jacobi-preconditioned conjugate gradients on the same GPU via CuPy.
-usage: [ASM=gpu|cpu] [NPROC=n] [OUT=dir] [GCODE=part.gcode] [SCALE=s] [LOAD_N=n] fea_solve.py CASE DIR
+(gpu_assembly.py), solved on the same GPU with NVIDIA cuDSS (default) or Jacobi-preconditioned conjugate gradients.
+usage: [ASM=gpu|cpu] [SOLVER=cudss|cg] [NPROC=n] [OUT=dir] [GCODE=part.gcode] [SCALE=s] [LOAD_N=n] fea_solve.py CASE[,CASE...] DIR
+Several cases of one part, separated by commas, share one mesh, one material labelling and one matrix assembly.
 DIR holds PART.msh and params_PART.json (from fea_mesh.py or fea_mesh_stl.py); results go to OUT (default DIR).
 Without GCODE the material is solid, isotropic PETG.  With GCODE the material at every quadrature point comes from
 the sliced print (gcode_regions.py, printed_material.py): walls and skins with their bead directions, sparse infill
 as its effective stiffness, unfilled gaps as nearly nothing.  SCALE multiplies all stiffnesses (heat, creep).
 ASM=gpu (default) aborts when no GPU is present.  ASM=cpu: solid material uses a cached matrix from cpu_assembly.py or
 assembles with scikit-fem, the as-printed material is assembled with NumPy; without CuPy the system is solved with
-pyamg multigrid + CG."""
-import sys, os, json, time, types, numpy as np
+pyamg multigrid + CG.
+SOLVER=cudss (default): NVIDIA cuDSS direct solve (Cholesky, nvmath-python); SOLVER=cg: Jacobi-preconditioned CG.  The factorization is kept for the next
+case with the same supports (LC1, LC7, LC8 share theirs: list them together and they cost one factorization).  When the
+factors do not fit in GPU memory, cuDSS keeps them in host memory (hybrid mode); CUDSS_LIMIT_GIB caps the GPU memory it uses.
+Same results as CG within 1e-5 (docs/data/faster_solver_experiment.json)."""
+import sys, os, json, time, types, hashlib, numpy as np
 from skfem import MeshTet, Basis, FacetBasis, ElementVector, ElementTetP2, asm, LinearForm
 from skfem.models.elasticity import linear_elasticity, lame_parameters
 try:
@@ -18,10 +23,13 @@ except Exception:                       # no GPU: algebraic multigrid + CG on th
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_lga3647_box as GEN
 
-CASE, DIR = sys.argv[1], sys.argv[2]
+CASES, DIR = sys.argv[1].split(","), sys.argv[2]; CASE = CASES[0]
+SOLVER = os.environ.get("SOLVER", "cudss")
+if SOLVER not in ("cg", "cudss"): raise SystemExit(f"SOLVER must be cg or cudss, not {SOLVER}")
 OUT = os.environ.get("OUT", DIR); os.makedirs(OUT, exist_ok=True)
 GCODE = os.environ.get("GCODE"); SCALE = float(os.environ.get("SCALE", "1")); PRINTED = GCODE is not None
 part = "base" if "base" in CASE else "lid"
+if any(("base" if "base" in c else "lid") != part for c in CASES): raise SystemExit("all cases of one run must be of the same part")
 B = types.SimpleNamespace(**json.load(open(f"{DIR}/params_{part}.json")))
 E, NU = 1600.0, 0.38
 RHO_G = 1.27e-6 * 9.81                  # weight of solid PETG, N/mm3
@@ -51,9 +59,46 @@ def cg(Kc, fc, x0=None):
     del A, b, x, r, z, p; cp.get_default_memory_pool().free_all_blocks()
     return out, it, rn, true_res
 
+CUDSS = {}                              # the last factorization: key (supports, contact springs) -> solver
+def cudss_solve(Kc, fc, key):
+    """Direct solve with cuDSS; returns the solution and the timings.  Hybrid memory mode when the factors do not fit."""
+    from nvmath.sparse.advanced import DirectSolver, DirectSolverOptions, DirectSolverMatrixType, ExecutionCUDA, HybridMemoryModeOptions
+    sync = cp.cuda.Device().synchronize; info = {}; b = cp.asarray(fc)
+    if key in CUDSS:
+        s = CUDSS[key]; t = time.time(); s.reset_operands(b=b); x = s.solve(); sync()
+        info.update(cudss_reused_factorization=True, cudss_solve_s=round(time.time() - t, 3))
+    else:
+        for old in CUDSS.values(): old.free()
+        CUDSS.clear(); cp.get_default_memory_pool().free_all_blocks()                  # assembly leaves several GiB in CuPy's pool
+        cp.cuda.runtime.memPoolTrimTo(cp.cuda.runtime.deviceGetDefaultMemPool(cp.cuda.Device().id), 0); sync()   # cuDSS frees into CUDA's default pool, which keeps it
+        A = csp.csr_matrix(Kc)
+        def make(hybrid):
+            lim = None
+            if hybrid:
+                env = os.environ.get("CUDSS_LIMIT_GIB")                                  # else free GPU memory - 3 GiB
+                lim = int((float(env) if env else max(4.0, cp.cuda.runtime.memGetInfo()[0] / 2**30 - 3.0)) * 2**30)
+                info["cudss_device_limit_gib"] = round(lim / 2**30, 2)
+            s = DirectSolver(A, b, options=DirectSolverOptions(sparse_system_type=DirectSolverMatrixType.SPD),
+                             execution=ExecutionCUDA(hybrid_memory_mode_options=HybridMemoryModeOptions(hybrid_memory_mode=hybrid, hybrid_device_memory_limit=lim)))
+            t = time.time(); s.plan(); sync(); est = s.plan_info.memory_estimates
+            return s, round(time.time() - t, 1), {k: round(float(est[k]) / 2**30, 2) for k in est.dtype.names if k != "reserved"}
+        hybrid = bool(os.environ.get("CUDSS_LIMIT_GIB")); free = cp.cuda.runtime.memGetInfo()[0] / 2**30
+        s, tp, est = make(hybrid)
+        log(f"cuDSS analysis {tp} s; needs {est['peak_device_memory']:.1f} GiB on the GPU ({free:.1f} GiB free), hybrid {hybrid}")
+        if not hybrid and est["peak_device_memory"] > free - 1.0:                   # does not fit: factors in host memory
+            s.free(); hybrid = True; s, tp2, est = make(True); tp += tp2
+            log(f"cuDSS factors do not fit on the GPU: hybrid mode, {est['peak_device_memory']:.1f} GiB on the GPU, {est['peak_host_memory']:.1f} GiB in host memory")
+        t = time.time(); s.factorize(); sync(); tf = time.time() - t
+        t = time.time(); x = s.solve(); sync(); ts = time.time() - t
+        info.update(cudss_reused_factorization=False, cudss_hybrid=hybrid, cudss_analysis_s=tp, cudss_factorize_s=round(tf, 1), cudss_solve_s=round(ts, 3),
+                    cudss_peak_device_gib=est["peak_device_memory"], cudss_peak_host_gib=est["peak_host_memory"])
+        log(f"cuDSS factorization {tf:.1f} s, solve {ts:.2f} s"); CUDSS[key] = s
+    out = cp.asnumpy(x).ravel(); del b, x
+    return out, info
+
 def solve(m, ib, K, f, D, note, kdiag=None, x0=None, excl=0.0, extra=None, write=True):
     """kdiag: springs to ground added to the diagonal (contact); excl: stresses nearer than this to a support are left out of the 'away' peaks."""
-    I = ib.complement_dofs(D)
+    I = ib.complement_dofs(D); sinfo = {}
     Kc = K[I][:, I].tocsr(); fc = f[I]
     if kdiag is not None: Kc = (Kc + sps.diags(kdiag[I])).tocsr()
     if cp is None:
@@ -69,9 +114,15 @@ def solve(m, ib, K, f, D, note, kdiag=None, x0=None, excl=0.0, extra=None, write
         true_res = float(np.linalg.norm(fc - Kc @ uc) / np.linalg.norm(fc)); rn = true_res
         log(f"AMG-CG done: {it} it, true residual {true_res:.1e}")
     else:
-        log(f"free dofs {len(I)}, nnz {Kc.nnz}; moving to GPU {cp.cuda.Device().id} ({cp.cuda.runtime.getDeviceProperties(cp.cuda.Device().id)['name'].decode()})")
-        uc, it, rn, true_res = cg(Kc, fc, None if x0 is None else x0[I])
-        log(f"CG done: {it} it, rel res {rn:.1e}, true residual {true_res:.1e}")
+        log(f"free dofs {len(I)}, nnz {Kc.nnz}; moving to GPU {cp.cuda.Device().id} ({cp.cuda.runtime.getDeviceProperties(cp.cuda.Device().id)['name'].decode()}), solver {SOLVER}")
+        if SOLVER == "cudss":
+            key = hashlib.md5(np.ascontiguousarray(D).tobytes() + (b"" if kdiag is None else np.ascontiguousarray(kdiag).tobytes())).hexdigest()
+            uc, sinfo = cudss_solve(Kc, fc, key); it = 0
+            true_res = rn = float(np.linalg.norm(fc - Kc @ uc) / np.linalg.norm(fc))   # on the CPU, in float64
+            log(f"cuDSS done: true residual {true_res:.1e}")
+        else:
+            uc, it, rn, true_res = cg(Kc, fc, None if x0 is None else x0[I])
+            log(f"CG done: {it} it, rel res {rn:.1e}, true residual {true_res:.1e}")
     u = np.zeros(ib.N); u[I] = uc
     cen = m.p[:, m.t].mean(1); more = {}
     if PRINTED:
@@ -113,7 +164,8 @@ def solve(m, ib, K, f, D, note, kdiag=None, x0=None, excl=0.0, extra=None, write
                vm_max_away_from_supports=float(vme[kf]), vm_away_at=at(kf),
                szz_tension_max=float(szz[kz]), szz_at=at(kz),
                szz_tension_max_away=float(szz[kzf]), szz_away_at=at(kzf), szz_compression_max_away=float(-szz[kcf]), szz_compression_at=at(kcf),
-               disp_max=float(disp[kd]), disp_at=[round(float(v), 1) for v in m.p[:, kd]], strain_energy_Nmm=float(0.5 * f @ u), **more, **(extra or {}))
+               disp_max=float(disp[kd]), disp_at=[round(float(v), 1) for v in m.p[:, kd]], strain_energy_Nmm=float(0.5 * f @ u),
+               solver=SOLVER if cp is not None else "amg-cpu", **sinfo, **more, **(extra or {}))
     res["seconds"] = round(time.time() - T0)
     if write:
         log(json.dumps(res))
@@ -136,7 +188,6 @@ def one_y(v, w): return v.value[1]
 def one_z(v, w): return v.value[2]
 ONE = (one_x, one_y, one_z)
 
-SUF = os.environ.get("SUF", "")
 m = MeshTet.load(f"{DIR}/{part}.msh")
 ib = Basis(m, ElementVector(ElementTetP2()))
 log(CASE, "mesh", m.t.shape[1], "tets; assembling")
@@ -223,84 +274,86 @@ def drop(d, D, loads, mass_kg, note, excl):
                                                  across_bead_tension_peak=a * res.get("across_bead_tension_max_away", 0.0), deflection_peak_mm=a * res["disp_max"])
     solve(m, ib, K, f, D, note, excl=excl, extra=ex, x0=u)
 
-if part == "base":
-    floor = m.facets_satisfying(lambda x: (np.abs(x[2] - B.ZF) < TOL) & (np.abs(x[0]) < hx) & slot_y(x[1]), boundaries_only=True)
-    a = asm(one_z, FacetBasis(m, ib.elem, facets=floor))
-    f_cpu = -(B.N * W_CPU / a.sum()) * a
-    fg = FG_Z
-    Zt = B.ZF + GEN.H_PLATE
-    def divider_y(k): return B.Y0 + B.PITCH * (k - 1) + B.GAP + B.RAIL            # land-side face of divider k (between slots k and k+1)
-    if CASE == "LC1_base_on_table":
-        solve(m, ib, K, fg + f_cpu, ib.get_dofs(lambda x: x[2] < TOL).all(), f"bottom fully supported; {B.N} CPUs + self-weight")
-    if CASE == "LC2_base_carried_by_ends":
-        D = ib.get_dofs(lambda x: (x[2] < TOL) & (np.abs(x[1]) > B.OUT_Y / 2 - 10)).all()
-        solve(m, ib, K, fg + f_cpu, D, f"supported only on 10 mm strips at both short ends; {B.N} CPUs + self-weight")
-    if CASE == "LC3_base_held_one_end":
-        D = ib.get_dofs(lambda x: (x[1] < -B.OUT_Y / 2 + 25) & (x[2] < B.SHOULDER + TOL) & ((x[2] < TOL) | (np.abs(x[0]) > B.OUT_X / 2 - TOL))).all()
-        solve(m, ib, K, fg + f_cpu, D, f"gripped at one short end of the plinth only (25 mm); {B.N} CPUs + self-weight")
-    if CASE == "LC4_base_on_end_cpus_on_rails":
-        rails = m.facets_satisfying(lambda x: (np.abs(((x[1] - B.Y0) % B.PITCH) - B.GAP) < TOL) & (np.abs(x[0]) < hx) & (x[2] > B.ZF), boundaries_only=True)
-        ay = asm(one_y, FacetBasis(m, ib.elem, facets=rails))
-        D = ib.get_dofs(lambda x: x[1] > B.OUT_Y / 2 - TOL).all()
-        solve(m, ib, K, FG_Y + (B.N * W_CPU / ay.sum()) * ay, D, "box standing on one short end; CPU weight carried by rails/dividers")
-    if CASE == "LC4b_base_on_long_side":          # box lying on one long side: the CPUs rest with a side edge on that side wall
-        ax = facet_load(lambda x: (np.abs(x[0] + hx) < TOL) & (x[2] > B.ZF) & slot_y(x[1]))[0]
-        D = ib.get_dofs(lambda x: (x[0] < -B.OUT_X / 2 + TOL) & (x[2] < B.SHOULDER + TOL)).all()        # only the plinth's side face touches the table: the upper wall is set back
-        if FG is None: raise SystemExit("LC4b needs the as-printed model (GCODE=)")
-        solve(m, ib, K, -FG[0] - (B.N * W_CPU / ax.sum()) * ax, D, f"base lying on one long side, resting on the plinth's side face only; {B.N} CPUs on the lower side wall + self-weight")
-    if CASE == "LC7_base_divider_lever_10N":      # a CPU levered against the top edge of the middle divider while it is pulled out
-        yB = divider_y(B.N // 2)
-        ay = facet_load(lambda x: (np.abs(x[2] - Zt) < TOL) & (x[1] > yB - TOL) & (x[1] < yB + GEN.PLATE + TOL) & (np.abs(x[0]) < 10))[1]
-        solve(m, ib, K, (10.0 / ay.sum()) * ay, ib.get_dofs(lambda x: x[2] < TOL).all(), "10 N sideways (+y) on 20 mm of the top edge of the middle divider; bottom supported")
-    if CASE == "LC8_base_rail_segment_10N":       # the same pull, bearing on one top rail segment only
-        yB = divider_y(B.N // 2)
-        ay = facet_load(lambda x: (np.abs(x[1] - (yB - B.RAIL)) < TOL) & (x[0] > GEN.SEG_X[0] - TOL) & (x[0] < GEN.SEG_X[1] + TOL) & (x[2] > B.ZF + GEN.SEG_Z0 - TOL))[1]
-        solve(m, ib, K, (10.0 / ay.sum()) * ay, ib.get_dofs(lambda x: x[2] < TOL).all(), "10 N (+y) on the face of one top rail segment of the middle divider; bottom supported")
-    if CASE.startswith("DROP_base"):
-        LID_KG = float(os.environ.get("LID_G", "79.9")) / 1000; m_tot = MASS_G / 1000 + B.N * 0.112 + LID_KG
-        sh = facet_load(lambda x: (np.abs(x[2] - B.SHOULDER) < TOL) & ((np.abs(x[0]) > GEN.UP_X / 2) | (np.abs(x[1]) > GEN.UP_Y / 2)))
-        rails = facet_load(lambda x: (np.abs(((x[1] - B.Y0) % B.PITCH) - B.GAP) < TOL) & (np.abs(x[0]) < hx) & (x[2] > B.ZF))[1]
-        side = facet_load(lambda x: (np.abs(x[0] + hx) < TOL) & (x[2] > B.ZF) & slot_y(x[1]))[0]
-        ox, oy = B.OUT_X / 2, B.OUT_Y / 2
-        cfg = {"DROP_base_bottom_flat": ((0, 0, -1), lambda x: x[2] < TOL, 0.0, "lands flat on its bottom"),
-               "DROP_base_long_edge": ((-ox, 0, -CG_Z), lambda x: (x[0] < -ox + 1.5) & (x[2] < 1.5), 8.0, "lands on a long bottom edge"),
-               "DROP_base_short_edge": ((0, oy, -CG_Z), lambda x: (x[1] > oy - 1.5) & (x[2] < 1.5), 8.0, "lands on a short bottom edge"),
-               "DROP_base_corner": ((-ox, oy, -CG_Z), lambda x: (x[0] + ox) ** 2 + (x[1] - oy) ** 2 + x[2] ** 2 < 4.0 ** 2, 8.0, "lands on a bottom corner")}[CASE]
-        d = unit(cfg[0]); wc = B.N * W_CPU; wl = LID_KG * 9.81
-        loads = [FG[0] * d[0] + FG[1] * d[1] + FG[2] * d[2], (-d[2] * wc / a.sum()) * -a, (d[1] * wc / rails.sum()) * rails, (d[0] * wc / side.sum()) * side] + [(d[c] * wl / sh[c].sum()) * sh[c] for c in range(3)]
-        drop(d, ib.get_dofs(cfg[1]).all(), loads, m_tot, f"closed, loaded box {cfg[3]}; base with {B.N} CPUs and the lid's weight, decelerating at 1 g", cfg[2])
-else:
-    rim = ib.get_dofs(lambda x: x[2] < B.SHOULDER + TOL).all()
-    top = m.facets_satisfying(lambda x: np.abs(x[2] - B.Z_TOTAL) < TOL, boundaries_only=True)
-    ceil = m.facets_satisfying(lambda x: np.abs(x[2] - B.Z_CEIL) < TOL, boundaries_only=True)
-    at = asm(one_z, FacetBasis(m, ib.elem, facets=top)); ac = asm(one_z, FacetBasis(m, ib.elem, facets=ceil))
-    if CASE == "LC5_lid_stack_100N":
-        solve(m, ib, K, -(100.0 / at.sum()) * at + FG_Z, rim, "100 N spread on lid top, lid on base shoulder (dividers not counted)")
-    if CASE == "LC6_lid_inverted_cpus":
-        solve(m, ib, K, (B.N * W_CPU / ac.sum()) * ac, rim, f"inverted: {B.N} CPUs on the lid ceiling, lid held at rim")
-    if CASE == "LC5_lid_stack_contact":           # as LC5, but the ceiling may come to rest on the divider tops once the gap closes
-        P = float(os.environ.get("LOAD_N", "100")); SUF = f"_{P:.0f}N"; gap = GEN.CEIL_GAP; f = -(P / at.sum()) * at + FG_Z
-        X = ib.doflocs; zd = np.concatenate([ib.nodal_dofs[2], ib.edge_dofs[2]]); yrel = (X[1, zd] - B.Y0) % B.PITCH
-        cand = zd[(np.abs(X[2, zd] - B.Z_CEIL) < TOL) & (np.abs(X[0, zd]) < GEN.PLATE_UP - 1.5) & ((yrel >= B.GAP + B.RAIL) | (np.abs(X[1, zd]) > B.IN_Y / 2))]
-        kn = 1000.0; active = np.zeros(len(cand), bool); u = None                  # N/mm per contact point
-        for it_c in range(15):
+for CASE in CASES:                            # cases of one part share the mesh and the matrix (and, with cuDSS, the factorization)
+    SUF = os.environ.get("SUF", ""); log("case", CASE)
+    if part == "base":
+        floor = m.facets_satisfying(lambda x: (np.abs(x[2] - B.ZF) < TOL) & (np.abs(x[0]) < hx) & slot_y(x[1]), boundaries_only=True)
+        a = asm(one_z, FacetBasis(m, ib.elem, facets=floor))
+        f_cpu = -(B.N * W_CPU / a.sum()) * a
+        fg = FG_Z
+        Zt = B.ZF + GEN.H_PLATE
+        def divider_y(k): return B.Y0 + B.PITCH * (k - 1) + B.GAP + B.RAIL            # land-side face of divider k (between slots k and k+1)
+        if CASE == "LC1_base_on_table":
+            solve(m, ib, K, fg + f_cpu, ib.get_dofs(lambda x: x[2] < TOL).all(), f"bottom fully supported; {B.N} CPUs + self-weight")
+        if CASE == "LC2_base_carried_by_ends":
+            D = ib.get_dofs(lambda x: (x[2] < TOL) & (np.abs(x[1]) > B.OUT_Y / 2 - 10)).all()
+            solve(m, ib, K, fg + f_cpu, D, f"supported only on 10 mm strips at both short ends; {B.N} CPUs + self-weight")
+        if CASE == "LC3_base_held_one_end":
+            D = ib.get_dofs(lambda x: (x[1] < -B.OUT_Y / 2 + 25) & (x[2] < B.SHOULDER + TOL) & ((x[2] < TOL) | (np.abs(x[0]) > B.OUT_X / 2 - TOL))).all()
+            solve(m, ib, K, fg + f_cpu, D, f"gripped at one short end of the plinth only (25 mm); {B.N} CPUs + self-weight")
+        if CASE == "LC4_base_on_end_cpus_on_rails":
+            rails = m.facets_satisfying(lambda x: (np.abs(((x[1] - B.Y0) % B.PITCH) - B.GAP) < TOL) & (np.abs(x[0]) < hx) & (x[2] > B.ZF), boundaries_only=True)
+            ay = asm(one_y, FacetBasis(m, ib.elem, facets=rails))
+            D = ib.get_dofs(lambda x: x[1] > B.OUT_Y / 2 - TOL).all()
+            solve(m, ib, K, FG_Y + (B.N * W_CPU / ay.sum()) * ay, D, "box standing on one short end; CPU weight carried by rails/dividers")
+        if CASE == "LC4b_base_on_long_side":          # box lying on one long side: the CPUs rest with a side edge on that side wall
+            ax = facet_load(lambda x: (np.abs(x[0] + hx) < TOL) & (x[2] > B.ZF) & slot_y(x[1]))[0]
+            D = ib.get_dofs(lambda x: (x[0] < -B.OUT_X / 2 + TOL) & (x[2] < B.SHOULDER + TOL)).all()        # only the plinth's side face touches the table: the upper wall is set back
+            if FG is None: raise SystemExit("LC4b needs the as-printed model (GCODE=)")
+            solve(m, ib, K, -FG[0] - (B.N * W_CPU / ax.sum()) * ax, D, f"base lying on one long side, resting on the plinth's side face only; {B.N} CPUs on the lower side wall + self-weight")
+        if CASE == "LC7_base_divider_lever_10N":      # a CPU levered against the top edge of the middle divider while it is pulled out
+            yB = divider_y(B.N // 2)
+            ay = facet_load(lambda x: (np.abs(x[2] - Zt) < TOL) & (x[1] > yB - TOL) & (x[1] < yB + GEN.PLATE + TOL) & (np.abs(x[0]) < 10))[1]
+            solve(m, ib, K, (10.0 / ay.sum()) * ay, ib.get_dofs(lambda x: x[2] < TOL).all(), "10 N sideways (+y) on 20 mm of the top edge of the middle divider; bottom supported")
+        if CASE == "LC8_base_rail_segment_10N":       # the same pull, bearing on one top rail segment only
+            yB = divider_y(B.N // 2)
+            ay = facet_load(lambda x: (np.abs(x[1] - (yB - B.RAIL)) < TOL) & (x[0] > GEN.SEG_X[0] - TOL) & (x[0] < GEN.SEG_X[1] + TOL) & (x[2] > B.ZF + GEN.SEG_Z0 - TOL))[1]
+            solve(m, ib, K, (10.0 / ay.sum()) * ay, ib.get_dofs(lambda x: x[2] < TOL).all(), "10 N (+y) on the face of one top rail segment of the middle divider; bottom supported")
+        if CASE.startswith("DROP_base"):
+            LID_KG = float(os.environ.get("LID_G", "79.9")) / 1000; m_tot = MASS_G / 1000 + B.N * 0.112 + LID_KG
+            sh = facet_load(lambda x: (np.abs(x[2] - B.SHOULDER) < TOL) & ((np.abs(x[0]) > GEN.UP_X / 2) | (np.abs(x[1]) > GEN.UP_Y / 2)))
+            rails = facet_load(lambda x: (np.abs(((x[1] - B.Y0) % B.PITCH) - B.GAP) < TOL) & (np.abs(x[0]) < hx) & (x[2] > B.ZF))[1]
+            side = facet_load(lambda x: (np.abs(x[0] + hx) < TOL) & (x[2] > B.ZF) & slot_y(x[1]))[0]
+            ox, oy = B.OUT_X / 2, B.OUT_Y / 2
+            cfg = {"DROP_base_bottom_flat": ((0, 0, -1), lambda x: x[2] < TOL, 0.0, "lands flat on its bottom"),
+                   "DROP_base_long_edge": ((-ox, 0, -CG_Z), lambda x: (x[0] < -ox + 1.5) & (x[2] < 1.5), 8.0, "lands on a long bottom edge"),
+                   "DROP_base_short_edge": ((0, oy, -CG_Z), lambda x: (x[1] > oy - 1.5) & (x[2] < 1.5), 8.0, "lands on a short bottom edge"),
+                   "DROP_base_corner": ((-ox, oy, -CG_Z), lambda x: (x[0] + ox) ** 2 + (x[1] - oy) ** 2 + x[2] ** 2 < 4.0 ** 2, 8.0, "lands on a bottom corner")}[CASE]
+            d = unit(cfg[0]); wc = B.N * W_CPU; wl = LID_KG * 9.81
+            loads = [FG[0] * d[0] + FG[1] * d[1] + FG[2] * d[2], (-d[2] * wc / a.sum()) * -a, (d[1] * wc / rails.sum()) * rails, (d[0] * wc / side.sum()) * side] + [(d[c] * wl / sh[c].sum()) * sh[c] for c in range(3)]
+            drop(d, ib.get_dofs(cfg[1]).all(), loads, m_tot, f"closed, loaded box {cfg[3]}; base with {B.N} CPUs and the lid's weight, decelerating at 1 g", cfg[2])
+    else:
+        rim = ib.get_dofs(lambda x: x[2] < B.SHOULDER + TOL).all()
+        top = m.facets_satisfying(lambda x: np.abs(x[2] - B.Z_TOTAL) < TOL, boundaries_only=True)
+        ceil = m.facets_satisfying(lambda x: np.abs(x[2] - B.Z_CEIL) < TOL, boundaries_only=True)
+        at = asm(one_z, FacetBasis(m, ib.elem, facets=top)); ac = asm(one_z, FacetBasis(m, ib.elem, facets=ceil))
+        if CASE == "LC5_lid_stack_100N":
+            solve(m, ib, K, -(100.0 / at.sum()) * at + FG_Z, rim, "100 N spread on lid top, lid on base shoulder (dividers not counted)")
+        if CASE == "LC6_lid_inverted_cpus":
+            solve(m, ib, K, (B.N * W_CPU / ac.sum()) * ac, rim, f"inverted: {B.N} CPUs on the lid ceiling, lid held at rim")
+        if CASE == "LC5_lid_stack_contact":           # as LC5, but the ceiling may come to rest on the divider tops once the gap closes
+            P = float(os.environ.get("LOAD_N", "100")); SUF = f"_{P:.0f}N"; gap = GEN.CEIL_GAP; f = -(P / at.sum()) * at + FG_Z
+            X = ib.doflocs; zd = np.concatenate([ib.nodal_dofs[2], ib.edge_dofs[2]]); yrel = (X[1, zd] - B.Y0) % B.PITCH
+            cand = zd[(np.abs(X[2, zd] - B.Z_CEIL) < TOL) & (np.abs(X[0, zd]) < GEN.PLATE_UP - 1.5) & ((yrel >= B.GAP + B.RAIL) | (np.abs(X[1, zd]) > B.IN_Y / 2))]
+            kn = 1000.0; active = np.zeros(len(cand), bool); u = None                  # N/mm per contact point
+            for it_c in range(15):
+                kd = np.zeros(ib.N); kd[cand[active]] = kn; fc = f.copy(); fc[cand[active]] += kn * -gap
+                u, res = solve(m, ib, K, fc, rim, "", kdiag=kd, x0=u, write=False)
+                new = u[cand] < -gap; log(f"contact pass {it_c}: {int(active.sum())} points in contact -> {int(new.sum())}, lowest ceiling point {u[cand].min():.4f} mm")
+                if (new == active).all(): break
+                active = new
+            force = float((kn * (-gap - u[cand[active]])).sum())
             kd = np.zeros(ib.N); kd[cand[active]] = kn; fc = f.copy(); fc[cand[active]] += kn * -gap
-            u, res = solve(m, ib, K, fc, rim, "", kdiag=kd, x0=u, write=False)
-            new = u[cand] < -gap; log(f"contact pass {it_c}: {int(active.sum())} points in contact -> {int(new.sum())}, lowest ceiling point {u[cand].min():.4f} mm")
-            if (new == active).all(): break
-            active = new
-        force = float((kn * (-gap - u[cand[active]])).sum())
-        kd = np.zeros(ib.N); kd[cand[active]] = kn; fc = f.copy(); fc[cand[active]] += kn * -gap
-        solve(m, ib, K, fc, rim, f"{P:.0f} N spread on lid top, lid on base shoulder; ceiling may rest on divider tops after the {gap} mm gap closes (dividers rigid)", kdiag=kd, x0=u,
-              extra=dict(load_N=P, contact_points=int(active.sum()), candidate_points=int(len(cand)), contact_force_N=force, contact_passes=it_c + 1, deepest_penetration_mm=float(max(0.0, (-gap - u[cand]).max()))))
-    if CASE.startswith("DROP_lid"):
-        BASE_KG = float(os.environ.get("BASE_G", "178.8")) / 1000; m_tot = MASS_G / 1000 + B.N * 0.112 + BASE_KG
-        xw, yw = GEN.UP_X / 2 + GEN.LID_CLR, GEN.UP_Y / 2 + GEN.LID_CLR; ox, oy = B.OUT_X / 2, B.OUT_Y / 2; up = B.Z_TOTAL - CG_Z
-        rimf = facet_load(lambda x: np.abs(x[2] - B.SHOULDER) < TOL)[2]
-        wx = facet_load(lambda x: (np.abs(x[0] + xw) < TOL) & (x[2] < B.Z_CEIL - 3.5))[0]; wy = facet_load(lambda x: (np.abs(x[1] - yw) < TOL) & (x[2] < B.Z_CEIL - 2))[1]
-        cfg = {"DROP_lid_top_flat": ((0, 0, 1), lambda x: x[2] > B.Z_TOTAL - TOL, 0.0, "lands flat on the lid top"),
-               "DROP_lid_long_edge": ((-ox, 0, up), lambda x: (x[0] < -ox + 1.5) & (x[2] > B.Z_TOTAL - 1.5), 8.0, "lands on a long top edge of the lid"),
-               "DROP_lid_corner": ((-ox, oy, up), lambda x: (x[0] + ox) ** 2 + (x[1] - oy) ** 2 + (x[2] - B.Z_TOTAL) ** 2 < 4.0 ** 2, 8.0, "lands on a top corner of the lid")}[CASE]
-        d = unit(cfg[0]); wc = B.N * W_CPU; wb = BASE_KG * 9.81
-        loads = [FG[0] * d[0] + FG[1] * d[1] + FG[2] * d[2], (d[2] * wc / ac.sum()) * ac, (d[2] * wb / rimf.sum()) * rimf, (d[0] * (wc + wb) / wx.sum()) * wx, (d[1] * (wc + wb) / wy.sum()) * wy]
-        drop(d, ib.get_dofs(cfg[1]).all(), loads, m_tot, f"closed, loaded box upside down, {cfg[3]}; lid carrying the base and {B.N} CPUs, decelerating at 1 g", cfg[2])
+            solve(m, ib, K, fc, rim, f"{P:.0f} N spread on lid top, lid on base shoulder; ceiling may rest on divider tops after the {gap} mm gap closes (dividers rigid)", kdiag=kd, x0=u,
+                  extra=dict(load_N=P, contact_points=int(active.sum()), candidate_points=int(len(cand)), contact_force_N=force, contact_passes=it_c + 1, deepest_penetration_mm=float(max(0.0, (-gap - u[cand]).max()))))
+        if CASE.startswith("DROP_lid"):
+            BASE_KG = float(os.environ.get("BASE_G", "178.8")) / 1000; m_tot = MASS_G / 1000 + B.N * 0.112 + BASE_KG
+            xw, yw = GEN.UP_X / 2 + GEN.LID_CLR, GEN.UP_Y / 2 + GEN.LID_CLR; ox, oy = B.OUT_X / 2, B.OUT_Y / 2; up = B.Z_TOTAL - CG_Z
+            rimf = facet_load(lambda x: np.abs(x[2] - B.SHOULDER) < TOL)[2]
+            wx = facet_load(lambda x: (np.abs(x[0] + xw) < TOL) & (x[2] < B.Z_CEIL - 3.5))[0]; wy = facet_load(lambda x: (np.abs(x[1] - yw) < TOL) & (x[2] < B.Z_CEIL - 2))[1]
+            cfg = {"DROP_lid_top_flat": ((0, 0, 1), lambda x: x[2] > B.Z_TOTAL - TOL, 0.0, "lands flat on the lid top"),
+                   "DROP_lid_long_edge": ((-ox, 0, up), lambda x: (x[0] < -ox + 1.5) & (x[2] > B.Z_TOTAL - 1.5), 8.0, "lands on a long top edge of the lid"),
+                   "DROP_lid_corner": ((-ox, oy, up), lambda x: (x[0] + ox) ** 2 + (x[1] - oy) ** 2 + (x[2] - B.Z_TOTAL) ** 2 < 4.0 ** 2, 8.0, "lands on a top corner of the lid")}[CASE]
+            d = unit(cfg[0]); wc = B.N * W_CPU; wb = BASE_KG * 9.81
+            loads = [FG[0] * d[0] + FG[1] * d[1] + FG[2] * d[2], (d[2] * wc / ac.sum()) * ac, (d[2] * wb / rimf.sum()) * rimf, (d[0] * (wc + wb) / wx.sum()) * wx, (d[1] * (wc + wb) / wy.sum()) * wy]
+            drop(d, ib.get_dofs(cfg[1]).all(), loads, m_tot, f"closed, loaded box upside down, {cfg[3]}; lid carrying the base and {B.N} CPUs, decelerating at 1 g", cfg[2])

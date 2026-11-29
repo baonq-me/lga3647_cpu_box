@@ -74,8 +74,11 @@ outside the repository, never in it.
   constants and writes `VARIANT/PART.msh` + `params_PART.json`. A variant whose
   name starts with `baseline` leaves the reinforcement features out.
 - `src/fea_solve.py`: the six load cases (`LC1`–`LC6`), loads and supports,
-  conjugate-gradient solve on the GPU, stress recovery, `res_*.json` and
-  `field_*.npz`.
+  solve on the GPU, stress recovery, `res_*.json` and `field_*.npz`. The
+  default solver is NVIDIA cuDSS (direct; hybrid host/device memory when the
+  factors do not fit); `SOLVER=cg` gives the Jacobi conjugate gradients.
+  Cases of one part given as `LC1,LC7,LC8` run in one process and reuse the
+  factorization.
 - `src/gpu_assembly.py`: stiffness matrix for quadratic tetrahedra with CuPy,
   in scikit-fem's degree-of-freedom numbering.
 - `src/cpu_assembly.py`: multi-process scikit-fem assembly, used for timing

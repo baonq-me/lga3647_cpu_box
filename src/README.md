@@ -8,7 +8,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `make_lga3647_cpu.py` | simplified CPU model, `models/lga3647_cpu_model.stl` |
 | `fea_mesh.py` | gmsh meshes rebuilt from the generator's constants (solid-plastic study) |
 | `fea_mesh_stl.py` | tetrahedral mesh of a part taken from its STL (as-printed study); rejects flat tetrahedra |
-| `fea_solve.py` | load cases, supports, GPU conjugate-gradient solve, stresses; `GCODE=` switches to the as-printed material |
+| `fea_solve.py` | load cases, supports, GPU solve: cuDSS direct by default (several cases per run share one factorization), `SOLVER=cg` for Jacobi conjugate gradients, stresses; `GCODE=` switches to the as-printed material |
 | `gpu_assembly.py` | stiffness-matrix assembly on NVIDIA GPUs with CuPy, same numbering as scikit-fem |
 | `mlx_assembly.py` | the same assembly on an Apple GPU with MLX (float32), benchmark only |
 | `cpu_assembly.py` | multi-process scikit-fem assembly (timing comparison, CPU fallback) |

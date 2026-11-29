@@ -60,6 +60,8 @@ A single run without the queue:
 `GCODE=WORK/gcode/baseline/base.gcode OUT=WORK/runs/x venv/bin/python src/fea_solve.py LC3_base_held_one_end WORK/stl`
 (without `GCODE` the material is solid plastic: screening only).
 
+The default solver is NVIDIA cuDSS, with the standard mesh (`stl`) as the default mesh: same results as CG within 1e-5, 6.5× faster per case on the standard mesh. `SOLVER=cg` (on a job line or the command) gives the Jacobi CG. List `LC1_base_on_table,LC7_base_divider_lever_10N,LC8_base_rail_segment_10N` as one case: same supports, one factorization (18.8× faster than three CG runs). Source: `docs/data/faster_solver_experiment.json`.
+
 ## 3. Job list
 
 One line per run: `LABEL VARIANT CASE [NAME=value ...] [MESH=folder]`. Labels `baseline` / `baseline_fine` keep the two meshes apart.

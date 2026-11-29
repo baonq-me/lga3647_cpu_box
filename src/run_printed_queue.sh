@@ -5,6 +5,7 @@
 # WORKDIR holds stl/{base,lid}.msh (fea_mesh_stl.py) and gcode/VARIANT/{base,lid}.gcode (slice_print_variants.py).
 # Give each GPU its own job list (GPUS="0" ... jobs_4090.txt, GPUS="1" ... jobs_a3000.txt) to allocate cases by card speed.
 # JOBS.txt lines:  LABEL VARIANT CASE [NAME=value ...] [MESH=folder]     VARIANT "-" = solid material; "strip" as CASE runs the lid-strip check.
+# CASE may list several cases of one part (LC1_base_on_table,LC7_base_divider_lever_10N); the default cuDSS solver factorizes once for cases with the same supports (SOLVER=cg on a job line: CG).
 SRC=$(cd "$(dirname "$0")" && pwd); PY=${PY:-python}; GPUS=${GPUS:-0}
 case "$PY" in */*) PY="$(cd "$(dirname "$PY")" && pwd)/$(basename "$PY")";; esac
 JOBS=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); cd "$1" || exit 1

@@ -1,3 +1,6 @@
 # GPU assembly and solver (NVIDIA GPU, CUDA 13 runtime)
 -r requirements.txt
 cupy-cuda13x==14.2.0
+# SOLVER=cudss in fea_solve.py: NVIDIA cuDSS direct solver
+nvmath-python==1.0.1
+nvidia-cudss-cu13==0.8.0.10
