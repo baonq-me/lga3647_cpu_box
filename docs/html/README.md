@@ -4,6 +4,7 @@ HTML pages. All are static (no JavaScript) except the 3D page; download them to 
 
 | File | Content |
 |---|---|
+| `lga3647_cpu_box_faster_solver_experiment_plan.html` | plan: faster load-test solve on one RTX 4090 (Jacobi baseline, SA-AMG with rigid-body modes on CPU and GPU, cuDSS direct solve, mixed precision), not yet run |
 | `lga3647_cpu_box_thinner_walls_report.html` | report: three thinner-wall variants compared, the box of 2026-11-28 (1.8 mm side walls, 3.0 mm end walls) case by case |
 | `lga3647_cpu_box_upright_base_load_test_report.html` | report: load test of the printed upright base with 3.0 mm walls |
 | `lga3647_cpu_box_visual_report_reinforcement_petg_strength.html` | report: solid-plastic results and reinforcement of the earlier layout |

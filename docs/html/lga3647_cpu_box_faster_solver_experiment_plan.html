@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faster Solver Experiment Plan</title><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#c9c6bd;--card:#fff;--line:#e4e1d8;--acc:#257de0;--acc2:#f47230;--ok:#3f8f5a;--bad:#c0503a;--soft:#6b6f76;--cpu:#d49a3a;--new:#7a5bc7;--setup:#9aa0a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--cpu:#d9a54d;--new:#9a80e0;--setup:#6c7178}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--cpu:#d9a54d;--new:#9a80e0;--setup:#6c7178}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px 16px}
+main{max-width:1040px;margin:auto} h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:30px 0 8px} .sub{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top} th{color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto} .num{text-align:right;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px} .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px} .tile b{display:block;font-size:22px} .tile small{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.rec{border-left:4px solid var(--acc)} .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.tag.est{background:color-mix(in srgb,var(--new) 20%,transparent)} .tag.gate{background:color-mix(in srgb,var(--acc2) 22%,transparent)}
+ul{margin:6px 0;padding-left:20px} code{font-size:13px}
+.pro li::marker{content:"+  ";color:var(--ok)} .con li::marker{content:"–  ";color:var(--bad)}
+.stack{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:8px 0 4px} .stack span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+.brow{display:flex;align-items:center;margin:6px 0;font-size:13.5px} .blab{width:260px;flex:none} .btrack{position:relative;flex:1;height:22px;min-width:200px}
+.btrack span{position:absolute;top:2px;height:18px;border-radius:0 4px 4px 0} .btrack .base{background:var(--acc2)} .btrack .rng{background:repeating-linear-gradient(45deg,var(--new) 0 6px,color-mix(in srgb,var(--new) 35%,transparent) 6px 10px);border-radius:4px}
+.btrack .unk{background:repeating-linear-gradient(45deg,var(--setup) 0 6px,transparent 6px 10px);border:1px dashed var(--setup);border-radius:4px}
+.btrack b{position:absolute;top:2px;font-size:12.5px;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch} .step{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:13.5px;flex:1 1 170px} .step b{display:block} .step.gate{border-color:var(--acc2)} .arrow{color:var(--soft);font-size:18px;align-self:center}
+.gantt{min-width:680px} .grow{display:flex;align-items:center;margin:6px 0} .glab{width:200px;flex:none;font-size:13px;font-weight:600} .glab small{display:block;font-weight:400;color:var(--soft)}
+.gtrack{position:relative;flex:1;height:26px;background:color-mix(in srgb,var(--muted) 25%,transparent);border-radius:5px}
+.seg{position:absolute;top:3px;height:20px;border-radius:4px;color:#fff;font-size:11px;line-height:20px;padding:0 5px;overflow:hidden;white-space:nowrap;box-sizing:border-box} .seg.gpu{background:var(--acc)} .seg.cpu{background:var(--cpu)} .seg.doc{background:var(--setup)} .seg.opt{background:repeating-linear-gradient(45deg,var(--new) 0 6px,color-mix(in srgb,var(--new) 50%,transparent) 6px 10px)}
+.ticks{position:relative;height:18px;margin-left:200px;font-size:11px;color:var(--soft)} .ticks span{position:absolute;transform:translateX(-50%)}
+@media (max-width:640px){.blab{width:120px;font-size:12px}.btrack{min-width:0}.btrack b{font-size:11px}.arrow{display:none}.step{flex:1 1 100%}}
+</style></head><body><main>
+
+<h1>Plan: a faster load-test solve, tried on one RTX 4090</h1>
+<p class="sub">Plan, 2026-11-29. Goal: cut the 306 s conjugate-gradient solve of one load case, the 76% of the run that the step timing showed. Every experiment runs on <b>one RTX 4090</b> of the RTX 4090 machine (no other GPU, nothing rented, no cost). Candidates come from the deep-research report of 2026-11-29 (20 sources, claims checked by three votes each). Waiting for "execute the plan".</p>
+
+<h2>1. Where the time goes today</h2>
+<div class="tiles">
+<div class="tile"><small>One case end to end (LC2, fine mesh)</small><b>6 min 45 s</b><small>RTX 4090, as printed</small></div>
+<div class="tile"><small>Conjugate-gradient solve</small><b>305.6 s</b><small>76% of the run</small></div>
+<div class="tile"><small>Iterations (Jacobi preconditioner)</small><b>52,450</b><small>5.8 ms each; LC4: 74,000</small></div>
+<div class="tile"><small>Unknowns / non-zeros</small><b>4.81 M / 361 M</b><small>quadratic tetrahedra, float64</small></div>
+</div>
+<div class="card">
+<div class="stack" title="405 s run">
+<span style="width:12.2%;background:var(--cpu)">G-code 49 s</span>
+<span style="width:4.6%;background:var(--cpu)"></span>
+<span style="width:2.3%;background:var(--acc)"></span>
+<span style="width:4.2%;background:var(--setup)"></span>
+<span style="width:75.8%;background:var(--acc)">conjugate-gradient solve 306 s</span>
+<span style="width:0.9%;background:var(--cpu)"></span>
+</div>
+<div class="legend sub"><span style="background:var(--cpu)"></span>CPU steps <span style="background:var(--acc)"></span>GPU steps <span style="background:var(--setup)"></span>supports, copy to GPU</div>
+<ul class="sub" style="margin-top:8px">
+<li>The GPU is at 98% use and each iteration reads the whole matrix at about 760 GB/s (75% of the card's bandwidth): faster iterations can gain little, <b>fewer iterations</b> is where the time is.</li>
+<li>LC1, LC7 and LC8 share the same supports (whole bottom), so they share one reduced matrix: a direct solver can factor it once for all three.</li>
+</ul>
+</div>
+
+<h2>2. Candidates and what they might give</h2>
+<div class="card">
+<p style="margin-top:0" class="sub">Solve time of one case on the fine mesh. Orange: measured today. Hatched purple: range expected from the literature, <b>not measured on this mesh</b>. Grey dashed: unknown until tried. Scale 0–310 s.</p>
+<div class="scroll">
+<div class="brow"><div class="blab"><b>Today:</b> Jacobi-preconditioned CG</div><div class="btrack"><span class="base" style="left:0;width:98.6%"></span><b style="left:2%;color:#fff">305.6 s (measured)</b></div></div>
+<div class="brow"><div class="blab">E1 mixed precision (float32 matrix)</div><div class="btrack"><span class="rng" style="left:65.8%;width:9.5%"></span><b style="left:76%">204–235 s, same iterations</b></div></div>
+<div class="brow"><div class="blab">E1 warm start (LC7, LC8 from LC1)</div><div class="btrack"><span class="unk" style="left:0;width:98.6%"></span><b style="left:2%">unknown, probably small</b></div></div>
+<div class="brow"><div class="blab">E2/E4 SA-AMG + rigid-body modes</div><div class="btrack"><span class="rng" style="left:1.6%;width:8.1%"></span><b style="left:11%">about 5–30 s (estimate from 20–60 to a few hundred iterations)</b></div></div>
+<div class="brow"><div class="blab">E3 cuDSS direct, first case</div><div class="btrack"><span class="unk" style="left:0;width:40%"></span><b style="left:41%">factorization time and memory unknown at this size</b></div></div>
+<div class="brow"><div class="blab">E3 cuDSS, each further case (same supports)</div><div class="btrack"><span class="rng" style="left:0;width:0.6%"></span><b style="left:1.5%">under 1 s per extra case (reuses the factorization)</b></div></div>
+</div>
+</div>
+
+<div class="card scroll"><table>
+<tr><th>Id</th><th>Experiment</th><th>What changes</th><th>Install</th><th>Evidence (research report)</th><th>Main risk</th></tr>
+<tr><td><b>E0</b></td><td>Harness + baseline</td><td>Scratch copy of <code>fea_solve.py</code> with a <code>SOLVER=</code> switch and step markers; Jacobi runs on both meshes as reference</td><td>none (existing environment)</td><td>measured: 52,450 / 74,000 iterations</td><td>none</td></tr>
+<tr><td><b>E1</b></td><td>Quick wins</td><td>(a) matrix in float32 for the product, vectors and residual check in float64; (b) LC7, LC8 start from the LC1 solution</td><td>none</td><td>mixed precision keeps float64 accuracy, about 1.3–1.5× per iteration on a bandwidth-bound product</td><td>float32 product may stall convergence on this ill-conditioned system</td></tr>
+<tr><td><b>E2</b></td><td>SA-AMG iteration count, CPU</td><td>The solver's existing fallback (pyamg smoothed aggregation with the six rigid-body modes) as CG preconditioner</td><td><code>pyamg</code> 5.4.1 wheel</td><td>20–60 iterations on 3D elasticity; 11× fewer than scalar AMG in one test (high confidence)</td><td>thin walls: counts may be in the hundreds; CPU setup time and memory at 4.8 M unknowns</td></tr>
+<tr><td><b>E3</b></td><td>GPU direct solve</td><td>NVIDIA cuDSS through <code>nvmath.sparse.advanced.DirectSolver</code>; takes the CuPy CSR matrix as it is; LC1+LC7+LC8 as three right-hand sides of one factorization</td><td><code>nvmath-python</code> 1.0.1 + <code>nvidia-cudss-cu13</code> wheels</td><td>factor once, extra solves well under a second (high confidence, vendor figures on larger matrices)</td><td>factors of 3D quadratic elements may not fit in 24 GB: then hybrid host/device mode (116 GB host RAM free), slower</td></tr>
+<tr><td><b>E4</b></td><td>SA-AMG on the GPU</td><td>Hierarchy built by pyamg on the CPU (from E2), level matrices and transfers moved to CuPy; V-cycle with Jacobi/Chebyshev smoothing as CG preconditioner on the GPU</td><td>none beyond E2</td><td>as E2; GPU AMG libraries reach 2–5× over CPU AMG</td><td>own code (about 150 lines); setup still on the CPU</td></tr>
+<tr><td>E5</td><td>PETSc GAMG on the GPU (stretch)</td><td>petsc4py with CUDA, rigid-body near-nullspace</td><td>PETSc built with CUDA (source only on PyPI; hours)</td><td>24–41 iterations on GPU elasticity benchmarks</td><td>build effort; only if E4 disappoints</td></tr>
+</table></div>
+
+<h2>3. Order and gates</h2>
+<div class="flow">
+<div class="step"><b>E0 harness + baseline</b>Jacobi on standard and fine mesh, LC2 and LC4; results = reference</div><span class="arrow">→</span>
+<div class="step"><b>E2 (CPU) and E3 (GPU) side by side</b>pyamg counts iterations on the CPU while cuDSS tries the GPU</div><span class="arrow">→</span>
+<div class="step gate"><b>Gate</b>E2 below about 1,000 iterations → E4; cuDSS fits → time all 7 cases</div><span class="arrow">→</span>
+<div class="step"><b>E4 SA-AMG on the GPU</b>fine mesh, LC2 and LC4</div><span class="arrow">→</span>
+<div class="step"><b>E1 quick wins</b>on the best solver so far</div><span class="arrow">→</span>
+<div class="step"><b>Report</b>one table, one chart; decide what goes into <code>fea_solve.py</code></div>
+</div>
+
+<div class="card scroll"><div class="gantt">
+<div class="grow"><div class="glab">RTX 4090<small>GPU 0 only</small></div><div class="gtrack">
+<span class="seg gpu" style="left:0%;width:10%">E0 baseline</span><span class="seg gpu" style="left:10%;width:27%">E3 cuDSS: standard, fine, 7 cases</span><span class="seg gpu" style="left:45%;width:30%">E4 SA-AMG on GPU</span><span class="seg gpu" style="left:75%;width:10%">E1</span></div></div>
+<div class="grow"><div class="glab">CPU<small>same machine</small></div><div class="gtrack">
+<span class="seg cpu" style="left:10%;width:35%">E2 pyamg setup + iteration counts</span></div></div>
+<div class="grow"><div class="glab">Optional<small>only if E4 disappoints</small></div><div class="gtrack"><span class="seg opt" style="left:75%;width:25%">E5 PETSc GAMG</span></div></div>
+<div class="grow"><div class="glab">Report</div><div class="gtrack"><span class="seg doc" style="left:85%;width:15%">table, chart</span></div></div>
+<div class="ticks"><span style="left:0%">0</span><span style="left:25%">1.5 h</span><span style="left:50%">3 h</span><span style="left:75%">4.5 h</span><span style="left:100%">6 h</span></div>
+</div><p class="sub" style="margin-bottom:0">About 5 h without E5. The A3000 cards and other machines are not used.</p></div>
+
+<h2>4. How each experiment is judged</h2>
+<div class="grid2">
+<div class="card"><b>Measured for every run</b>
+<ul><li>setup time (AMG hierarchy, cuDSS analysis + factorization), iterations, solve time, end-to-end time</li>
+<li>peak GPU memory (nvidia-smi every 0.5 s) and peak host RAM</li>
+<li>true relative residual, computed in float64 with the original matrix</li></ul></div>
+<div class="card"><b>Counts only if the answer is the same</b> <span class="tag gate">gate</span>
+<ul><li>true relative residual ≤ 1e-8 (iterative) or about 1e-12 (direct)</li>
+<li>reactions equal the applied load to 8 digits</li>
+<li>peak stress away from supports, tension across layers and largest deflection equal to the Jacobi run to 3 significant digits</li></ul></div>
+</div>
+
+<h2>5. Options</h2>
+<div class="grid2">
+<div class="card"><b>A. Quick wins only (E0 + E1)</b> <span class="sub">≈ 1 h</span>
+<ul class="pro"><li>no new packages, no new solver code</li><li>keeps today's tested solver</li></ul>
+<ul class="con"><li>at best about 1.5× on the solve; iteration count unchanged</li></ul></div>
+<div class="card"><b>B. Multigrid route (E0, E2, E4)</b> <span class="sub">≈ 4 h</span>
+<ul class="pro"><li>attacks the iteration count, the real cause</li><li>pyamg path already exists in <code>fea_solve.py</code> and agreed with the GPU solve to 4e-8 before</li><li>works for every load case, any supports</li></ul>
+<ul class="con"><li>thin walls may need hundreds of iterations instead of tens</li><li>own GPU V-cycle code to write and check</li></ul></div>
+<div class="card"><b>C. Direct-solver route (E0, E3)</b> <span class="sub">≈ 2 h</span>
+<ul class="pro"><li>two pip wheels, takes the CuPy matrix unchanged</li><li>LC1, LC7, LC8 from one factorization; exact answer, no convergence questions</li></ul>
+<ul class="con"><li>factor memory at 4.8 M unknowns unknown; may need slower hybrid mode</li><li>LC2, LC3, LC4, LC4b each need their own factorization</li></ul></div>
+<div class="card rec"><b>D. Both routes side by side, then quick wins (E0–E4, E1)</b><span class="tag">recommended</span> <span class="sub">≈ 5 h</span>
+<ul class="pro"><li>E2 runs on the CPU while E3 uses the GPU: two answers in the time of one</li><li>gates stop E4 early if multigrid does not cut the iterations enough</li><li>own machine, no cost</li></ul>
+<ul class="con"><li>longest of the options</li><li>E5 (PETSc) left for later if E4 disappoints</li></ul></div>
+</div>
+
+<h2>6. Risks</h2>
+<div class="card scroll"><table>
+<tr><th>Risk</th><th>Handling</th></tr>
+<tr><td>cuDSS factors do not fit in 24 GB</td><td>hybrid host/device mode (116 GB host RAM free); if still too large, record the limit and keep the standard-mesh result</td></tr>
+<tr><td>SA-AMG needs hundreds of iterations on the thin walls</td><td>the gate decides; a P2→P1 multigrid level is the documented fix for stretched elements (later plan)</td></tr>
+<tr><td>pyamg setup slow or memory-hungry at 4.8 M unknowns</td><td>count iterations on the standard mesh (2.65 M) first; fine mesh only after</td></tr>
+<tr><td>float32 product stalls convergence</td><td>keep the residual check in float64; stop E1 if the true residual stops falling</td></tr>
+<tr><td>Results differ from the Jacobi run</td><td>the run does not count (section 4); nothing in the repository changes until a solver passes on all 7 cases</td></tr>
+</table></div>
+
+<h2>7. Recommendation</h2>
+<div class="card rec">
+<p style="margin:0"><b>Option D.</b> Build the harness and baseline (E0), then run the pyamg iteration count on the CPU (E2) and the cuDSS direct solve on the RTX 4090 (E3) side by side. Build the GPU multigrid (E4) only if E2 shows fewer than about 1,000 iterations, and try the quick wins (E1) on whichever solver is best. All work stays in a scratch folder; <code>fea_solve.py</code> changes only after a solver gives the same answers on all 7 cases, behind a <code>SOLVER=</code> switch with today's Jacobi CG as the default. About 5 h on one RTX 4090, no cost. Starts on "execute the plan".</p>
+</div>
+<p class="sub">Numbers in section 1 from <code>docs/data/step_timing_lc2_fine_rtx4090.json</code> and the solver logs; expected ranges from the deep-research report of 2026-11-29 and marked as estimates.</p>
+</main></body></html>
