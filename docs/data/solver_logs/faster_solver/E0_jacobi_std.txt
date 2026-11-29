@@ -1,0 +1,92 @@
+
+[     8s] LC2_base_carried_by_ends mesh 497863 tets; assembling
+[    55s] material sampled from the G-code at 15931616 points
+[    57s] GPU assembly (per-point material): 497863 tets, 2661309 dofs, nnz 195026319; 1.7s on GPU + 0.3s copy back; GPU memory pool 7.2 GiB
+[    57s] as-printed model: mass 167.2 g (slicer 167.15 g), infill density 0.329, solid share 0.932, infill-zone share 0.068, unlabelled points 0.0027
+[    57s] stiffness matrix ready (2661309, 2661309) 195026319
+[    63s] free dofs 2651412, nnz 194043726; Jacobi CG on the GPU
+[    71s]    it 2000 rel res 1.20e+00
+[    77s]    it 4000 rel res 3.88e-01
+[    82s]    it 6000 rel res 5.50e-02
+[    88s]    it 8000 rel res 1.43e-01
+[    93s]    it 10000 rel res 2.43e-02
+[    99s]    it 12000 rel res 2.62e-02
+[   105s]    it 14000 rel res 9.19e-03
+[   110s]    it 16000 rel res 4.30e-03
+[   116s]    it 18000 rel res 1.85e-03
+[   122s]    it 20000 rel res 1.45e-03
+[   127s]    it 22000 rel res 1.43e-03
+[   133s]    it 24000 rel res 5.33e-04
+[   138s]    it 26000 rel res 1.64e-04
+[   144s]    it 28000 rel res 8.87e-05
+[   150s]    it 30000 rel res 5.80e-05
+[   155s]    it 32000 rel res 1.38e-05
+[   161s]    it 34000 rel res 1.03e-05
+[   166s]    it 36000 rel res 4.79e-06
+[   172s]    it 38000 rel res 2.35e-06
+[   178s]    it 40000 rel res 8.17e-07
+[   183s]    it 42000 rel res 1.89e-07
+[   189s]    it 44000 rel res 1.79e-07
+[   195s]    it 46000 rel res 7.40e-08
+[   200s]    it 48000 rel res 3.18e-08
+[   203s] {"case": "LC2_base_carried_by_ends", "mesh": "stl", "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight", "tets": 497863, "dofs": 2651412, "cg_iters": 48700, "true_rel_res": 1.0081758006444421e-08, "applied_N": [0.0, 0.0, -14.8251602030439], "reaction_N": [-1.468009734606479e-09, -7.467911844472042e-10, 14.825160201968213], "vm_max": 0.2863771915435791, "vm_max_at": [28.7, -29.3, 61.7], "vm_p999": 0.06218033283948898, "vm_max_away_from_supports": 0.2863771915435791, "vm_away_at": [28.7, -29.3, 61.7], "szz_tension_max": 0.049649544060230255, "szz_at": [28.7, -29.2, 61.7], "szz_tension_max_away": 0.049649544060230255, "szz_away_at": [28.7, -29.2, 61.7], "szz_compression_max_away": 0.07567021995782852, "szz_compression_at": [29.0, -54.8, 2.1], "disp_max": 0.0029335118684404044, "disp_at": [0.0, 4.5, 2.0], "strain_energy_Nmm": 0.01288178062805521, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3291087456935067, "model_mass_g": 167.2293784958102, "slicer_mass_g": 167.15, "unlabelled_point_share": 0.002702299628612681, "gap_share": 0.00020299976392619247, "solid_packing": 0.9267934461375106, "vm_solid_max_away": 0.2863771915435791, "vm_solid_at": [28.7, -29.3, 61.7], "szz_tension_solid_max_away": 0.049649544060230255, "szz_solid_at": [28.7, -29.2, 61.7], "across_bead_tension_max_away": 0.05838886413840516, "across_bead_at": [28.7, -29.2, 61.7], "infill_zone_vm_max_away": 0.03556768223643303, "seconds": 203, "solver": "jacobi", "support_set": "98b8a8b7fa61", "warm_start": false, "solve_s": 138.94, "iterations": 48700, "true_rel_res_cpu": 1.0082791528108322e-08, "case_seconds": 145.8}
+[   209s] free dofs 2646999, nnz 193660227; Jacobi CG on the GPU
+[   215s]    it 2000 rel res 7.32e+00
+[   220s]    it 4000 rel res 1.52e+00
+[   226s]    it 6000 rel res 7.15e-01
+[   232s]    it 8000 rel res 1.55e+00
+[   237s]    it 10000 rel res 1.01e+00
+[   243s]    it 12000 rel res 5.93e-01
+[   248s]    it 14000 rel res 4.39e-01
+[   254s]    it 16000 rel res 2.05e-01
+[   260s]    it 18000 rel res 1.97e-01
+[   265s]    it 20000 rel res 8.25e-02
+[   271s]    it 22000 rel res 1.20e-01
+[   276s]    it 24000 rel res 3.63e-02
+[   282s]    it 26000 rel res 2.18e-02
+[   288s]    it 28000 rel res 3.34e-02
+[   293s]    it 30000 rel res 1.31e-02
+[   299s]    it 32000 rel res 1.90e-02
+[   304s]    it 34000 rel res 2.49e-02
+[   310s]    it 36000 rel res 2.60e-02
+[   316s]    it 38000 rel res 5.64e-03
+[   321s]    it 40000 rel res 3.48e-03
+[   327s]    it 42000 rel res 1.53e-03
+[   332s]    it 44000 rel res 7.45e-04
+[   338s]    it 46000 rel res 8.17e-04
+[   344s]    it 48000 rel res 2.75e-04
+[   349s]    it 50000 rel res 6.44e-05
+[   355s]    it 52000 rel res 5.86e-05
+[   360s]    it 54000 rel res 3.01e-05
+[   366s]    it 56000 rel res 5.87e-06
+[   372s]    it 58000 rel res 2.70e-06
+[   377s]    it 60000 rel res 1.29e-06
+[   383s]    it 62000 rel res 1.28e-06
+[   388s]    it 64000 rel res 3.78e-07
+[   394s]    it 66000 rel res 6.44e-08
+[   400s]    it 68000 rel res 3.50e-08
+[   406s] {"case": "LC4_base_on_end_cpus_on_rails", "mesh": "stl", "note": "box standing on one short end; CPU weight carried by rails/dividers", "tets": 497863, "dofs": 2646999, "cg_iters": 69900, "true_rel_res": 1.705732356490814e-08, "applied_N": [0.0, 14.825160203043898, 0.0], "reaction_N": [2.325191289509476e-09, -14.825160203147593, 2.1958261597898598e-10], "vm_max": 2.8311033248901367, "vm_max_at": [28.7, -29.3, 61.7], "vm_p999": 0.340838223695755, "vm_max_away_from_supports": 2.8311033248901367, "vm_away_at": [28.7, -29.3, 61.7], "szz_tension_max": 1.0911738872528076, "szz_at": [28.7, -29.2, 61.7], "szz_tension_max_away": 1.0911738872528076, "szz_away_at": [28.7, -29.2, 61.7], "szz_compression_max_away": 0.6181109547615051, "szz_compression_at": [28.7, -28.6, 61.9], "disp_max": 0.08052485301835914, "disp_at": [-0.3, -50.8, 78.3], "strain_energy_Nmm": 0.07053668898760897, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3291087456935067, "model_mass_g": 167.2293784958102, "slicer_mass_g": 167.15, "unlabelled_point_share": 0.002702299628612681, "gap_share": 0.00020299976392619247, "solid_packing": 0.9267934461375106, "vm_solid_max_away": 2.8311033248901367, "vm_solid_at": [28.7, -29.3, 61.7], "szz_tension_solid_max_away": 1.0911738872528076, "szz_solid_at": [28.7, -29.2, 61.7], "across_bead_tension_max_away": 1.4769479157300562, "across_bead_at": [28.7, -29.2, 61.7], "infill_zone_vm_max_away": 0.24961578845977783, "seconds": 406, "solver": "jacobi", "support_set": "555478e8a03b", "warm_start": false, "solve_s": 196.15, "iterations": 69900, "true_rel_res_cpu": 1.7058051311362174e-08, "case_seconds": 201.9}
+	Command being timed: "~/lga3647_steps/venv/bin/python -u ~/lga3647_solverexp/repo/src/fea_solve_exp.py LC2_base_carried_by_ends,LC4_base_on_end_cpus_on_rails stl"
+	User time (seconds): 402.80
+	System time (seconds): 7.34
+	Percent of CPU this job got: 100%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:47.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 17341468
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1210763
+	Voluntary context switches: 7899
+	Involuntary context switches: 4005
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9776088
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -32,6 +32,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `reinforcement_sections_figure.py` | before/after cross-sections of the reinforced spots |
 | `memory_bandwidth_plot.py` | plot of the memory-bandwidth recording during CPU assembly |
 | `solver_benchmark_chart.py` | bar chart of the solver benchmark, `docs/images/solver_benchmark.png` |
+| `build_faster_solver_report.py` | static HTML report of the faster-solve experiment from `docs/data/faster_solver_experiment.json` |
 | `label_points_benchmark.py` | times the 'Label points from the G-code' step alone on one CPU core (rounds, split into drawing layers and looking up points) |
 | `label_points_perf.py` | the labelling step in one of three modes (setup / draw layers / full) for `perf stat` |
 | `label_points_perf.sh` | runs the three modes with six event pairs under `perf stat`, pinned to one core |

@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faster Solver Experiment</title><style>:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#c9c6bd;--card:#fff;--line:#e4e1d8;--acc:#257de0;--acc2:#f47230;--ok:#3f8f5a;--bad:#c0503a;--soft:#6b6f76;--mid:#7a5bc7;--s0:#257de0;--s1:#5aa0ec;--s2:#93c1f3;--p:#9aa0a8;--f:#d49a3a;--x:#3f8f5a;--o:#c9c6bd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--mid:#9a80e0;--s0:#5b9be8;--s1:#4a7fc0;--s2:#365f90;--p:#6c7178;--f:#d9a54d;--x:#5fb37a;--o:#4a4d52}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--mid:#9a80e0;--s0:#5b9be8;--s1:#4a7fc0;--s2:#365f90;--p:#6c7178;--f:#d9a54d;--x:#5fb37a;--o:#4a4d52}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px 16px}main{max-width:1040px;margin:auto}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:30px 0 8px}.sub{color:var(--soft)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}th{color:var(--soft);font-weight:600}.scroll{overflow-x:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.tile b{display:block;font-size:24px}.tile small{color:var(--soft)}.tile.win{border-left:4px solid var(--ok)}
+.brow{display:flex;align-items:center;margin:7px 0;font-size:13.5px}.blab{width:230px;flex:none}.blab small{display:block;color:var(--soft);font-size:11.5px;line-height:1.3}.btrack,.strack{position:relative;flex:1;height:24px;min-width:220px;display:flex}
+.btrack span{position:absolute;left:0;top:2px;height:20px;border-radius:0 4px 4px 0}.btrack b,.strack b{position:absolute;top:3px;font-size:12.5px;white-space:nowrap}
+.strack span{height:20px;margin-top:2px;color:#fff;font-size:11px;line-height:20px;text-align:center;overflow:hidden;white-space:nowrap;border-right:1px solid var(--card)}
+.base{background:var(--acc2)}.good{background:var(--ok)}.bad{background:var(--bad)}.mid{background:var(--mid)}.seg0{background:var(--s0)}.seg1{background:var(--s1)}.seg2{background:var(--s2)}.p{background:var(--p)}.f{background:var(--f)}.x{background:var(--x)}.o{background:var(--o);color:var(--fg)!important}
+.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}.rec{border-left:4px solid var(--acc)}ul{margin:6px 0;padding-left:20px}code{font-size:13px;overflow-wrap:anywhere}
+@media (max-width:640px){.blab{width:120px;font-size:12px}.btrack,.strack{min-width:0}.btrack b,.strack b{font-size:11px}}</style></head><body><main>
+<h1>Faster load-test solve: results on one RTX 4090</h1>
+<p class="sub">Experiment of 2026-11-29 (plan: <code>lga3647_cpu_box_faster_solver_experiment_plan.html</code>), run on one NVIDIA GeForce RTX 4090 (24 GB) with 123 GB host RAM. As-printed base, standard mesh (2.65 M unknowns) and fine mesh (4.81 M unknowns). Every number below comes from <code>docs/data/faster_solver_experiment.json</code>.</p>
+
+<div class="tiles">
+<div class="tile win"><small>Standard mesh, LC2</small><b>6.5× faster</b><small>cuDSS 21.5 s vs Jacobi CG 139 s</small></div>
+<div class="tile win"><small>Standard mesh, LC1 + LC7 + LC8 (same supports)</small><b>18.8× faster</b><small>solves 20.9 s vs 393 s; whole job 51 s vs 7.0 min</small></div>
+<div class="tile win"><small>Fine mesh, LC1 + LC7 + LC8</small><b>4.2× faster</b><small>solves 194 s vs 823 s; whole job 4.3 vs 14.7 min</small></div>
+<div class="tile"><small>Fine mesh, LC2 alone</small><b>1.5× faster</b><small>cuDSS 204 s vs 306 s: factors 35 GB, more than the card</small></div>
+</div>
+<div class="card"><ul style="margin:0">
+<li><b>Same answers:</b> every solver matches today's Jacobi CG on every case: peak stress, layer tension, across-bead tension and deflection agree to within <b>9e-06</b> (relative), reactions equal the load.</li>
+<li><b>Direct solve wins</b> wherever the factors fit on the GPU (standard mesh: factorization 6 s) and when cases share supports (each further case: 0.04 s standard, 3.2 s fine).</li>
+<li><b>Fine mesh:</b> the factors need 36 GB, so cuDSS runs in hybrid mode with most of them in host memory; factorization then takes 150–170 s whatever the GPU cap.</li>
+<li><b>Did not help:</b> float32 matrix product (2.5× more iterations), warm start (same iterations), pyamg multigrid (1,000–1,400 iterations with weak coarsening).</li>
+</ul></div>
+
+<h2>1. Every solver on one case (standard mesh, LC2)</h2>
+<div class="card scroll"><div class="brow"><div class="blab">Jacobi CG (today)<small>48,700 iterations</small></div><div class="btrack"><span class="base" style="width:71.5%"></span><b style="left:72.5%">139 s</b></div></div>
+<div class="brow"><div class="blab">Jacobi CG, float32 product<small>122,200 iterations</small></div><div class="btrack"><span class="bad" style="width:77.2%"></span><b style="left:78.2%">249 s</b></div></div>
+<div class="brow"><div class="blab">SA-AMG, V-cycle on the GPU<small>1,391 iterations, setup 41 s on the CPU</small></div><div class="btrack"><span class="mid" style="width:64.2%"></span><b style="left:65.2%">66.4 s</b></div></div>
+<div class="brow"><div class="blab">SA-AMG, CG on the CPU (E2)<small>1,073 iterations</small></div><div class="btrack"><span class="bad" style="width:97.8%"></span><b style="right:5%;color:#fff">1,996 s</b></div></div>
+<div class="brow"><div class="blab">cuDSS direct (Cholesky)<small>plan + factorize + solve</small></div><div class="btrack"><span class="good" style="width:53.0%"></span><b style="left:54.0%">21.5 s</b></div></div>
+<p class="sub" style="margin-bottom:0">Solve time, log scale. Orange: today. Green: faster with the same answer. Purple: faster but less than cuDSS. Red: slower.</p></div>
+
+<h2>2. Three cases that share their supports (LC1, LC7, LC8)</h2>
+<div class="card scroll"><div class="brow"><div class="blab">standard · Jacobi CG</div><div class="strack"><span class="seg0" style="width:10.20%" title="LC1">LC1</span><span class="seg1" style="width:13.16%" title="LC7">LC7</span><span class="seg2" style="width:12.78%" title="LC8">LC8</span><b style="left:37.1%">393 s</b></div></div>
+<div class="brow"><div class="blab">standard · cuDSS</div><div class="strack"><span class="seg0" style="width:1.88%" title="LC1"></span><span class="seg1" style="width:0.02%" title="LC7"></span><span class="seg2" style="width:0.02%" title="LC8"></span><b style="left:2.9%">20.9 s · 18.8× faster</b></div></div>
+<div class="brow"><div class="blab">fine · Jacobi CG</div><div class="strack"><span class="seg0" style="width:20.41%" title="LC1">LC1</span><span class="seg1" style="width:27.87%" title="LC7">LC7</span><span class="seg2" style="width:27.48%" title="LC8">LC8</span><b style="left:76.8%">823 s</b></div></div>
+<div class="brow"><div class="blab">fine · cuDSS (hybrid)</div><div class="strack"><span class="seg0" style="width:17.23%" title="LC1">LC1</span><span class="seg1" style="width:0.33%" title="LC7"></span><span class="seg2" style="width:0.33%" title="LC8"></span><b style="left:18.9%">194 s · 4.2× faster</b></div></div>
+<div class="legend sub"><span class="seg0"></span>LC1 <span class="seg1"></span>LC7 <span class="seg2"></span>LC8</div>
+<p class="sub" style="margin-bottom:0">Solve time per case, stacked. cuDSS factors once (LC1) and reuses the factorization for LC7 and LC8 (0.2 s standard, 3.5 s fine each). Jacobi CG starts again from zero every time.</p></div>
+
+<h2>3. Where the cuDSS time goes (first case of a support set)</h2>
+<div class="card scroll"><div class="brow"><div class="blab">standard LC2</div><div class="strack"><span class="p" style="width:4.07%" title="plan"></span><span class="f" style="width:1.97%" title="factorize"></span><span class="x" style="width:0.01%" title="solve"></span><span class="o" style="width:0.65%" title="copy to GPU"></span><b style="left:7.7%">21.5 s · fits in 24 GB</b></div></div>
+<div class="brow"><div class="blab">fine LC2, hybrid, cap 6.7 GiB</div><div class="strack"><span class="p" style="width:17.18%" title="plan">plan</span><span class="f" style="width:50.93%" title="factorize">factorize</span><span class="x" style="width:1.07%" title="solve"></span><span class="o" style="width:1.23%" title="copy to GPU"></span><b style="left:71.4%">225 s · plans twice</b></div></div>
+<div class="brow"><div class="blab">fine LC2, hybrid, cap 15 GiB</div><div class="strack"><span class="p" style="width:8.79%" title="plan">plan</span><span class="f" style="width:52.60%" title="factorize">factorize</span><span class="x" style="width:1.06%" title="solve"></span><span class="o" style="width:1.21%" title="copy to GPU"></span><b style="left:64.7%">204 s · hybrid from the start</b></div></div>
+<div class="brow"><div class="blab">fine LC2, Jacobi CG</div><div class="strack"><span class="base" style="width:95.5%">CG 306 s</span></div></div>
+<div class="legend sub"><span class="p"></span>plan (reordering) <span class="f"></span>factorize <span class="x"></span>solve <span class="o"></span>copy to GPU</div>
+<table style="margin-top:10px"><tr><th>cuDSS memory (GiB)</th><th>device</th><th>host</th></tr>
+<tr><td>standard, all on the GPU</td><td>15.75</td><td>1.67</td></tr>
+<tr><td>fine, all on the GPU (does not fit 24 GB)</td><td>36.26</td><td>3.11</td></tr>
+<tr><td>fine, hybrid, cap 15 GiB</td><td>14.96</td><td>35.24</td></tr></table></div>
+
+<h2>4. What did not help</h2>
+<div class="card scroll"><table><tr><th>Idea</th><th>Result</th><th>Why</th></tr>
+<tr><td>float32 matrix product, float64 vectors</td><td>122,200 iterations (2.5× more), 3 restarts, 249 s</td><td>the lower-precision product makes the running residual drift; CG restarts and converges slowly on this ill-conditioned system</td></tr>
+<tr><td>warm start from LC1 (same supports)</td><td>LC7 52,250 → 51,850, LC8 50,400 → 50,700 iterations</td><td>LC1 is loaded by weight, LC7/LC8 by a 10 N sideways push: the old solution is no help</td></tr>
+<tr><td>SA-AMG with rigid-body modes, GPU V-cycle</td><td>1,391 iterations; 41 s setup (CPU) + 22 s on the GPU</td><td>pyamg coarsens to 3 levels [2651412, 68664, 1632] (operator complexity 1.069): too few, too coarse for the thin walls</td></tr>
+</table>
+<table style="margin-top:10px"><tr><th>E2: pyamg on the CPU</th><th>unknowns</th><th>levels</th><th>op. complexity</th><th>setup</th><th>iterations</th><th>solve</th><th>per iteration</th></tr><tr><td>LC2</td><td>2,651,412</td><td>2,651,412 → 68,664 → 1,632</td><td>1.069</td><td>35 s</td><td>1,073</td><td>1961 s</td><td>1.83 s</td></tr><tr><td>LC4</td><td>2,646,999</td><td>2,646,999 → 68,610 → 1,632</td><td>1.069</td><td>135 s</td><td>1,195</td><td>2199 s</td><td>1.84 s</td></tr></table></div>
+
+<h2>5. Same answers: checks against Jacobi CG</h2>
+<div class="card scroll"><table><tr><th>mesh</th><th>case</th><th>solver</th><th>peak stress</th><th>Jacobi</th><th>deflection (mm)</th><th>Jacobi</th><th>largest relative difference (4 quantities)</th></tr>
+<tr><td>standard</td><td>LC1</td><td>Jacobi CG, warm start</td><td>0.00178419</td><td>0.00178418</td><td>4.574233e-05</td><td>4.574231e-05</td><td>9.2e-06</td></tr>
+<tr><td>standard</td><td>LC1</td><td>cuDSS</td><td>0.00178419</td><td>0.00178418</td><td>4.574234e-05</td><td>4.574231e-05</td><td>5.0e-06</td></tr>
+<tr><td>standard</td><td>LC2</td><td>Jacobi CG, float32 product</td><td>0.286377</td><td>0.286377</td><td>0.002933512</td><td>0.002933512</td><td>7.5e-08</td></tr>
+<tr><td>standard</td><td>LC2</td><td>SA-AMG GPU V-cycle</td><td>0.286377</td><td>0.286377</td><td>0.002933512</td><td>0.002933512</td><td>1.3e-07</td></tr>
+<tr><td>standard</td><td>LC2</td><td>cuDSS</td><td>0.286377</td><td>0.286377</td><td>0.002933512</td><td>0.002933512</td><td>7.5e-08</td></tr>
+<tr><td>standard</td><td>LC7</td><td>Jacobi CG, warm start</td><td>28.447</td><td>28.447</td><td>5.685318</td><td>5.685318</td><td>1.6e-12</td></tr>
+<tr><td>standard</td><td>LC7</td><td>cuDSS</td><td>28.447</td><td>28.447</td><td>5.685318</td><td>5.685318</td><td>1.5e-10</td></tr>
+<tr><td>standard</td><td>LC8</td><td>Jacobi CG, warm start</td><td>36.9844</td><td>36.9844</td><td>5.107161</td><td>5.107161</td><td>6.4e-12</td></tr>
+<tr><td>standard</td><td>LC8</td><td>cuDSS</td><td>36.9844</td><td>36.9844</td><td>5.107161</td><td>5.107161</td><td>9.5e-11</td></tr>
+<tr><td>fine</td><td>LC1</td><td>cuDSS</td><td>0.00177606</td><td>0.00177606</td><td>4.579476e-05</td><td>4.579485e-05</td><td>4.5e-06</td></tr>
+<tr><td>fine</td><td>LC1</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>0.00177606</td><td>0.00177606</td><td>4.579476e-05</td><td>4.579485e-05</td><td>4.5e-06</td></tr>
+<tr><td>fine</td><td>LC2</td><td>cuDSS</td><td>0.289865</td><td>0.289865</td><td>0.002943857</td><td>0.002943857</td><td>8.4e-08</td></tr>
+<tr><td>fine</td><td>LC2</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>0.289865</td><td>0.289865</td><td>0.002943857</td><td>0.002943857</td><td>8.4e-08</td></tr>
+<tr><td>fine</td><td>LC7</td><td>cuDSS</td><td>29.9242</td><td>29.9242</td><td>5.700864</td><td>5.700864</td><td>7.0e-12</td></tr>
+<tr><td>fine</td><td>LC7</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>29.9242</td><td>29.9242</td><td>5.700864</td><td>5.700864</td><td>6.2e-12</td></tr>
+<tr><td>fine</td><td>LC8</td><td>cuDSS</td><td>35.4762</td><td>35.4762</td><td>5.127163</td><td>5.127163</td><td>8.9e-12</td></tr>
+<tr><td>fine</td><td>LC8</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>35.4762</td><td>35.4762</td><td>5.127163</td><td>5.127163</td><td>7.9e-12</td></tr></table>
+<p class="sub" style="margin-bottom:0">Quantities: peak von Mises stress in solid plastic away from supports (MPa), tension across layers, tension across beads, largest deflection. Iterative runs stop at a true relative residual of about 1e-8; cuDSS reaches 5e-13 to 7e-10.</p></div>
+
+<h2>6. Every case run</h2>
+<div class="card scroll"><table><tr><th>mesh</th><th>case</th><th>solver</th><th>iterations</th><th>solve (s)</th><th>reused factorization</th><th>true residual</th></tr><tr><td>standard</td><td>LC1</td><td>Jacobi CG</td><td>39,800</td><td>111</td><td></td><td>9.5e-09</td></tr>
+<tr><td>standard</td><td>LC1</td><td>Jacobi CG, warm start</td><td>39,450</td><td>110</td><td></td><td>1.0e-08</td></tr>
+<tr><td>standard</td><td>LC1</td><td>cuDSS</td><td>–</td><td>20.4</td><td></td><td>5.3e-13</td></tr>
+<tr><td>standard</td><td>LC2</td><td>Jacobi CG</td><td>48,700</td><td>139</td><td></td><td>1.0e-08</td></tr>
+<tr><td>standard</td><td>LC2</td><td>Jacobi CG, float32 product</td><td>122,200</td><td>249</td><td></td><td>1.0e-08</td></tr>
+<tr><td>standard</td><td>LC2</td><td>SA-AMG GPU V-cycle</td><td>1,391</td><td>66.4</td><td></td><td>9.9e-09</td></tr>
+<tr><td>standard</td><td>LC2</td><td>cuDSS</td><td>–</td><td>21.5</td><td></td><td>5.9e-11</td></tr>
+<tr><td>standard</td><td>LC4</td><td>Jacobi CG</td><td>69,900</td><td>196</td><td></td><td>1.7e-08</td></tr>
+<tr><td>standard</td><td>LC7</td><td>Jacobi CG</td><td>52,250</td><td>143</td><td></td><td>6.0e-09</td></tr>
+<tr><td>standard</td><td>LC7</td><td>Jacobi CG, warm start</td><td>51,850</td><td>142</td><td></td><td>9.5e-09</td></tr>
+<tr><td>standard</td><td>LC7</td><td>cuDSS</td><td>–</td><td>0.23</td><td>yes</td><td>5.9e-10</td></tr>
+<tr><td>standard</td><td>LC8</td><td>Jacobi CG</td><td>50,400</td><td>139</td><td></td><td>1.6e-08</td></tr>
+<tr><td>standard</td><td>LC8</td><td>Jacobi CG, warm start</td><td>50,700</td><td>140</td><td></td><td>6.7e-09</td></tr>
+<tr><td>standard</td><td>LC8</td><td>cuDSS</td><td>–</td><td>0.22</td><td>yes</td><td>4.0e-10</td></tr>
+<tr><td>fine</td><td>LC1</td><td>Jacobi CG</td><td>38,550</td><td>222</td><td></td><td>9.8e-09</td></tr>
+<tr><td>fine</td><td>LC1</td><td>cuDSS</td><td>–</td><td>214</td><td></td><td>5.4e-13</td></tr>
+<tr><td>fine</td><td>LC1</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>–</td><td>187</td><td></td><td>5.4e-13</td></tr>
+<tr><td>fine</td><td>LC2</td><td>Jacobi CG</td><td>52,450</td><td>306</td><td></td><td>8.3e-09</td></tr>
+<tr><td>fine</td><td>LC2</td><td>cuDSS</td><td>–</td><td>225</td><td></td><td>7.1e-11</td></tr>
+<tr><td>fine</td><td>LC2</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>–</td><td>204</td><td></td><td>7.3e-11</td></tr>
+<tr><td>fine</td><td>LC7</td><td>Jacobi CG</td><td>53,500</td><td>303</td><td></td><td>6.2e-09</td></tr>
+<tr><td>fine</td><td>LC7</td><td>cuDSS</td><td>–</td><td>3.5</td><td>yes</td><td>7.7e-10</td></tr>
+<tr><td>fine</td><td>LC7</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>–</td><td>3.5</td><td>yes</td><td>7.2e-10</td></tr>
+<tr><td>fine</td><td>LC8</td><td>Jacobi CG</td><td>52,700</td><td>299</td><td></td><td>1.5e-08</td></tr>
+<tr><td>fine</td><td>LC8</td><td>cuDSS</td><td>–</td><td>3.5</td><td>yes</td><td>3.0e-10</td></tr>
+<tr><td>fine</td><td>LC8</td><td>cuDSS, hybrid from start, cap 15 GiB</td><td>–</td><td>3.6</td><td>yes</td><td>3.2e-10</td></tr></table></div>
+
+<h2>7. Jobs: wall time and memory</h2>
+<div class="card scroll"><table><tr><th>job</th><th>wall time</th><th>peak GPU</th><th>peak host RAM</th></tr><tr><td>Jacobi, standard, LC2+LC4</td><td>6.8 min</td><td>6.9 GiB</td><td>16.5 GiB</td></tr>
+<tr><td>Jacobi, standard, LC1+LC7+LC8</td><td>7.0 min</td><td>6.8 GiB</td><td>16.3 GiB</td></tr>
+<tr><td>warm start, standard, 3 cases</td><td>7.0 min</td><td>6.8 GiB</td><td>16.3 GiB</td></tr>
+<tr><td>float32, standard, LC2</td><td>4.5 min</td><td>7.9 GiB</td><td>16.5 GiB</td></tr>
+<tr><td>cuDSS, standard, LC2</td><td>0.7 min</td><td>21.3 GiB</td><td>16.1 GiB</td></tr>
+<tr><td>cuDSS, standard, 3 cases</td><td>0.8 min</td><td>18.7 GiB</td><td>16.5 GiB</td></tr>
+<tr><td>SA-AMG GPU, standard, LC2</td><td>1.4 min</td><td>8.6 GiB</td><td>18.0 GiB</td></tr>
+<tr><td>cuDSS, fine, LC2 (auto cap)</td><td>4.5 min</td><td>14.3 GiB</td><td>62.3 GiB</td></tr>
+<tr><td>cuDSS, fine, LC2 (cap 15 GiB)</td><td>4.1 min</td><td>20.4 GiB</td><td>62.3 GiB</td></tr>
+<tr><td>cuDSS, fine, 3 cases (auto cap)</td><td>4.7 min</td><td>13.9 GiB</td><td>64.1 GiB</td></tr>
+<tr><td>cuDSS, fine, 3 cases (cap 15 GiB)</td><td>4.3 min</td><td>19.9 GiB</td><td>64.2 GiB</td></tr>
+<tr><td>Jacobi, fine, 3 cases</td><td>14.7 min</td><td>11.4 GiB</td><td>30.0 GiB</td></tr></table>
+<p class="sub" style="margin-bottom:0">Wall time includes mesh loading, assembly, stress recovery and writing; the first job on each mesh also labelled the material from the G-code (49 s fine, 47 s standard), later jobs read it from the cache.</p></div>
+
+<h2>8. What this means</h2>
+<div class="card rec"><ul style="margin:0">
+<li><b>Standard mesh:</b> cuDSS makes the solve 6.5× faster for a single case and 19× faster for the three bottom-supported cases; the 7 load cases need 5 factorizations (LC1/LC7/LC8 share one), so all 7 take about 2 min of solving instead of about 17 min (estimate from the measured cases).</li>
+<li><b>Fine mesh:</b> 4.2× for the three bottom-supported cases, 1.5× for a case alone, because the 36 GB of factors do not fit on a 24 GB card and hybrid mode is bound by host transfers. A card or machine with more GPU memory (for example 48–96 GB, or the GB10's 128 GB unified memory) would keep the factors on the device; not tested yet.</li>
+<li><b>Next step (not done):</b> add <code>SOLVER=cudss</code> to <code>fea_solve.py</code> with today's Jacobi CG as default, and let one job solve all cases of a support set from one factorization. Nothing in the repository's solver has been changed by this experiment.</li>
+</ul></div>
+<p class="sub">Harness: a copy of <code>fea_solve.py</code> with a <code>SOLVER</code> switch, same meshes and G-code for all runs (base of commit 85714d4). Raw logs: <code>docs/data/solver_logs/faster_solver/</code>; report built by <code>src/build_faster_solver_report.py</code>.</p>
+</main></body></html>

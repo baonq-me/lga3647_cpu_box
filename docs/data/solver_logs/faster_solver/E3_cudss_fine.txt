@@ -1,0 +1,35 @@
+
+[    18s] LC2_base_carried_by_ends mesh 946929 tets; assembling
+[    22s] GPU assembly (per-point material): 946929 tets, 4830393 dofs, nnz 363077379; 3.1s on GPU + 0.7s copy back; GPU memory pool 11.0 GiB
+[    22s] as-printed model: mass 167.3 g (slicer 167.15 g), infill density 0.329, solid share 0.933, infill-zone share 0.067, unlabelled points 0.0020
+[    22s] stiffness matrix ready (4830393, 4830393) 363077379
+No multithreading interface library was specified using the DirectSolverOptions. The performance of CPU operations like planning will be significantly lower than if you provide a multithreading library.
+[    64s] cuDSS plan 27.0 s, estimates {'permanent_device_memory': 36.26, 'peak_device_memory': 36.26, 'permanent_host_memory': 0.38, 'peak_host_memory': 3.11, 'hybrid_min_device_memory': 7.17, 'hybrid_max_device_memory': 31.44}, GPU free 19.0 GiB, hybrid False
+No multithreading interface library was specified using the DirectSolverOptions. The performance of CPU operations like planning will be significantly lower than if you provide a multithreading library.
+[    92s] cuDSS does not fit, hybrid mode: plan 27.98 s, estimates {'permanent_device_memory': 6.64, 'peak_device_memory': 9.3, 'permanent_host_memory': 35.24, 'peak_host_memory': 35.24, 'hybrid_min_device_memory': 4.39, 'hybrid_max_device_memory': 35.24}
+[   259s] cuDSS done: true residual 7.1e-11
+[   260s] {"case": "LC2_base_carried_by_ends", "mesh": "stl_fine", "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight", "tets": 946929, "dofs": 4814913, "cg_iters": 0, "true_rel_res": 7.068848343441188e-11, "applied_N": [0.0, 0.0, -14.826218156433644], "reaction_N": [-7.13007430874768e-12, 4.4564352208453784e-13, 14.826218156424193], "vm_max": 0.289865106344223, "vm_max_at": [28.7, 18.4, 62.0], "vm_p999": 0.06144346669316292, "vm_max_away_from_supports": 0.289865106344223, "vm_away_at": [28.7, 18.4, 62.0], "szz_tension_max": 0.11127623170614243, "szz_at": [28.7, -29.1, 61.8], "szz_tension_max_away": 0.11127623170614243, "szz_away_at": [28.7, -29.1, 61.8], "szz_compression_max_away": 0.07708136737346649, "szz_compression_at": [-31.1, -54.8, 1.6], "disp_max": 0.0029438570206017922, "disp_at": [0.4, 4.1, 2.0], "strain_energy_Nmm": 0.012946341977976691, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3291087456935067, "model_mass_g": 167.3372228780473, "slicer_mass_g": 167.15, "unlabelled_point_share": 0.002009786372579203, "gap_share": 0.00020316634727193664, "solid_packing": 0.9267934461375106, "vm_solid_max_away": 0.289865106344223, "vm_solid_at": [28.7, 18.4, 62.0], "szz_tension_solid_max_away": 0.11127623170614243, "szz_solid_at": [28.7, -29.1, 61.8], "across_bead_tension_max_away": 0.17708041432819321, "across_bead_at": [28.7, -29.1, 61.8], "infill_zone_vm_max_away": 0.038175228983163834, "seconds": 260, "solver": "cudss", "support_set": "5fdb6f24822b", "reused_factorization": false, "gpu_free_before_cudss_gib": 18.99, "cudss_plan_s": 27.0, "cudss_memory_estimates_gib": {"permanent_device_memory": 36.26, "peak_device_memory": 36.26, "permanent_host_memory": 0.38, "peak_host_memory": 3.11, "hybrid_min_device_memory": 7.17, "hybrid_max_device_memory": 31.44}, "cudss_hybrid_device_limit_gib": 6.68, "cudss_plan_hybrid_s": 27.98, "cudss_memory_estimates_hybrid_gib": {"permanent_device_memory": 6.64, "peak_device_memory": 9.3, "permanent_host_memory": 35.24, "peak_host_memory": 35.24, "hybrid_min_device_memory": 4.39, "hybrid_max_device_memory": 35.24}, "cudss_hybrid": true, "cudss_factorize_s": 162.99, "cudss_lu_nnz": 4114713065, "cudss_solve_s": 3.413, "solve_s": 225.33, "iterations": 0, "true_rel_res_cpu": 7.068848343441188e-11, "case_seconds": 238.2}
+	Command being timed: "~/lga3647_steps/venv/bin/python -u ~/lga3647_solverexp/repo/src/fea_solve_exp.py LC2_base_carried_by_ends stl_fine"
+	User time (seconds): 191.69
+	System time (seconds): 75.74
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:28.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 65322664
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2335
+	Minor (reclaiming a frame) page faults: 13410286
+	Voluntary context switches: 7831
+	Involuntary context switches: 2269
+	Swaps: 0
+	File system inputs: 240240
+	File system outputs: 45488
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

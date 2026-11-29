@@ -1,0 +1,33 @@
+
+[     8s] LC2_base_carried_by_ends mesh 497863 tets; assembling
+[    11s] GPU assembly (per-point material): 497863 tets, 2661309 dofs, nnz 195026319; 1.6s on GPU + 0.4s copy back; GPU memory pool 5.7 GiB
+[    11s] as-printed model: mass 167.2 g (slicer 167.15 g), infill density 0.329, solid share 0.932, infill-zone share 0.068, unlabelled points 0.0027
+[    11s] stiffness matrix ready (2661309, 2661309) 195026319
+No multithreading interface library was specified using the DirectSolverOptions. The performance of CPU operations like planning will be significantly lower than if you provide a multithreading library.
+[    31s] cuDSS plan 13.03 s, estimates {'permanent_device_memory': 15.75, 'peak_device_memory': 15.75, 'permanent_host_memory': 0.2, 'peak_host_memory': 1.67, 'hybrid_min_device_memory': 3.73, 'hybrid_max_device_memory': 13.12}, hybrid False
+[    38s] cuDSS done: true residual 5.9e-11
+[    39s] {"case": "LC2_base_carried_by_ends", "mesh": "stl", "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight", "tets": 497863, "dofs": 2651412, "cg_iters": 0, "true_rel_res": 5.870618782242543e-11, "applied_N": [0.0, 0.0, -14.8251602030439], "reaction_N": [4.270875320067091e-12, -1.620814593650266e-12, 14.825160203040538], "vm_max": 0.2863771915435791, "vm_max_at": [28.7, -29.3, 61.7], "vm_p999": 0.06218033283948898, "vm_max_away_from_supports": 0.2863771915435791, "vm_away_at": [28.7, -29.3, 61.7], "szz_tension_max": 0.04964954033493996, "szz_at": [28.7, -29.2, 61.7], "szz_tension_max_away": 0.04964954033493996, "szz_away_at": [28.7, -29.2, 61.7], "szz_compression_max_away": 0.07567021995782852, "szz_compression_at": [29.0, -54.8, 2.1], "disp_max": 0.0029335118682812097, "disp_at": [0.0, 4.5, 2.0], "strain_energy_Nmm": 0.012881780628056899, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3291087456935067, "model_mass_g": 167.2293784958102, "slicer_mass_g": 167.15, "unlabelled_point_share": 0.002702299628612681, "gap_share": 0.00020299976392619247, "solid_packing": 0.9267934461375106, "vm_solid_max_away": 0.2863771915435791, "vm_solid_at": [28.7, -29.3, 61.7], "szz_tension_solid_max_away": 0.04964954033493996, "szz_solid_at": [28.7, -29.2, 61.7], "across_bead_tension_max_away": 0.05838886413840516, "across_bead_at": [28.7, -29.2, 61.7], "infill_zone_vm_max_away": 0.03556768223643303, "seconds": 39, "solver": "cudss", "support_set": "98b8a8b7fa61", "reused_factorization": false, "cudss_plan_s": 13.03, "cudss_memory_estimates_gib": {"permanent_device_memory": 15.75, "peak_device_memory": 15.75, "permanent_host_memory": 0.2, "peak_host_memory": 1.67, "hybrid_min_device_memory": 3.73, "hybrid_max_device_memory": 13.12}, "cudss_factorize_s": 6.3, "cudss_lu_nnz": 1733201182, "cudss_solve_s": 0.043, "solve_s": 21.46, "iterations": 0, "true_rel_res_cpu": 5.870618782242543e-11, "case_seconds": 27.9}
+	Command being timed: "~/lga3647_steps/venv/bin/python -u ~/lga3647_solverexp/repo/src/fea_solve_exp.py LC2_base_carried_by_ends stl"
+	User time (seconds): 34.96
+	System time (seconds): 7.97
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:41.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16874672
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1642928
+	Voluntary context switches: 779
+	Involuntary context switches: 292
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24128
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

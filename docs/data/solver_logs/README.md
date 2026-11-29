@@ -16,6 +16,7 @@ Solver logs of the solid-plastic runs of the earlier layout (timestamped lines o
 | `final_LC4_base_on_end_cpus_on_rails.txt` | after reinforcement: base standing on one short end, CPU weight on the rails |
 | `final_LC5_lid_stack_100N.txt` | after reinforcement: lid with 100 N spread on top |
 | `final_LC6_lid_inverted_cpus.txt` | after reinforcement: box upside-down, 12 CPUs resting on the lid |
+| `faster_solver/` | logs of the faster-solve experiment, one per job ([README](faster_solver/README.md)) |
 | `label_points/` | raw output of the G-code labelling benchmark, one file per machine ([README](label_points/README.md)) |
 | `step_timing/` | log of the step-timed run of one load case on the RTX 4090 ([README](step_timing/README.md)) |
 | `safety_factor_15/` | logs of the as-printed runs of the 2026-11-29 comparison ([README](safety_factor_15/README.md)) |

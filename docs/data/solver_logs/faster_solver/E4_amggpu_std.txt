@@ -1,0 +1,59 @@
+
+[     9s] LC2_base_carried_by_ends mesh 497863 tets; assembling
+[    11s] GPU assembly (per-point material): 497863 tets, 2661309 dofs, nnz 195026319; 1.7s on GPU + 0.4s copy back; GPU memory pool 5.8 GiB
+[    11s] as-printed model: mass 167.2 g (slicer 167.15 g), infill density 0.329, solid share 0.932, infill-zone share 0.068, unlabelled points 0.0027
+[    11s] stiffness matrix ready (2661309, 2661309) 195026319
+[    57s] pyamg hierarchy in 40.8 s: [2651412, 68664, 1632], complexity 1.069
+[    62s]    it 50 rel res 1.50e-01
+[    62s]    it 100 rel res 2.53e-02
+[    63s]    it 150 rel res 7.16e-03
+[    64s]    it 200 rel res 2.58e-03
+[    65s]    it 250 rel res 2.55e-03
+[    65s]    it 300 rel res 2.21e-03
+[    66s]    it 350 rel res 4.66e-04
+[    67s]    it 400 rel res 1.92e-04
+[    68s]    it 450 rel res 1.15e-04
+[    69s]    it 500 rel res 2.30e-04
+[    69s]    it 550 rel res 1.65e-04
+[    70s]    it 600 rel res 1.57e-05
+[    71s]    it 650 rel res 9.56e-06
+[    72s]    it 700 rel res 5.30e-06
+[    73s]    it 750 rel res 4.05e-06
+[    73s]    it 800 rel res 5.11e-06
+[    74s]    it 850 rel res 4.57e-06
+[    75s]    it 900 rel res 4.83e-06
+[    76s]    it 950 rel res 1.49e-05
+[    77s]    it 1000 rel res 4.97e-06
+[    77s]    it 1050 rel res 7.74e-07
+[    78s]    it 1100 rel res 4.33e-07
+[    79s]    it 1150 rel res 1.85e-07
+[    80s]    it 1200 rel res 9.61e-08
+[    81s]    it 1250 rel res 5.44e-08
+[    81s]    it 1300 rel res 2.85e-08
+[    82s]    it 1350 rel res 1.54e-08
+[    83s] AMG-CG (amg_gpu) done: 1391 it, true residual 9.9e-09
+[    84s] {"case": "LC2_base_carried_by_ends", "mesh": "stl", "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight", "tets": 497863, "dofs": 2651412, "cg_iters": 1391, "true_rel_res": 9.896475719932693e-09, "applied_N": [0.0, 0.0, -14.8251602030439], "reaction_N": [1.4467579911858763e-11, -5.245692769051402e-12, 14.825160203039516], "vm_max": 0.2863771915435791, "vm_max_at": [28.7, -29.3, 61.7], "vm_p999": 0.06218033283948898, "vm_max_away_from_supports": 0.2863771915435791, "vm_away_at": [28.7, -29.3, 61.7], "szz_tension_max": 0.049649544060230255, "szz_at": [28.7, -29.2, 61.7], "szz_tension_max_away": 0.049649544060230255, "szz_away_at": [28.7, -29.2, 61.7], "szz_compression_max_away": 0.07567021995782852, "szz_compression_at": [29.0, -54.8, 2.1], "disp_max": 0.0029335118682948837, "disp_at": [0.0, 4.5, 2.0], "strain_energy_Nmm": 0.012881780628055114, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3291087456935067, "model_mass_g": 167.2293784958102, "slicer_mass_g": 167.15, "unlabelled_point_share": 0.002702299628612681, "gap_share": 0.00020299976392619247, "solid_packing": 0.9267934461375106, "vm_solid_max_away": 0.2863771915435791, "vm_solid_at": [28.7, -29.3, 61.7], "szz_tension_solid_max_away": 0.049649544060230255, "szz_solid_at": [28.7, -29.2, 61.7], "across_bead_tension_max_away": 0.05838887158898576, "across_bead_at": [28.7, -29.2, 61.7], "infill_zone_vm_max_away": 0.03556768223643303, "seconds": 84, "solver": "amg_gpu", "support_set": "98b8a8b7fa61", "amg_setup_s": 40.8, "amg_levels": 3, "amg_operator_complexity": 1.069, "amg_level_sizes": [2651412, 68664, 1632], "gpu_hierarchy_s": 3.1, "amg_cg_s": 22.4, "solve_s": 66.38, "iterations": 1391, "true_rel_res_cpu": 9.89619613396097e-09, "case_seconds": 72.6}
+	Command being timed: "~/lga3647_steps/venv/bin/python -u ~/lga3647_solverexp/repo/src/fea_solve_exp.py LC2_base_carried_by_ends stl"
+	User time (seconds): 101.79
+	System time (seconds): 7.56
+	Percent of CPU this job got: 126%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:26.13
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 18866204
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 17
+	Minor (reclaiming a frame) page faults: 1414040
+	Voluntary context switches: 1878
+	Involuntary context switches: 881
+	Swaps: 0
+	File system inputs: 2664
+	File system outputs: 24400
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

@@ -1,0 +1,145 @@
+loaded 2646999 unknowns, 193660227 non-zeros in 1.7 s
+hierarchy 135.4 s, levels [2646999, 68610, 1632], operator complexity 1.069
+   it 10 rel res 8.52e+00  22 s
+   it 20 rel res 4.77e+00  42 s
+   it 30 rel res 2.73e+00  63 s
+   it 40 rel res 1.53e+00  83 s
+   it 50 rel res 8.02e-01  101 s
+   it 60 rel res 5.17e-01  120 s
+   it 70 rel res 2.92e-01  140 s
+   it 80 rel res 1.71e-01  158 s
+   it 90 rel res 1.12e-01  176 s
+   it 100 rel res 8.55e-02  194 s
+   it 110 rel res 6.49e-02  212 s
+   it 120 rel res 4.98e-02  231 s
+   it 130 rel res 3.82e-02  249 s
+   it 140 rel res 2.80e-02  268 s
+   it 150 rel res 2.17e-02  289 s
+   it 160 rel res 1.70e-02  310 s
+   it 170 rel res 1.43e-02  332 s
+   it 180 rel res 1.19e-02  352 s
+   it 190 rel res 9.70e-03  370 s
+   it 200 rel res 8.34e-03  388 s
+   it 210 rel res 7.24e-03  405 s
+   it 220 rel res 6.49e-03  423 s
+   it 230 rel res 5.64e-03  441 s
+   it 240 rel res 4.77e-03  459 s
+   it 250 rel res 3.95e-03  477 s
+   it 260 rel res 3.41e-03  494 s
+   it 270 rel res 2.91e-03  512 s
+   it 280 rel res 2.55e-03  530 s
+   it 290 rel res 2.24e-03  548 s
+   it 300 rel res 1.83e-03  566 s
+   it 310 rel res 1.52e-03  585 s
+   it 320 rel res 1.28e-03  603 s
+   it 330 rel res 1.09e-03  621 s
+   it 340 rel res 9.16e-04  638 s
+   it 350 rel res 7.40e-04  656 s
+   it 360 rel res 5.77e-04  674 s
+   it 370 rel res 4.65e-04  692 s
+   it 380 rel res 3.97e-04  710 s
+   it 390 rel res 3.37e-04  727 s
+   it 400 rel res 2.84e-04  745 s
+   it 410 rel res 2.38e-04  763 s
+   it 420 rel res 2.07e-04  781 s
+   it 430 rel res 1.81e-04  799 s
+   it 440 rel res 1.55e-04  817 s
+   it 450 rel res 1.36e-04  835 s
+   it 460 rel res 1.16e-04  852 s
+   it 470 rel res 9.89e-05  870 s
+   it 480 rel res 8.60e-05  889 s
+   it 490 rel res 7.39e-05  908 s
+   it 500 rel res 6.31e-05  925 s
+   it 510 rel res 5.27e-05  943 s
+   it 520 rel res 4.47e-05  961 s
+   it 530 rel res 3.66e-05  979 s
+   it 540 rel res 2.87e-05  997 s
+   it 550 rel res 2.24e-05  1015 s
+   it 560 rel res 1.80e-05  1032 s
+   it 570 rel res 1.53e-05  1051 s
+   it 580 rel res 1.34e-05  1068 s
+   it 590 rel res 1.12e-05  1086 s
+   it 600 rel res 9.15e-06  1104 s
+   it 610 rel res 7.54e-06  1122 s
+   it 620 rel res 6.49e-06  1140 s
+   it 630 rel res 5.76e-06  1158 s
+   it 640 rel res 5.00e-06  1175 s
+   it 650 rel res 4.78e-06  1194 s
+   it 660 rel res 4.43e-06  1212 s
+   it 670 rel res 4.39e-06  1234 s
+   it 680 rel res 4.31e-06  1254 s
+   it 690 rel res 4.33e-06  1272 s
+   it 700 rel res 4.46e-06  1292 s
+   it 710 rel res 4.44e-06  1311 s
+   it 720 rel res 4.60e-06  1329 s
+   it 730 rel res 4.59e-06  1347 s
+   it 740 rel res 4.54e-06  1366 s
+   it 750 rel res 4.75e-06  1384 s
+   it 760 rel res 4.92e-06  1403 s
+   it 770 rel res 5.02e-06  1421 s
+   it 780 rel res 4.95e-06  1441 s
+   it 790 rel res 4.88e-06  1460 s
+   it 800 rel res 4.75e-06  1482 s
+   it 810 rel res 4.75e-06  1502 s
+   it 820 rel res 4.52e-06  1520 s
+   it 830 rel res 4.12e-06  1540 s
+   it 840 rel res 3.68e-06  1559 s
+   it 850 rel res 3.01e-06  1577 s
+   it 860 rel res 2.51e-06  1595 s
+   it 870 rel res 2.17e-06  1614 s
+   it 880 rel res 1.88e-06  1632 s
+   it 890 rel res 1.56e-06  1650 s
+   it 900 rel res 1.28e-06  1669 s
+   it 910 rel res 1.11e-06  1689 s
+   it 920 rel res 9.91e-07  1710 s
+   it 930 rel res 8.76e-07  1728 s
+   it 940 rel res 7.85e-07  1746 s
+   it 950 rel res 6.64e-07  1764 s
+   it 960 rel res 5.63e-07  1782 s
+   it 970 rel res 4.90e-07  1800 s
+   it 980 rel res 4.19e-07  1818 s
+   it 990 rel res 3.49e-07  1835 s
+   it 1000 rel res 2.95e-07  1853 s
+   it 1010 rel res 2.41e-07  1871 s
+   it 1020 rel res 2.02e-07  1888 s
+   it 1030 rel res 1.76e-07  1906 s
+   it 1040 rel res 1.51e-07  1924 s
+   it 1050 rel res 1.23e-07  1942 s
+   it 1060 rel res 9.61e-08  1959 s
+   it 1070 rel res 7.49e-08  1977 s
+   it 1080 rel res 5.71e-08  1995 s
+   it 1090 rel res 4.65e-08  2012 s
+   it 1100 rel res 3.76e-08  2030 s
+   it 1110 rel res 3.24e-08  2048 s
+   it 1120 rel res 2.67e-08  2066 s
+   it 1130 rel res 2.35e-08  2083 s
+   it 1140 rel res 2.08e-08  2101 s
+   it 1150 rel res 1.85e-08  2119 s
+   it 1160 rel res 1.67e-08  2137 s
+   it 1170 rel res 1.44e-08  2155 s
+   it 1180 rel res 1.29e-08  2173 s
+   it 1190 rel res 1.08e-08  2190 s
+{"system": "sys/stl/system_LC4_base_on_end_cpus_on_rails.npz", "unknowns": 2646999, "nnz": 193660227, "load_s": 1.7, "amg_setup_s": 135.4, "levels": [2646999, 68610, 1632], "operator_complexity": 1.069, "grid_complexity": 1.027, "iterations": 1195, "solve_s": 2199.4, "s_per_iteration": 1.84, "stopped_by_time_limit": false, "true_rel_res": 9.958659344372842e-09, "peak_rss_gib": 9.2}
+	Command being timed: "~/lga3647_steps/venv/bin/python -u ~/lga3647_solverexp/repo/src/e2_amg_cpu.py sys/stl/system_LC4_base_on_end_cpus_on_rails.npz e2/e2_std_LC4_base_on_end_cpus_on_rails.json 3000 3600"
+	User time (seconds): 4830.28
+	System time (seconds): 102.66
+	Percent of CPU this job got: 211%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 38:56.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9681128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 529600
+	Voluntary context switches: 34711
+	Involuntary context switches: 32046
+	Swaps: 0
+	File system inputs: 864
+	File system outputs: 41872
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
