@@ -60,7 +60,8 @@ code,pre{font-size:13px} pre{background:color-mix(in srgb,var(--muted) 25%,trans
 <div class='step'><b>The lock</b>a worker claims job <i>n</i> with <code>mkdir state/…/lock/n</code>, expecting the second <code>mkdir</code> to fail</div><span class='arrow'>→</span>
 <div class='step'><b>Cause</b>Ubuntu 26.04 ships uutils coreutils 0.10.0 as <code>mkdir</code>; two processes creating the same directory at once can both get success</div><span class='arrow'>→</span>
 <div class='step'><b>Fix</b>claim with bash's own exclusive create: <code>( set -C; : &gt; lock/n )</code> (O_EXCL in the kernel)</div></div>
-<table style='margin-top:12px'><tr><th>Test (RTX PRO 6000 machine)</th><th>Result</th><th></th></tr>
+<div class="legend sub" style="margin-top:12px"><span style="background:var(--pale)"></span>share that failed, before the fix <span style="background:var(--acc)"></span>share that failed, after the fix <span style="width:2px;background:var(--bad)"></span>zero: none failed</div>
+<table style='margin-top:4px'><tr><th>Test (RTX PRO 6000 machine)</th><th>Result</th><th></th></tr>
 <tr><td>Queue with dummy jobs, 2 workers, before the fix</td><td><div class="bar"><i class="rule" style="left:0.0%"></i><span class="p" style="width:53.3%"></span><b style="position:absolute;left:54.3%">8 of 15 runs started a job twice</b></div></td><td class='bad'>bug</td></tr>
 <tr><td>Two processes run <code>mkdir</code> on one new path at once</td><td><div class="bar"><i class="rule" style="left:0.0%"></i><span class="p" style="width:19.0%"></span><b style="position:absolute;left:20.0%">57 of 300: both told success</b></div></td><td class='bad'>bug</td></tr>
 <tr><td>Queue with dummy jobs, 4 workers, after the fix</td><td><div class="bar"><i class="rule" style="left:0.0%"></i><span class="b" style="width:0.5%"></span><b style="position:absolute;left:1.5%">0 of 40 runs with a duplicate</b></div></td><td class='ok'>fixed</td></tr>

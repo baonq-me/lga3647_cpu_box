@@ -56,7 +56,8 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px}
 
 <h2>2. Candidates and what they might give</h2>
 <div class="card">
-<p style="margin-top:0" class="sub">Solve time of one case on the fine mesh. Orange: measured today. Hatched purple: range expected from the literature, <b>not measured on this mesh</b>. Grey dashed: unknown until tried. Scale 0–310 s.</p>
+<div class="legend sub"><span style="background:var(--acc2)"></span>measured today <span style="background:repeating-linear-gradient(45deg,var(--new) 0 3px,color-mix(in srgb,var(--new) 35%,transparent) 3px 5px)"></span>range expected from the literature (not measured on this mesh) <span style="background:repeating-linear-gradient(45deg,var(--setup) 0 3px,transparent 3px 5px);border:1px dashed var(--setup);box-sizing:border-box"></span>unknown until tried</div>
+<p style="margin-top:0" class="sub">Solve time of one case on the fine mesh. Scale 0–310 s.</p>
 <div class="scroll">
 <div class="brow"><div class="blab"><b>Today:</b> Jacobi-preconditioned CG</div><div class="btrack"><span class="base" style="left:0;width:98.6%"></span><b style="left:2%;color:#fff">305.6 s (measured)</b></div></div>
 <div class="brow"><div class="blab">E1 mixed precision (float32 matrix)</div><div class="btrack"><span class="rng" style="left:65.8%;width:9.5%"></span><b style="left:76%">204–235 s, same iterations</b></div></div>

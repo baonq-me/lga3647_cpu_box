@@ -7,6 +7,7 @@ look up points = full - draw, labelling step = full - setup.  Ratios use the cyc
 import os, json, statistics as st
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "docs", "data", "solver_logs", "label_points", "perf_graviton4.txt")
 PAIRS = [("inst_retired", "br_mis_pred_retired"), ("stall_frontend", "stall_backend"), ("l1d_cache", "l1d_cache_refill"),
@@ -63,6 +64,7 @@ fig.text(0.01, 0.885, f"draw layers {dr['seconds']:.1f} s, {dr['instructions'] /
          f"{lu['instructions'] / 1e9:.0f} billion instructions;  {dr['ghz']:.2f} GHz", fontsize=9.3, color=TEXT2, ha="left")
 fig.text(0.01, 0.01, "perf stat, every event counted 100% of the time; phases by subtraction of three runs. Data: docs/data/label_points_perf_graviton4.json",
          fontsize=8.3, color=TEXT2, ha="left", va="bottom")
+fig.legend(handles=[Patch(color=c, label=n) for n, c in ph], loc="upper right", bbox_to_anchor=(0.99, 0.905), ncol=2, frameon=False, fontsize=9.5, handlelength=1.2)
 fig.subplots_adjust(left=0.04, right=0.99, top=0.68, bottom=0.2, wspace=0.35)
 img = os.path.join(ROOT, "docs", "images", "label_points_perf_graviton4.png"); fig.savefig(img, facecolor=SURFACE); print(img)
 print(json.dumps(out, indent=1))

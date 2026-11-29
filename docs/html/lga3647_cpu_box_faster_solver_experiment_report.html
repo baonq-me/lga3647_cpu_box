@@ -29,12 +29,13 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{border-bottom:1
 </ul></div>
 
 <h2>1. Every solver on one case (standard mesh, LC2)</h2>
-<div class="card scroll"><div class="brow"><div class="blab">Jacobi CG (today)<small>48,700 iterations</small></div><div class="btrack"><span class="base" style="width:71.5%"></span><b style="left:72.5%">139 s</b></div></div>
+<div class="card scroll"><div class="legend sub"><span class="base"></span>today's solver <span class="good"></span>faster, same answer <span class="mid"></span>faster, but less than cuDSS <span class="bad"></span>slower</div>
+<div class="brow"><div class="blab">Jacobi CG (today)<small>48,700 iterations</small></div><div class="btrack"><span class="base" style="width:71.5%"></span><b style="left:72.5%">139 s</b></div></div>
 <div class="brow"><div class="blab">Jacobi CG, float32 product<small>122,200 iterations</small></div><div class="btrack"><span class="bad" style="width:77.2%"></span><b style="left:78.2%">249 s</b></div></div>
 <div class="brow"><div class="blab">SA-AMG, V-cycle on the GPU<small>1,391 iterations, setup 41 s on the CPU</small></div><div class="btrack"><span class="mid" style="width:64.2%"></span><b style="left:65.2%">66.4 s</b></div></div>
 <div class="brow"><div class="blab">SA-AMG, CG on the CPU (E2)<small>1,073 iterations</small></div><div class="btrack"><span class="bad" style="width:97.8%"></span><b style="right:5%;color:#fff">1,996 s</b></div></div>
 <div class="brow"><div class="blab">cuDSS direct (Cholesky)<small>plan + factorize + solve</small></div><div class="btrack"><span class="good" style="width:53.0%"></span><b style="left:54.0%">21.5 s</b></div></div>
-<p class="sub" style="margin-bottom:0">Solve time, log scale. Orange: today. Green: faster with the same answer. Purple: faster but less than cuDSS. Red: slower.</p></div>
+<p class="sub" style="margin-bottom:0">Solve time, log scale.</p></div>
 
 <h2>2. Three cases that share their supports (LC1, LC7, LC8)</h2>
 <div class="card scroll"><div class="brow"><div class="blab">standard · Jacobi CG</div><div class="strack"><span class="seg0" style="width:10.20%" title="LC1">LC1</span><span class="seg1" style="width:13.16%" title="LC7">LC7</span><span class="seg2" style="width:12.78%" title="LC8">LC8</span><b style="left:37.1%">393 s</b></div></div>

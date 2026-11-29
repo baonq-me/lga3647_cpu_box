@@ -5,7 +5,7 @@ Right: one slot pitch seen from above (gap, rail, divider) with a worst-case CPU
 import os, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon as MPoly, Rectangle
+from matplotlib.patches import Polygon as MPoly, Rectangle, Patch
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import make_lga3647_box as B
@@ -89,8 +89,11 @@ a2.text(g + r / 2, -11.5, "rails touch the CPU only along the floor and at the t
 a2.set_xlim(-5.6, 14.6); a2.set_ylim(-13, 26); a2.set_aspect("equal"); a2.axis("off")
 a2.set_title("One slot pitch, seen from above (schematic depth)", fontsize=10.5, fontweight="bold", loc="left")
 
-fig.text(0.01, 0.015, "All sizes in mm, taken from the constants in src/make_lga3647_box.py (CPU worst case from Intel TMSDG 616776).",
+fig.text(0.01, 0.045, "All sizes in mm, taken from the constants in src/make_lga3647_box.py (CPU worst case from Intel TMSDG 616776).",
          fontsize=8, color=TEXT2)
-fig.tight_layout(rect=(0, 0.03, 1, 1))
+fig.legend(handles=[Patch(fc=DARK, label="floor and side walls"), Patch(fc=GREY, ec=DARK, label="divider"), Patch(fc=BLUE, label="rails"),
+                    Patch(fc=ORANGE, alpha=0.3, ec=ORANGE, label="CPU land-side components"), Patch(fc="none", ec=GREEN, ls="--", lw=1.2, label="CPU, worst-case outline")],
+           loc="lower right", bbox_to_anchor=(0.995, 0.005), ncol=5, frameon=False, fontsize=8.5, handlelength=1.6)
+fig.tight_layout(rect=(0, 0.06, 1, 1))
 out = os.path.join(ROOT, "docs", "images", "design_dimensions.png")
 fig.savefig(out, facecolor="white"); print(out)

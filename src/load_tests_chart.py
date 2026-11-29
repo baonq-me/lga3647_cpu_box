@@ -65,6 +65,7 @@ for i, (k, name) in enumerate(DESIGNS):
 ax.axvline(TARGET, color=MARK, lw=1.4, ls=(0, (4, 3)), zorder=2); ax.text(TARGET + 0.6, n - 0.45, f"pass ≥ {TARGET:.0f}×", color=MARK, fontsize=9, va="bottom")
 ax.set_xlim(0, 85); ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×")); ax.set_yticks(range(n)); ax.set_yticklabels([nm for _, nm in DESIGNS][::-1]); ax.set_ylim(-0.6, n - 0.3)
 for t, (k, _) in zip(ax.get_yticklabels(), DESIGNS[::-1]): t.set_fontweight("bold" if k == "B2d14" else "normal")
+ax.legend(handles=[Patch(color=BLUE, label="passes both rules"), Patch(color="#9dc8f7", label="fails a rule")], loc="lower right", frameon=False, fontsize=9.5, handlelength=1.2)
 ax.set_title("2026-11-29 designs: lowest carrying factor, lower lever limit (side / end / dividers / lid, mm)", loc="left", fontsize=11, fontweight="bold", color=TEXT, pad=8)
 fig.text(0.01, 0.005, "As printed: material from the sliced G-code (X2D, 4 walls, 5 + 5 solid layers, 15% gyroid). Data: docs/data/safety_factor_15_comparison.json",
          fontsize=8.5, color=TEXT2, ha="left", va="bottom")

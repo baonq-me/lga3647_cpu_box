@@ -135,8 +135,9 @@ html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name
 </ul></div>
 
 <h2>1. Every solver on one case (standard mesh, LC2)</h2>
-<div class="card scroll">{c1}
-<p class="sub" style="margin-bottom:0">Solve time, log scale. Orange: today. Green: faster with the same answer. Purple: faster but less than cuDSS. Red: slower.</p></div>
+<div class="card scroll"><div class="legend sub"><span class="base"></span>today's solver <span class="good"></span>faster, same answer <span class="mid"></span>faster, but less than cuDSS <span class="bad"></span>slower</div>
+{c1}
+<p class="sub" style="margin-bottom:0">Solve time, log scale.</p></div>
 
 <h2>2. Three cases that share their supports (LC1, LC7, LC8)</h2>
 <div class="card scroll">{c2}

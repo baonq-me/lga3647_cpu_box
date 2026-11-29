@@ -6,6 +6,7 @@ import os, json
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "docs", "data", "solver_benchmark.json")))
@@ -34,8 +35,8 @@ ax.set_yticks(range(n)); ax.set_yticklabels([r["machine"] for r in ROWS][::-1], 
 ax.grid(axis="x", color=GRID, lw=0.8, zorder=0); ax.tick_params(axis="both", length=0, colors=TEXT2); ax.tick_params(axis="y", colors=TEXT)
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.set_ylim(-0.6, n - 0.4)
-ax.legend(handles=[Patch(color=BLUE, label="Lid matrix"), Patch(color=ORANGE, label="Base matrix")],
-          loc="lower left", bbox_to_anchor=(0.0, 0.995), ncol=2, frameon=False, fontsize=10, handlelength=1.2)
+ax.legend(handles=[Patch(color=BLUE, label="Lid matrix"), Patch(color=ORANGE, label="Base matrix"), Line2D([], [], color="#191919", lw=1.4, label="range of the runs")],
+          loc="lower left", bbox_to_anchor=(0.0, 0.995), ncol=3, frameon=False, fontsize=10, handlelength=1.2)
 fig.suptitle("Copying the assembled matrix back to host memory (log scale, shorter is faster)", x=0.01, ha="left", y=0.995, fontsize=12.5, fontweight="bold", color=TEXT)
 fig.text(0.01, 0.005, "GPUs added on 2026-11-28, three runs per mesh. Bars end at the middle of the range; black lines show the range. Data: docs/data/solver_benchmark.json",
          fontsize=8.5, color=TEXT2, ha="left", va="bottom")

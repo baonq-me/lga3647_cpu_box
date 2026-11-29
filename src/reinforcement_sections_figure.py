@@ -12,7 +12,7 @@ for k, v in keep.items(): setattr(B, k, v)
 from shapely.geometry import Polygon
 from functools import reduce
 from matplotlib.path import Path
-from matplotlib.patches import PathPatch
+from matplotlib.patches import PathPatch, Patch
 def geom(polys):
     ps = [Polygon(np.asarray(p)).buffer(0) for p in polys if len(p) >= 3]
     return reduce(lambda a, b: a.symmetric_difference(b), ps)
@@ -37,5 +37,7 @@ for ax, (title, kind, xl, yl) in zip(axs, views):
         draw(ax, gb.intersection(ga), 0, color="#2b3440", lw=0); draw(ax, ga.difference(gb).buffer(-1e-4), 0, color=col, lw=0)
         draw(ax, gb.difference(ga).buffer(-1e-4), 0, facecolor="#ffffff", edgecolor="#c0392b", hatch="////", lw=0.4)
     ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_aspect("equal"); ax.set_title(title, fontsize=10); ax.set_xlabel("x (mm)"); ax.set_ylabel("z (mm)" if kind == "xz" else "y (mm)"); ax.grid(alpha=.25)
-fig.suptitle("Reinforcement: dark = original shape, orange (base) and blue (lid) = material added, red hatch = material removed", fontsize=11)
-fig.tight_layout(); fig.savefig(os.path.join(HERE, "..", "docs", "images", "reinforcement_before_after_sections.png"))
+fig.suptitle("Reinforcement: the three reinforced spots before and after", fontsize=11)
+fig.legend(handles=[Patch(color="#2b3440", label="original shape (kept)"), Patch(color="#f2a23a", label="material added, base"), Patch(color="#4a90d9", label="material added, lid"),
+                    Patch(facecolor="#ffffff", edgecolor="#c0392b", hatch="////", label="material removed")], loc="upper center", bbox_to_anchor=(0.5, 0.95), ncol=4, frameon=False, fontsize=10)
+fig.tight_layout(rect=(0, 0, 1, 0.9)); fig.savefig(os.path.join(HERE, "..", "docs", "images", "reinforcement_before_after_sections.png"), bbox_inches="tight", pad_inches=0.15)

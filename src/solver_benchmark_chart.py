@@ -51,8 +51,9 @@ starts = {}
 for i, k in enumerate(kinds): starts.setdefault(k, []).append(n - 1 - i)
 for k, ys in starts.items(): ax.text(2400, max(ys) + 0.38, SHORT[k], ha="right", va="top", fontsize=9, color=TEXT2, style="italic")
 from matplotlib.patches import Patch
-ax.legend(handles=[Patch(color=BLUE, label="Lid, 3.4 million unknowns"), Patch(color=ORANGE, label="Base, 2.7 million unknowns")],
-          loc="lower left", bbox_to_anchor=(0.0, 0.995), ncol=2, frameon=False, fontsize=10, handlelength=1.2)
+from matplotlib.lines import Line2D
+ax.legend(handles=[Patch(color=BLUE, label="Lid, 3.4 million unknowns"), Patch(color=ORANGE, label="Base, 2.7 million unknowns"), Line2D([], [], color="#191919", lw=1.4, label="measured range")],
+          loc="lower left", bbox_to_anchor=(0.0, 0.995), ncol=3, frameon=False, fontsize=10, handlelength=1.2)
 fig.suptitle("Stiffness-matrix assembly time (log scale, shorter is faster)", x=0.01, ha="left", y=0.995, fontsize=12.5, fontweight="bold", color=TEXT)
 fig.text(0.01, 0.005, "Same two meshes on every machine. Bars end at the middle of the measured range; black lines show the range. Data: docs/data/solver_benchmark.json",
          fontsize=8.5, color=TEXT2, ha="left", va="bottom")

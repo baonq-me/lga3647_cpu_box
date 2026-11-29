@@ -85,6 +85,7 @@ table{{border-collapse:collapse;width:100%;font-size:14px}} td,th{{border-bottom
 tr.win td{{background:var(--win)}}
 .bar{{position:relative;height:22px;min-width:150px}} .bar span{{position:absolute;left:0;top:4px;height:14px;border-radius:3px;opacity:.85}} .bar b{{position:relative;padding-left:6px;font-size:13px;line-height:22px}}
 .bar i{{position:absolute;top:0;bottom:0;border-left:2px dashed var(--bad)}}
+.key{{font-size:13px;color:var(--soft);margin:2px 0 8px}} .key span{{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px;opacity:.85}} .key i{{display:inline-block;height:12px;border-left:2px dashed var(--bad);margin:0 6px 0 14px;vertical-align:-1px}}
 span.acc{{background:var(--acc)}} span.ok{{background:var(--ok)}} span.bad{{background:var(--bad)}} span.muted{{background:var(--muted)}}
 .figs{{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}} figure{{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}}
 figure img,.hero img{{width:100%;height:auto;display:block;border-radius:6px}} figcaption{{font-size:13px;color:var(--soft);padding:4px 2px 0}}
@@ -104,8 +105,8 @@ ul{{margin:6px 0;padding-left:20px}} code{{font-size:13px}}
 <p class="sub">{e(D['print_settings'])} {e(D['change'])}</p></div>
 
 <h2>2. Carrying 12 CPUs: safety factor</h2>
-<div class="card scroll"><table><tr><th>Design</th><th>Lowest, 1–2 mm from the peak (both meshes)</th><th>Lowest, at the peak</th><th>By case, 1–2 mm from the peak</th></tr>{sfrows}</table>
-<p class="sub">Dashed line: the {TARGET:.0f}× target. {e(D['safety_factor'])} The value at the peak is not comparable between the designs: it is the same sharp corner sampled by different meshes (where a divider meets the top of the side wall). Rank on the first column.</p></div>
+<div class="card scroll"><div class="key"><span class="ok"></span>at or above {TARGET:.0f}× <span class="bad"></span>below {TARGET:.0f}× <span class="muted"></span>value at the peak (not ranked) <i></i>{TARGET:.0f}× target</div><table><tr><th>Design</th><th>Lowest, 1–2 mm from the peak (both meshes)</th><th>Lowest, at the peak</th><th>By case, 1–2 mm from the peak</th></tr>{sfrows}</table>
+<p class="sub">{e(D['safety_factor'])} The value at the peak is not comparable between the designs: it is the same sharp corner sampled by different meshes (where a divider meets the top of the side wall). Rank on the first column.</p></div>
 
 <h2>3. Levering a CPU against a divider</h2>
 <div class="card scroll"><table><tr><th>Design</th><th>LC7 limit, 1–2 mm from the corner</th><th>LC7 at the corner</th><th>LC8 limit, 1–2 mm</th><th>LC8 at the corner</th><th>Movement under 10 N (LC7)</th></tr>{lvrows}</table>
