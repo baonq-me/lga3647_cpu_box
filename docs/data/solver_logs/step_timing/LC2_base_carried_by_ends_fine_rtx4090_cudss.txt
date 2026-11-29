@@ -1,0 +1,62 @@
+STEP     0.653 python + library imports
+STEP     0.653 start
+
+STEP     3.180 mesh loaded
+STEP    16.149 P2 basis built
+[    16s] LC2_base_carried_by_ends mesh 946929 tets; assembling
+STEP    17.953 sample points placed
+STEP    18.647 G-code read and indexed
+STEP    68.145 points labelled from the G-code
+[    70s] material sampled from the G-code at 30301728 points
+STEP    70.607 material averaged and cached
+STEP    70.636 material model ready
+[    73s] GPU assembly (per-point material): 946929 tets, 4830393 dofs, nnz 363077379; 2.7s on GPU + 0.6s copy back; GPU memory pool 10.2 GiB
+STEP    73.933 stiffness matrix assembled (GPU + copy back)
+STEP    74.327 mass and share checks
+[    74s] as-printed model: mass 167.3 g (slicer 167.15 g), infill density 0.329, solid share 0.933, infill-zone share 0.067, unlabelled points 0.0020
+[    74s] stiffness matrix ready (4830393, 4830393) 363077379
+[    74s] case LC2_base_carried_by_ends
+STEP    82.606 loads and supports set
+STEP    84.509 fixed dofs removed (K reduced)
+[    84s] free dofs 4814913, nnz 361555461; moving to GPU 0 (NVIDIA GeForce RTX 4090), solver cudss
+STEP    87.996 cudss: matrix copied to GPU
+No multithreading interface library was specified using the DirectSolverOptions. The performance of CPU operations like planning will be significantly lower than if you provide a multithreading library.
+STEP   113.312 cudss: analysis (reordering, symbolic)
+[   113s] cuDSS analysis 25.3 s; needs 36.3 GiB on the GPU (19.0 GiB free), hybrid False
+No multithreading interface library was specified using the DirectSolverOptions. The performance of CPU operations like planning will be significantly lower than if you provide a multithreading library.
+STEP   139.723 cudss: analysis again in hybrid mode
+[   139s] cuDSS factors do not fit on the GPU: hybrid mode, 9.3 GiB on the GPU, 35.2 GiB in host memory
+STEP   298.479 cudss: factorization
+STEP   301.645 cudss: solve
+[   301s] cuDSS factorization 158.8 s, solve 3.17 s
+[   301s] cuDSS done: true residual 7.2e-11
+STEP   301.948 cudss: copy back + true residual
+STEP   302.258 stress recovery (strain, stress at quadrature points)
+STEP   302.763 peaks, reactions, away-from-support search
+[   302s] {"case": "LC2_base_carried_by_ends", "mesh": "stl_fine", "note": "supported only on 10 mm strips at both short ends; 12 CPUs + self-weight", "tets": 946929, "dofs": 4814913, "cg_iters": 0, "true_rel_res": 7.189811520241245e-11, "applied_N": [0.0, 0.0, -14.826218156433644], "reaction_N": [-6.2566063441238384e-12, 1.5720758028692217e-13, 14.826218156424082], "vm_max": 0.289865106344223, "vm_max_at": [28.7, 18.4, 62.0], "vm_p999": 0.06144346669316292, "vm_max_away_from_supports": 0.289865106344223, "vm_away_at": [28.7, 18.4, 62.0], "szz_tension_max": 0.11127623170614243, "szz_at": [28.7, -29.1, 61.8], "szz_tension_max_away": 0.11127623170614243, "szz_away_at": [28.7, -29.1, 61.8], "szz_compression_max_away": 0.07708136737346649, "szz_compression_at": [-31.1, -54.8, 1.6], "disp_max": 0.002943857020601811, "disp_at": [0.4, 4.1, 2.0], "strain_energy_Nmm": 0.0129463419779768, "solver": "cudss", "cudss_device_limit_gib": 6.72, "cudss_reused_factorization": false, "cudss_hybrid": true, "cudss_analysis_s": 51.7, "cudss_factorize_s": 158.8, "cudss_solve_s": 3.165, "cudss_peak_device_gib": 9.3, "cudss_peak_host_gib": 35.24, "material": "as printed", "gcode_settings": {"wall_loops": "4", "top_shell_layers": "5", "bottom_shell_layers": "5", "sparse_infill_density": "15%", "sparse_infill_pattern": "gyroid", "layer_height": "0.2"}, "stiffness_scale": 1.0, "infill_density": 0.3291087456935067, "model_mass_g": 167.3372228780473, "slicer_mass_g": 167.15, "unlabelled_point_share": 0.002009786372579203, "gap_share": 0.00020316634727193664, "solid_packing": 0.9267934461375106, "vm_solid_max_away": 0.289865106344223, "vm_solid_at": [28.7, 18.4, 62.0], "szz_tension_solid_max_away": 0.11127623170614243, "szz_solid_at": [28.7, -29.1, 61.8], "across_bead_tension_max_away": 0.17708041432819321, "across_bead_at": [28.7, -29.1, 61.8], "infill_zone_vm_max_away": 0.038175228983163834, "seconds": 302}
+STEP   302.774 result JSON written
+STEP   304.220 field file written (compressed)
+	Command being timed: "../venv/bin/python -u ../repo/src/fea_solve_steps.py LC2_base_carried_by_ends stl_fine"
+	User time (seconds): 231.36
+	System time (seconds): 77.06
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:09.76
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 65499048
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 9
+	Minor (reclaiming a frame) page faults: 13516563
+	Voluntary context switches: 6715
+	Involuntary context switches: 3613
+	Swaps: 0
+	File system inputs: 21496
+	File system outputs: 81800
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+exit 0

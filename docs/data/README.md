@@ -19,5 +19,6 @@ Result data. Every number in the README and the documents traces to a file here.
 | `label_points_perf_graviton4.json` | CPU counters (IPC, stalls, cache and branch misses) of the G-code labelling step per phase, AWS Graviton4 |
 | `label_points_benchmark.json` | 'Label points from the G-code' on one CPU core per machine: medians, ranges, rounds used |
 | `faster_solver_experiment.json` | faster-solve experiment on one RTX 4090: every case per solver (Jacobi CG, float32, warm start, SA-AMG CPU/GPU, cuDSS), timings, memory, results |
-| `step_timing_lc2_fine_rtx4090.json` | time of every step of one load case (LC2, fine mesh) on the RTX 4090, with the GPU use trace |
+| `step_timing_lc2_fine_rtx4090.json` | time of every step of one load case (LC2, fine mesh) on the RTX 4090 with conjugate gradients, with the GPU use trace |
+| `step_timing_lc2_fine_rtx4090_cudss.json` | the same case with the default cuDSS solver (README chart), with the GPU use trace |
 | `solver_logs/` | solver logs ([README](solver_logs/README.md)) |

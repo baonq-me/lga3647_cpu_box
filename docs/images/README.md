@@ -10,7 +10,7 @@ Figures used by the README and the documents.
 | `solver_benchmark.png` | assembly time per machine, lid and base, log scale |
 | `label_points_benchmark.png` | 'Label points from the G-code' on one CPU core: Apple M4, GB10, Threadripper PRO 5965WX, Google Axion, AWS Graviton4, AMD EPYC 9B45 |
 | `label_points_perf_graviton4.png` | CPU counters of the G-code labelling step per phase on one AWS Graviton4 core |
-| `step_timing_rtx4090.png` | one load case (LC2, fine mesh) step by step on the RTX 4090, with GPU use |
+| `step_timing_rtx4090.png` | one load case (LC2, fine mesh) step by step on the RTX 4090 with the default cuDSS solver, with GPU use |
 | `as_printed_mesh_comparison.png` | 3.0 mm as-printed base: standard against finer mesh, safety factor per case and LC7/LC8 stress near the corner |
 | `solid_safety_factor_before_after.png` | solid PETG safety factor before and after the reinforcement, earlier layout and upright lid, log scale |
 | `copy_back_time.png` | time to copy the assembled matrix back to host memory, 13 GPUs, lid and base |

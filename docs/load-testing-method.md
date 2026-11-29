@@ -179,7 +179,7 @@ A single run directly: `GCODE=WORK/gcode/baseline/base.gcode OUT=WORK/runs/x ven
 | Hardware and time (this box) | |
 |---|---|
 | Mesh size | about 0.55 million quadratic tetrahedra (standard), 1.04 million (finer) |
-| One case end to end, RTX 4090 | 6 min 45 s, 11.6 GiB GPU memory at peak during assembly (chart at the top) |
+| One case end to end, RTX 4090 | 5 min 10 s with the default cuDSS solver (6 min 45 s with conjugate gradients); 14.2 GiB GPU and 62.5 GiB host memory at peak, fine mesh (chart at the top) |
 | 96 GB card | two jobs at a time |
 | No GPU | `ASM=cpu` and pyamg, much slower |
 | Details | [gpu-assembly.md](gpu-assembly.md) |

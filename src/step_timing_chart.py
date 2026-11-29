@@ -1,4 +1,4 @@
-"""Timeline of one as-printed load case on the RTX 4090, step by step, from docs/data/step_timing_lc2_fine_rtx4090.json
+"""Timeline of one as-printed load case on the RTX 4090, step by step, with the default cuDSS solver, from docs/data/step_timing_lc2_fine_rtx4090_cudss.json
 -> docs/images/step_timing_rtx4090.png.   usage: step_timing_chart.py
 Top: one row per step at its start time, coloured by where it runs (CPU, GPU, copy to the GPU), duration written at the end.
 Bottom: GPU utilization during the run (nvidia-smi every 0.5 s), same time axis."""
@@ -7,7 +7,8 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-D = json.load(open(os.path.join(ROOT, "docs", "data", "step_timing_lc2_fine_rtx4090.json")))
+DATA = "step_timing_lc2_fine_rtx4090_cudss.json"
+D = json.load(open(os.path.join(ROOT, "docs", "data", DATA)))
 BLUE, ORANGE, GREY, TEXT, TEXT2, GRID, SURFACE = "#257de0", "#f47230", "#8a8f98", "#191919", "#666666", "#e6e6e6", "#ffffff"
 COL = {"GPU": BLUE, "CPU": ORANGE, "copy": GREY}
 steps = D["steps"]; total = D["total_s"]; n = len(steps)
@@ -39,8 +40,9 @@ au.set_ylabel("GPU use", color=TEXT2); au.set_xlabel("seconds from the start of 
 au.xaxis.set_major_locator(plt.MultipleLocator(50))
 wall = D["wall_clock"].split(":"); mins, secs = int(wall[0]), round(float(wall[1]))
 fig.suptitle(f"One load case end to end on one RTX 4090: {mins} min {secs} s", x=0.01, ha="left", y=0.995, fontsize=12.5, fontweight="bold", color=TEXT)
-fig.text(0.01, 0.962, f"LC2 (base bridged at both short ends), as printed, fine mesh: {D['tets']:,} elements, {D['free_dofs'] / 1e6:.2f} million unknowns, {D['cg_iterations']:,} CG iterations.\n"
-         f"Steps {total:.1f} s + Python start-up and exit {D['python_startup_and_exit_s']:.1f} s; material labelled from the G-code in this run (no cache).", fontsize=9.3, color=TEXT2, ha="left", va="top", linespacing=1.4)
-fig.text(0.01, 0.005, "Data: docs/data/step_timing_lc2_fine_rtx4090.json (raw log in docs/data/solver_logs/step_timing/)", fontsize=8.5, color=TEXT2, ha="left", va="bottom")
+cw = D["compared_with"]["wall_clock"].split(":"); cmp_txt = f"{int(cw[0])} min {round(float(cw[1]))} s"
+fig.text(0.01, 0.962, f"LC2 (base bridged at both short ends), as printed, fine mesh: {D['tets']:,} elements, {D['free_dofs'] / 1e6:.2f} million unknowns; cuDSS direct solve (the default).\n"
+         f"Steps {total:.1f} s + Python start-up and exit {D['python_startup_and_exit_s']:.1f} s; material labelled from the G-code (no cache). With conjugate gradients: {cmp_txt}.", fontsize=9.3, color=TEXT2, ha="left", va="top", linespacing=1.4)
+fig.text(0.01, 0.005, f"Data: docs/data/{DATA} (raw log in docs/data/solver_logs/step_timing/)", fontsize=8.5, color=TEXT2, ha="left", va="bottom")
 fig.subplots_adjust(left=0.30, right=0.985, top=0.865, bottom=0.08)
 out = os.path.join(ROOT, "docs", "images", "step_timing_rtx4090.png"); fig.savefig(out, facecolor=SURFACE); print(out)

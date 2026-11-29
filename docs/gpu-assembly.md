@@ -509,51 +509,60 @@ Apple M4 | base.msh | peak system RAM of the process 14.5 GiB | MLX 0.32.5
 
 ![One load case end to end on one RTX 4090](images/step_timing_rtx4090.png)
 
-| Run | |
+| Run | cuDSS (default, chart) | Conjugate gradients (`SOLVER=cg`) |
+|---|---|---|
+| Case | LC2 (base bridged at both short ends), as printed | same |
+| Mesh | the finer mesh: 946,929 elements, 4.81 million free unknowns | same |
+| Hardware, date | one RTX 4090, 2026-11-30 | one RTX 4090, 2026-11-28 |
+| Material | labelled from the G-code in this run (no cache) | same |
+| Wall clock | **5 min 10 s**: 304.2 s of steps plus 5.6 s of Python start-up and exit | 6 min 45 s: 403.4 s of steps plus 1.6 s |
+| Checks | reactions equal the applied load (-14.826 N), true residual 7.2e-11 | same load, true residual 8.3e-09 |
+| Peak memory | 14.2 GiB GPU, 62.5 GiB host | 11.6 GiB GPU (assembly), 26.7 GiB host |
+| Results | peak stress and deflection equal to the CG run (deflection within 1e-11) | |
+
+Timing: markers in a copy of `fea_solve.py` that wait for the GPU at each marker; the solver itself is unchanged.
+
+| Step | Runs on | Starts at | Time (cuDSS) | Share | Time (CG) |
+|---|---|---|---|---|---|
+| Python and library imports | CPU | 0.0 s | 0.7 s | 0.2% | 1.8 s |
+| Load mesh | CPU | 0.7 s | 2.5 s | 0.8% | 2.4 s |
+| Build quadratic element basis | CPU | 3.2 s | 13.0 s | 4.3% | 12.9 s |
+| Place 30.3 million sample points | CPU | 16.1 s | 1.8 s | 0.6% | 2.0 s |
+| Read G-code | CPU | 17.9 s | 0.7 s | 0.2% | 0.7 s |
+| Label points from the G-code | CPU | 18.6 s | 49.5 s | 16.3% | 49.3 s |
+| Average material, write cache | CPU | 68.1 s | 2.5 s | 0.8% | 2.5 s |
+| Assemble stiffness matrix | GPU | 70.6 s | 3.3 s | 1.1% | 9.4 s |
+| Mass and share checks | CPU | 73.9 s | 0.4 s | 0.1% | 0.4 s |
+| Set loads and supports | CPU | 74.3 s | 8.3 s | 2.7% | 8.2 s |
+| Remove fixed DOFs | CPU | 82.6 s | 1.9 s | 0.6% | 1.9 s |
+| Copy matrix to GPU | copy | 84.5 s | 3.5 s | 1.2% | 4.0 s |
+| *Conjugate-gradient solve, 52,450 iterations (CG run only)* | GPU | | | | 305.6 s |
+| cuDSS analysis (factors do not fit) | CPU | 88.0 s | 25.3 s | 8.3% |  |
+| cuDSS analysis again, hybrid mode | CPU | 113.3 s | 26.4 s | 8.7% |  |
+| cuDSS factorization (host memory) | GPU | 139.7 s | 158.8 s | 52.2% |  |
+| cuDSS solve | GPU | 298.5 s | 3.2 s | 1.1% |  |
+| Copy back, true residual | CPU | 301.6 s | 0.3 s | 0.1% |  |
+| Stress recovery and peak search | GPU | 301.9 s | 0.8 s | 0.3% | 0.9 s |
+| Write results | CPU | 302.8 s | 1.5 s | 0.5% | 1.5 s |
+| **Total** | | | **304.2 s** | | **403.4 s** |
+
+| cuDSS (70% of the run) | |
 |---|---|
-| Case | LC2 (base bridged at both short ends), as printed |
-| Mesh | the finer mesh: 946,929 elements, 4.81 million free unknowns |
-| Hardware, date | one RTX 4090, 2026-11-28 |
-| Material | labelled from the G-code in this run (no cache) |
-| Wall clock | 6 min 45 s: 403.4 s of steps plus 1.6 s of Python start-up and exit |
-| Timing | markers in a copy of `fea_solve.py` that wait for the GPU at each marker; the solver itself is unchanged |
-| Checks | reactions equal the applied load (-14.826 N), true residual 8.3e-09 |
+| Analysis (reordering, on the CPU) | 25.3 s, then 26.4 s again: the first plan finds that the factors (36.3 GiB) do not fit in the free 19.0 GiB, and hybrid mode must be planned anew |
+| Factorization | 158.8 s, factors in host memory (35.24 GiB), 6.72 GiB device limit |
+| GPU during factorization | 91% use but 95 W on average (CG: 369 W), probably waiting on transfers from host memory |
+| Solve | 3.2 s |
 
-| Step | Runs on | Starts at | Time | Share |
-|---|---|---|---|---|
-| Python and library imports | CPU | 0.0 s | 1.8 s | 0.4% |
-| Load mesh | CPU | 1.8 s | 2.4 s | 0.6% |
-| Build quadratic element basis | CPU | 4.2 s | 12.9 s | 3.2% |
-| Place 30.3 million sample points | CPU | 17.1 s | 2.0 s | 0.5% |
-| Read G-code | CPU | 19.0 s | 0.7 s | 0.2% |
-| Label points from the G-code | CPU | 19.7 s | 49.3 s | 12.2% |
-| Average material, write cache | CPU | 69.0 s | 2.5 s | 0.6% |
-| Assemble stiffness matrix | GPU | 71.4 s | 9.4 s | 2.3% |
-| Mass and share checks | CPU | 80.9 s | 0.4 s | 0.1% |
-| Set loads and supports | CPU | 81.3 s | 8.2 s | 2.0% |
-| Remove fixed DOFs | CPU | 89.5 s | 1.9 s | 0.5% |
-| Copy matrix to GPU | copy | 91.4 s | 4.0 s | 1.0% |
-| Conjugate-gradient solve, 52,450 iterations | GPU | 95.4 s | 305.6 s | 75.8% |
-| Stress recovery and peak search | GPU | 401.0 s | 0.9 s | 0.2% |
-| Write results | CPU | 401.9 s | 1.5 s | 0.4% |
-| **Total** | | | **403.4 s** | |
-
-| Conjugate-gradient solve (76% of the run) | |
-|---|---|
-| Iterations | 52,450 at 5.8 ms each |
-| GPU | 98% use, 369 W on average, 10.2 GiB of memory |
-| Per iteration | multiplies the 361-million-entry matrix once (about 4.4 GB read) |
-| Memory throughput | about 760 GB/s, three quarters of the card's memory bandwidth |
-
-- GPU use rises about 3 s after the solve step starts; the environment was new, so CuPy probably compiled its kernels then.
-- Labelling the 30.3 million sample points from the G-code takes 49.3 s on one CPU core (the process ran at 100% of one core throughout).
-- That labelling is cached per run folder, so later cases on the same mesh skip it.
-- Peak memory: 11.6 GiB on the GPU during assembly, 26.7 GiB resident on the host.
+- On a card that holds the 36 GiB of factors, both the second analysis and the host-memory transfers would go away; not measured here.
+- On the standard mesh the factors fit in 24 GB and the factorization takes about 6 s ([faster-solve experiment](html/lga3647_cpu_box_faster_solver_experiment_report.html)).
+- Labelling the 30.3 million sample points from the G-code takes 49.5 s on one CPU core; it is cached per run folder, so later cases on the same mesh skip it.
+- In the CG run GPU use rose about 3 s after the solve step started and assembly took 9.4 s against 3.3 s: the environment was new, so CuPy probably compiled its kernels then.
 
 | Output | File |
 |---|---|
-| Data (steps and the GPU trace) | [`data/step_timing_lc2_fine_rtx4090.json`](data/step_timing_lc2_fine_rtx4090.json) |
-| Raw log | [`data/solver_logs/step_timing/`](data/solver_logs/step_timing/README.md) |
+| Data, cuDSS run (steps and the GPU trace) | [`data/step_timing_lc2_fine_rtx4090_cudss.json`](data/step_timing_lc2_fine_rtx4090_cudss.json) |
+| Data, CG run | [`data/step_timing_lc2_fine_rtx4090.json`](data/step_timing_lc2_fine_rtx4090.json) |
+| Raw logs | [`data/solver_logs/step_timing/`](data/solver_logs/step_timing/README.md) |
 | Chart | `src/step_timing_chart.py` |
 
 ## Labelling points from the G-code, one CPU core
@@ -591,7 +600,7 @@ Apple M4 | base.msh | peak system RAM of the process 14.5 GiB | MLX 0.32.5
 - Drawing speed: the GB10's X925 core and the Apple M4 are about the same (27.6 and 28.6 s), followed by the AMD EPYC 9B45 (34.8 s) and the Threadripper PRO 5965WX (39.0 s).
 - Then the Google Axion (41.5 s) and the AWS Graviton4 (44.1 s), both Neoverse-V2.
 - Looking the points up is fastest on the Apple M4.
-- In the 6 min 45 s run above, this step took 49.3 s on the Threadripper; on the Apple M4 or the GB10 it would take about 36–39 s, about 3% of the run.
+- In the 5 min 10 s run above, this step took 49.5 s on the Threadripper; on the Apple M4 or the GB10 it would take about 36–39 s, 10–13 s (about 4%) less.
 - CPU counters of the step (instructions per cycle, stalls, cache misses) on the AWS Graviton4: [label-points-perf-counters.md](label-points-perf-counters.md).
 
 | Output | File |
