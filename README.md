@@ -38,6 +38,7 @@
 - Lowest carrying safety factor: **21.2×** 1–2 mm from the peak (both meshes; before 2026-11-29: 51.6×). The lowest peak value, 5.69×, sits at the sharp corner where a divider meets the top of the side wall and changes with the mesh.
 - Levering a CPU against a divider, limit force: 9.2 N (one rail segment 7.5 N); before 2026-11-29: 10.8 N (8.4 N). A CPU weighs 1.1 N.
 - Tip-over of the loaded, closed box: 38.7° over a long edge (before: 39.7°).
+- How the load tests are done (reusable for other printed parts): [docs/load-testing-method.md](docs/load-testing-method.md).
 - Variant comparison of 2026-11-29: [docs/safety-factor-15.md](docs/safety-factor-15.md), [data](docs/data/safety_factor_15_comparison.json). Earlier: [thinner-walls report](docs/html/lga3647_cpu_box_thinner_walls_report.html) (2026-11-28), load test with 3.0 mm walls: [docs/as-printed-simulation.md](docs/as-printed-simulation.md).
 - [Interactive 3D model](docs/html/lga3647_cpu_box_interactive_3d.html): take a CPU out and put it back with the mouse (download and open).
 
