@@ -4,7 +4,8 @@
 |---|---|---|---|
 | **2026-11-27** | **3.0 mm floor and walls** | **this document** | the data files read below |
 | 2026-11-28 | floor 2.0 mm, side walls 1.8 mm | in the same way | [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html), [`data/thinner_walls_comparison.json`](data/thinner_walls_comparison.json) |
-| since 2026-11-29 | side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm, lid walls 1.8 mm | in the same way | [safety-factor-15.md](safety-factor-15.md) |
+| 2026-11-29 | side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm, lid walls 1.8 mm | in the same way | [safety-factor-15.md](safety-factor-15.md) |
+| since 2026-12-01 | floor 1.0 mm, end walls 2.25 mm, dividers 1.0 mm | in the same way | [safety-factor-3-to-5.md](safety-factor-3-to-5.md) |
 
 | | |
 |---|---|

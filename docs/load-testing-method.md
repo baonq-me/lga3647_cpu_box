@@ -4,14 +4,14 @@
 |---|---|
 | What this page is | the method, not the results; written so another 3D-print project can follow the same steps |
 | What it reuses | the scripts in [`src/`](../src/); the pipeline table says which ones are specific to this box |
-| Results of this box | [safety-factor-15.md](safety-factor-15.md) (current), [as-printed-simulation.md](as-printed-simulation.md), [simulation.md](simulation.md) |
+| Results of this box | [safety-factor-3-to-5.md](safety-factor-3-to-5.md) (current), [safety-factor-15.md](safety-factor-15.md), [as-printed-simulation.md](as-printed-simulation.md), [simulation.md](simulation.md) |
 | Step-by-step procedure for agents | [skills/load-test/SKILL.md](skills/load-test/SKILL.md): commands, gates, checks and the publishing checklist for this box |
 
 What the method produces, for the current base:
 
 | One case: support (magenta), load (black), stress in the printed part | Every case and variant against the pass rules |
 |---|---|
-| ![LC4, base standing on its end, as printed](images/stress_printed_sf15/LC4_base_on_end_cpus_on_rails.png) | ![Safety factor and limit force of every load test](images/load_tests.png) |
+| ![LC4, base standing on its end, as printed](images/stress_printed_sf3to5/LC4_base_on_end_cpus_on_rails.png) | ![Safety factor and limit force of every load test](images/load_tests.png) |
 
 Where the time of one run goes (RTX 4090, one case end to end):
 

@@ -43,7 +43,7 @@
 | Bed | 70 °C |
 | Supports | off |
 
-## Bambu Lab X2D (Bambu Studio 2.9.1)
+## Bambu Lab X2D (Bambu Studio 2.9.2)
 
 ```mermaid
 flowchart LR
@@ -62,11 +62,11 @@ flowchart LR
 | | |
 |---|---|
 | File | [`models/lga3647_cpu_box.3mf`](../models/lga3647_cpu_box.3mf) |
-| Holds | the current upright base on one plate: floor 2.0 mm, side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm |
+| Holds | the current upright base on one plate: floor 1.0 mm, side walls 1.2 mm, end walls 2.25 mm, dividers 1.0 mm |
 | Not in it | the lid |
-| Built | 2026-11-29 by [`src/bambu_make_x2d_project.py`](../src/bambu_make_x2d_project.py) with Bambu Studio 2.9.1's command line (standard nozzles), then sliced with the same command line (`--slice`) as a check |
+| Built | 2026-12-01 by [`src/bambu_make_x2d_project.py`](../src/bambu_make_x2d_project.py) with Bambu Studio 2.9.2's command line (standard nozzles), then sliced with the same command line (`--slice`) as a check: 111.24 g, 3 h 57 m 13 s model time, 387 layers, the same as the load-test slice |
 | Settings | Bambu Lab X2D 0.4 nozzle, Generic PETG @BBL X2D 0.4 nozzle, 4 walls, 5 + 5 solid layers, 15% gyroid infill, 0.20 mm layers: the settings of the load test |
-| Opened | re-saved from the Bambu Studio window on 2026-11-29; it still holds the same base |
+| Opened | not yet opened in the Bambu Studio window (the base of 2026-11-29 was re-saved from it) |
 | Before | the file held the base of the earlier layout with the stock presets (2 walls, 15% grid infill) |
 
 ### Settings
@@ -93,7 +93,8 @@ Sliced by [`src/slice_print_variants.py`](../src/slice_print_variants.py) with t
 
 | Design | Base time | Base | Base layers | Lid time | Lid | Lid layers |
 |---|---|---|---|---|---|---|
-| **Since 2026-11-29**: side walls 1.2, end walls 2.4, dividers 1.4, lid walls 1.8 mm | 4 h 37 m 59 s | 139.5 g, 45.67 m | 392 | 1 h 51 m 11 s | 66.9 g, 21.91 m | 300 |
+| **Since 2026-12-01**: floor 1.0, side walls 1.2, end walls 2.25, dividers 1.0, lid walls 1.8 mm | 4 h 2 m 22 s | 111.2 g, 36.42 m | 387 | 1 h 48 m 19 s | 64.2 g, 21.00 m | 295 |
+| 2026-11-29: side walls 1.2, end walls 2.4, dividers 1.4, lid walls 1.8 mm | 4 h 37 m 59 s | 139.5 g, 45.67 m | 392 | 1 h 51 m 11 s | 66.9 g, 21.91 m | 300 |
 | 2026-11-28: side walls 1.8, end walls 3.0 mm | 5 h 2 m 35 s | 167.2 g | 392 | 2 h 6 m 17 s | 86.4 g | 300 |
 | 3.0 mm floor and walls (until 2026-11-28) | 5 h 31 m 39 s | 186.3 g | 397 | 2 h 11 m 15 s | 89.7 g | 305 |
 

@@ -8,11 +8,11 @@
 
 | | |
 |---|---|
-| Capacity | 12 CPUs, standing upright on a short edge (76 mm tall), 9.8 mm pitch |
-| Closed size | 64.0 × 125.2 × 82.1 mm (0.66 L) |
-| Base | 64.0 × 125.2 × 78.3 mm, 120.6 cm³ |
-| Lid | 64.0 × 125.2 × 60.1 mm, 64.0 cm³ |
-| Floor and walls | floor 2.0 mm, side walls 1.2 mm, end walls 2.4 mm; dividers 1.4 mm; lid walls 1.8 mm, lid top 3.6 mm |
+| Capacity | 12 CPUs, standing upright on a short edge (76 mm tall), 9.4 mm pitch |
+| Closed size | 64.0 × 120.5 × 81.1 mm (0.63 L) |
+| Base | 64.0 × 120.5 × 77.3 mm, 96.7 cm³ |
+| Lid | 64.0 × 120.5 × 59.1 mm, 61.3 cm³ |
+| Floor and walls | floor 1.0 mm, side walls 1.2 mm, end walls 2.25 mm; dividers 1.0 mm; lid walls 1.8 mm, lid top 3.6 mm |
 | Bottom | flat |
 | Supports needed | none (sliced with supports off) |
 
@@ -23,44 +23,45 @@
 
 ## Load test of the printed base
 
-- Since 2026-11-29: side walls 1.2 mm, end walls 2.4 mm, dividers 1.4 mm, lid walls 1.8 mm (were 1.8 / 3.0 / 1.6 / 2.4 mm): **206 g filament for base and lid instead of 254 g (−47 g, −19%)**; 276 g with the all-3.0 mm walls of 2026-11-27.
-- Pass rules for the thinner box: carrying safety factor at least 15× and at least 5 N to lever a divider or rail; of four variants two passed, the lighter one is the box.
+- Since 2026-12-01: floor 1.0 mm, end walls 2.25 mm, dividers 1.0 mm (were 2.0 / 2.4 / 1.4 mm): **175 g filament for base and lid instead of 206 g (−31 g, −15%)**; 254 g on 2026-11-28, 276 g with the all-3.0 mm walls of 2026-11-27.
+- Pass rules: carrying safety factor 3–5× aimed for, at least 3.2 N to lever a divider or rail, no hole or pocket in the G-code; of seven variants one passed, d10. The 3–5× band was not reached: levering limits first.
+- Base print 4 h 2 m instead of 4 h 38 m (Bambu Studio total time).
 - Model: material read from the sliced G-code (X2D, 4 walls, 5 + 5 solid layers, 15% gyroid, 0.20 mm) on a mesh of the STL. Lid not tested.
 
 | Case | Peak stress (MPa) | Tension across layers (MPa) | Deflection (mm) | Safety factor at the peak | Same, finer mesh | Safety factor 1–2 mm from the peak (both meshes) |
 |---|---|---|---|---|---|---|
-| Base on a table, 12 CPUs | 0.001 | 0.001 | 0.000 | 11,945× | not run | 43,333× |
-| Bridged at both short ends | 0.312 | 0.095 | 0.003 | 97.0× | not run | 492× |
-| Held by one short end | 0.867 | 0.356 | 0.036 | 35.7× | 40.9× | 45.1× |
-| Standing on its end | 3.724 | 1.872 | 0.118 | 5.69× | 9.87× | 21.2× |
-| Lying on its long side | 0.302 | 0.187 | 0.008 | 87.6× | 102× | 152× |
+| Base on a table, 12 CPUs | 0.002 | 0.000 | 0.000 | 16,119× | not run | 78,000× |
+| Bridged at both short ends | 0.230 | 0.150 | 0.004 | 103× | not run | 816× |
+| Held by one short end | 0.857 | 0.338 | 0.036 | 45.5× | 39.6× | 45.5× |
+| Standing on its end | 6.575 | 1.668 | 0.272 | 5.93× | 12.1× | 23.8× |
+| Lying on its long side | 0.333 | 0.188 | 0.010 | 87.1× | 78.6× | 119× |
 
-- Lowest carrying safety factor: **21.2×** 1–2 mm from the peak (both meshes; before 2026-11-29: 51.6×). The lowest peak value, 5.69×, sits at the sharp corner where a divider meets the top of the side wall and changes with the mesh.
-- Levering a CPU against a divider, limit force: 9.2 N (one rail segment 7.5 N); before 2026-11-29: 10.8 N (8.4 N). A CPU weighs 1.1 N.
-- Tip-over of the loaded, closed box: 38.7° over a long edge (before: 39.7°).
+- Lowest carrying safety factor: **23.8×** 1–2 mm from the peak (both meshes; before 2026-12-01: 21.2×). The lowest peak value, 5.93×, sits at the sharp corner where a divider meets the top of the side wall and changes with the mesh.
+- Levering a CPU against a divider, limit force: 3.4 N (one rail segment 3.2 N); before 2026-12-01: 9.2 N (7.5 N). A CPU weighs 1.1 N.
+- Tip-over of the loaded, closed box: 39.2° over a long edge (before: 38.7°).
 - How the load tests are done (reusable for other printed parts): [docs/load-testing-method.md](docs/load-testing-method.md).
-- Variant comparison of 2026-11-29: [docs/safety-factor-15.md](docs/safety-factor-15.md), [data](docs/data/safety_factor_15_comparison.json). Earlier: [thinner-walls report](docs/html/lga3647_cpu_box_thinner_walls_report.html) (2026-11-28), load test with 3.0 mm walls: [docs/as-printed-simulation.md](docs/as-printed-simulation.md).
+- Variant comparison of 2026-12-01: [docs/safety-factor-3-to-5.md](docs/safety-factor-3-to-5.md), [data](docs/data/safety_factor_3_to_5_comparison.json). Earlier: [docs/safety-factor-15.md](docs/safety-factor-15.md) (2026-11-29), [thinner-walls report](docs/html/lga3647_cpu_box_thinner_walls_report.html) (2026-11-28), load test with 3.0 mm walls: [docs/as-printed-simulation.md](docs/as-printed-simulation.md).
 - [Interactive 3D model](docs/html/lga3647_cpu_box_interactive_3d.html): take a CPU out and put it back with the mouse (download and open).
 
 ![Safety factor and limit force of every load test](docs/images/load_tests.png)
 
 | On a table, 12 CPUs | Bridged at both short ends |
 |---|---|
-| ![LC1](docs/images/stress_printed_sf15/LC1_base_on_table.png) | ![LC2](docs/images/stress_printed_sf15/LC2_base_carried_by_ends.png) |
+| ![LC1](docs/images/stress_printed_sf3to5/LC1_base_on_table.png) | ![LC2](docs/images/stress_printed_sf3to5/LC2_base_carried_by_ends.png) |
 
 | Held by one short end | Standing on its end |
 |---|---|
-| ![LC3](docs/images/stress_printed_sf15/LC3_base_held_one_end.png) | ![LC4](docs/images/stress_printed_sf15/LC4_base_on_end_cpus_on_rails.png) |
+| ![LC3](docs/images/stress_printed_sf3to5/LC3_base_held_one_end.png) | ![LC4](docs/images/stress_printed_sf3to5/LC4_base_on_end_cpus_on_rails.png) |
 
 | Lying on its long side | Divider levered, 10 N |
 |---|---|
-| ![LC4b](docs/images/stress_printed_sf15/LC4b_base_on_long_side.png) | ![LC7](docs/images/stress_printed_sf15/LC7_base_divider_lever_10N.png) |
+| ![LC4b](docs/images/stress_printed_sf3to5/LC4b_base_on_long_side.png) | ![LC7](docs/images/stress_printed_sf3to5/LC7_base_divider_lever_10N.png) |
 
 | One rail segment, 10 N | |
 |---|---|
-| ![LC8](docs/images/stress_printed_sf15/LC8_base_rail_segment_10N.png) | |
+| ![LC8](docs/images/stress_printed_sf3to5/LC8_base_rail_segment_10N.png) | |
 
-- Chart data: [`docs/data/safety_factor_15_comparison.json`](docs/data/safety_factor_15_comparison.json), drawn by `src/load_tests_chart.py`.
+- Chart data: [`docs/data/safety_factor_3_to_5_comparison.json`](docs/data/safety_factor_3_to_5_comparison.json), drawn by `src/load_tests_chart.py`.
 
 ## Solver benchmark
 
@@ -95,8 +96,8 @@
 
 | Printer and slicer | Part | Time | Filament | Layers |
 |---|---|---|---|---|
-| Bambu Lab X2D, Bambu Studio 2.9.1 | Base | 4 h 38 m | 140 g | 392 |
-| Bambu Lab X2D, Bambu Studio 2.9.1 | Lid | 1 h 51 m | 67 g | 300 |
+| Bambu Lab X2D, Bambu Studio 2.9.2 | Base | 4 h 2 m | 111 g | 387 |
+| Bambu Lab X2D, Bambu Studio 2.9.2 | Lid | 1 h 48 m | 64 g | 295 |
 
 - Material: PETG (Generic PETG preset), 0.4 mm nozzle.
 - Layer height: 0.20 mm.
@@ -141,7 +142,8 @@ PY=venv/bin/python src/run_all_cases.sh work         # 12 load cases
 ## Documents
 
 - [Design](docs/design.md)
-- [Thinner again, safety factor about 15×: four variants and the load test of the current base](docs/safety-factor-15.md) (2026-11-29)
+- [Lighter again, safety factor 3–5× asked: seven variants and the load test of the current base](docs/safety-factor-3-to-5.md) (2026-12-01)
+- [Thinner again, safety factor about 15×: four variants and the load test of the base of 2026-11-29](docs/safety-factor-15.md) (2026-11-29)
 - [Thinner walls: comparison and load test of the base of 2026-11-28](docs/html/lga3647_cpu_box_thinner_walls_report.html) (static HTML)
 - [Load test of the printed base with 3.0 mm walls](docs/as-printed-simulation.md)
 - [Load-test plan](docs/html/lga3647_cpu_box_upright_load_test_plan.html) (static HTML)

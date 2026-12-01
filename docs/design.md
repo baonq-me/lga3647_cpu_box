@@ -25,11 +25,11 @@ Both versions hold 12 CPUs with the same slot cross-section and lid fit.
 |---|---|---|
 | Files | `models/lga3647_cpu_box_base.stl`, `models/lga3647_cpu_box_lid.stl`, `models/lga3647_cpu_box.3mf` | `models/earlier_layout/` |
 | CPU stands on | a short edge | a long edge |
-| Pitch | 9.8 mm | 10.0 mm |
-| Closed size | 64.0 × 125.2 × 82.1 mm (narrower, taller) | 88.3 × 129.8 × 63.6 mm |
+| Pitch | 9.4 mm | 10.0 mm |
+| Closed size | 64.0 × 120.5 × 81.1 mm (narrower, taller) | 88.3 × 129.8 × 63.6 mm |
 | Floor and walls | see the wall history below | 3.0 mm, with the reinforcement described below |
 | Side walls | 60 mm high: the top 16 mm of each CPU's side edges stay free to grip | |
-| Simulation | base load-tested as printed ([safety-factor-15.md](safety-factor-15.md); earlier versions: [as-printed-simulation.md](as-printed-simulation.md), [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html)) | solid plastic only ([simulation.md](simulation.md)) |
+| Simulation | base load-tested as printed ([safety-factor-3-to-5.md](safety-factor-3-to-5.md); earlier versions: [safety-factor-15.md](safety-factor-15.md), [as-printed-simulation.md](as-printed-simulation.md), [thinner-walls report](html/lga3647_cpu_box_thinner_walls_report.html)) | solid plastic only ([simulation.md](simulation.md)) |
 | X2D project | | base with Bambu Studio's stock settings (2 walls, 15% grid infill) |
 | Generator | what `src/make_lga3647_box.py` builds | files of commit `7bfef2d`; `git checkout 7bfef2d -- src/make_lga3647_box.py` restores the generator that builds them |
 
@@ -38,23 +38,25 @@ Both versions hold 12 CPUs with the same slot cross-section and lid fit.
 ```mermaid
 flowchart LR
     A["Upright<br/>all walls 3.0 mm"] -->|2026-11-28| B["Floor 2.0<br/>side walls 1.8<br/>end walls 3.0<br/>dividers 1.6<br/>lid walls 2.4"]
-    B -->|2026-11-29| C["Current<br/>floor 2.0<br/>side walls 1.2<br/>end walls 2.4<br/>dividers 1.4<br/>lid walls 1.8"]
+    B -->|2026-11-29| C["Floor 2.0<br/>side walls 1.2<br/>end walls 2.4<br/>dividers 1.4<br/>lid walls 1.8"]
+    C -->|2026-12-01| D["Current<br/>floor 1.0<br/>side walls 1.2<br/>end walls 2.25<br/>dividers 1.0<br/>lid walls 1.8"]
 ```
 
-| Part (mm) | All 3.0 mm (until 2026-11-28) | 2026-11-28 | Since 2026-11-29 |
-|---|---|---|---|
-| Floor | 3.0 | 2.0 | 2.0 |
-| Side walls | 3.0 | 1.8 | 1.2 |
-| End walls | 3.0 | 3.0 | 2.4 |
-| Dividers | not listed | 1.6 (pitch 10.0) | 1.4 (pitch 9.8) |
-| Lid walls | not listed | 2.4 | 1.8 |
-| Source | | | [safety-factor-15.md](safety-factor-15.md) |
+| Part (mm) | All 3.0 mm (until 2026-11-28) | 2026-11-28 | 2026-11-29 | Since 2026-12-01 |
+|---|---|---|---|---|
+| Floor | 3.0 | 2.0 | 2.0 | 1.0 |
+| Side walls | 3.0 | 1.8 | 1.2 | 1.2 |
+| End walls | 3.0 | 3.0 | 2.4 | 2.25 |
+| Dividers | not listed | 1.6 (pitch 10.0) | 1.4 (pitch 9.8) | 1.0 (pitch 9.4) |
+| Lid walls | not listed | 2.4 | 1.8 | 1.8 |
+| Source | | | [safety-factor-15.md](safety-factor-15.md) | [safety-factor-3-to-5.md](safety-factor-3-to-5.md) |
 
 Why the end walls are thicker than the side walls:
 
 | End wall | Behind the 1.4 mm relief recess of the last slot | Result |
 |---|---|---|
 | 2.4 mm | 1.0 mm (two printed lines) | printed |
+| 2.25 mm | 0.85 mm (two printed lines, the generator's minimum) | printed (G-code check of 2026-12-01) |
 | 1.8 mm | 0.4 mm | the slicer printed a hole there |
 
 ## CPU
@@ -84,15 +86,15 @@ Simplified solid model: [`models/lga3647_cpu_model.stl`](../models/lga3647_cpu_m
 | Parameter | Value |
 |---|---|
 | Slots | 12 |
-| Pitch | 9.8 mm = 6.4 gap + 2.0 rail + 1.4 divider (1.6 mm dividers, 10.0 mm pitch until 2026-11-29) |
+| Pitch | 9.4 mm = 6.4 gap + 2.0 rail + 1.0 divider (1.4 mm dividers, 9.8 mm pitch until 2026-12-01; 1.6 mm, 10.0 mm until 2026-11-29) |
 | Slot length | 57.37 mm (0.8 mm longer than the CPU's short edge) |
 | Clearance on CPU thickness | 0.61 mm at maximum thickness |
-| Floor, walls | floor 2.0 mm, side walls 1.2 mm, end walls 2.4 mm (1.8 / 3.0 mm until 2026-11-29, all 3.0 mm until 2026-11-28) |
+| Floor, walls | floor 1.0 mm, side walls 1.2 mm, end walls 2.25 mm (2.0 / 1.2 / 2.4 mm until 2026-12-01, 2.0 / 1.8 / 3.0 mm until 2026-11-29, all 3.0 mm until 2026-11-28) |
 | Side walls | 60.0 mm above the floor, so the top 16 mm of each CPU's side edges stay exposed for gripping |
 | Dividers and end walls | 76.3 mm above the floor (0.23 mm above the tallest CPU); above the side walls the dividers are 42 mm wide |
 | Plinth (lid seat) | 22.0 mm high |
 | Lid | walls 1.8 mm (2.4 mm until 2026-11-29), top 3.6 mm, 0.3 mm clearance to the base, 0.2 mm gap to the divider tops |
-| Closed size | 64.0 × 125.2 × 82.1 mm, 0.66 L |
+| Closed size | 64.0 × 120.5 × 81.1 mm, 0.63 L |
 
 ## How a CPU is held
 

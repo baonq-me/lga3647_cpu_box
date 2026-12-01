@@ -22,14 +22,14 @@ CAP_HALF_X, CAP_Z = 10.25, (23.0, 53.0)       # LSC zone = socket centre cavity 
 
 # ---- box parameters --------------------------------------------------------
 N = 12
-FLOOR = 2.0                   # 10 layers of 0.2 mm (thinner-wall comparison, docs/data/thinner_walls_comparison.json)
+FLOOR = 1.0                   # 5 layers of 0.2 mm (2.0 until 2026-12-01; 1.2-1.6 leave zero-volume slivers where the side-wall tops meet the dividers, the STL is not watertight)
 SLOT_L = CPU_X + 0.8          # 57.37 slot length (x)
 GAP = 6.4                     # IHS-side face -> land-side rails
 RAIL = 2.0                    # rail stand-off, keeps lands/caps off the wall
-PLATE = 1.4                   # divider thickness (1.6 until 2026-11-29)
-PITCH = GAP + RAIL + PLATE    # 9.8
-WALL = 1.2                    # x-side walls (1.8 until 2026-11-29); PLATE, WALL, END_WALL and LID_WALL are those of variant "B2 with 1.4 mm dividers", whose base was load-tested as printed on 2026-11-29
-END_WALL = 2.4                # y-end walls (3.0 until 2026-11-29): the last slot's relief recess goes END_RECESS deep into one of them
+PLATE = 1.0                   # divider thickness (1.4 until 2026-12-01, 1.6 until 2026-11-29)
+PITCH = GAP + RAIL + PLATE    # 9.4
+WALL = 1.2                    # x-side walls (1.8 until 2026-11-29; 0.85-1.0 fail the CPU-vs-lid check in the end slots); FLOOR, PLATE, WALL and END_WALL are those of variant d10, whose base was load-tested as printed on 2026-12-01
+END_WALL = 2.25               # y-end walls (2.4 until 2026-12-01, 3.0 until 2026-11-29): the last slot's relief recess goes END_RECESS deep into one of them
 END_RECESS = 1.4              # caps relief of slot N in the end wall (same outline as the divider windows)
 MIN_PRINTED = 0.85            # thinnest wall the slicer still prints: two 0.42 mm lines
 H_SIDE = 60.0                 # x-side walls (lower: the upper CPU edges stay grippable)
@@ -55,7 +55,7 @@ LEAD_IN = 1.2                 # lid rim lead-in chamfer (must clear SHOULDER_FIL
 ROOT_FILLET = 1.2             # fillet joining each divider to the side walls, land side only
 
 IN_X = SLOT_L
-IN_Y = N * (GAP + RAIL) + (N - 1) * PLATE          # 116.2
+IN_Y = N * (GAP + RAIL) + (N - 1) * PLATE          # 111.8
 Y0 = -IN_Y / 2
 UP_X, UP_Y = IN_X + 2 * WALL, IN_Y + 2 * END_WALL    # upper body outer
 OUT_X, OUT_Y = UP_X + 2 * (LID_CLR + LID_WALL), UP_Y + 2 * (LID_CLR + LID_WALL)

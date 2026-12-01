@@ -26,7 +26,7 @@ flowchart TD
 | | |
 |---|---|
 | Method and reasoning | [../../load-testing-method.md](../../load-testing-method.md) (read once; this file is the procedure) |
-| Current results | [../../safety-factor-15.md](../../safety-factor-15.md), chart `docs/images/load_tests.png` |
+| Current results | [../../safety-factor-3-to-5.md](../../safety-factor-3-to-5.md), chart `docs/images/load_tests.png` |
 | Timing of one run | [../../gpu-assembly.md](../../gpu-assembly.md#one-load-case-end-to-end-rtx-4090): 6 min 45 s for the longest case on one RTX 4090 |
 
 ## 1. Rules before any run

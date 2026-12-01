@@ -74,7 +74,7 @@ a2.add_patch(Rectangle((y0, 0.6), t, H - 1.2, fc="none", ec=GREEN, lw=1.4, ls="-
 a2.add_patch(Rectangle((g, 7), lsc, H - 14, fc=ORANGE, alpha=0.3, ec=ORANGE))
 a2.text(y0 + t / 2, H / 2, f"CPU\n{t:.3f}\nmax", ha="center", va="center", fontsize=7.5, color=GREEN)
 a2.text(-p / 2, H + 0.6, f"divider\n{p}", ha="center", va="bottom", fontsize=8)
-a2.text(g + r + p / 2, H + 0.6, f"divider\n{p}", ha="center", va="bottom", fontsize=8)
+a2.text(g + r + p / 2 + 0.45, H + 0.6, f"divider\n{p}", ha="center", va="bottom", fontsize=8)
 a2.text(g + r / 2 - 0.3, H + 0.6, f"rail\n{r}", ha="center", va="bottom", fontsize=8, color=BLUE)
 dim(a2, (0, -1.5), (g, -1.5), f"gap {g}")
 dim(a2, (0, -4.6), (y0, -4.6), "", fs=8)

@@ -1,6 +1,6 @@
 # Thinner again: safety factor about 15×
 
-![Load tests of the current box and of every variant](images/load_tests.png)
+![Load tests of B2d14 and of every variant](images/load_tests_sf15.png)
 
 | | |
 |---|---|
@@ -19,7 +19,7 @@
 | B1 | 1.2 / 2.4 mm | 1.6 mm | 1.8 mm | 128.3 / 64.9 cm³ | 64.0 × 127.4 × 82.1 mm | 149.3 + 67.8 = 217.2 g | 48.3× | 14.2 N | 11.7 N | yes |
 | B2 | 1.2 / 2.4 mm | 1.2 mm | 1.8 mm | 112.8 / 63.0 cm³ | 64.0 × 123.0 × 82.1 mm | 130.1 + 66.0 = 196.1 g | 43.7× | 6.8 N | 4.8 N | no |
 | B3 | 1.2 / 2.4 mm | 1.2 mm | 1.2 mm | 107.9 / 49.6 cm³ | 62.8 × 121.8 × 82.1 mm | 125.8 + 49.9 = 175.7 g | 22.7× | 6.6 N | 4.7 N | no |
-| **B2d14 (the box now)** | 1.2 / 2.4 mm | 1.4 mm | 1.8 mm | 120.6 / 64.0 cm³ | 64.0 × 125.2 × 82.1 mm | 139.5 + 66.9 = 206.4 g | 21.2× | 9.2 N | 7.5 N | yes |
+| **B2d14 (the box 2026-11-29 to 2026-12-01)** | 1.2 / 2.4 mm | 1.4 mm | 1.8 mm | 120.6 / 64.0 cm³ | 64.0 × 125.2 × 82.1 mm | 139.5 + 66.9 = 206.4 g | 21.2× | 9.2 N | 7.5 N | yes |
 | B3d14 (tested afterwards, not adopted) | 1.2 / 2.4 mm | 1.4 mm | 1.2 mm | 115.6 / 50.5 cm³ | 62.8 × 124.0 × 82.1 mm | 134.9 + 50.7 = 185.7 g | 42.1× | 7.7 N | 7.2 N | yes |
 
 Floor 2.0 mm and lid top 3.6 mm in all.
@@ -41,14 +41,14 @@ Floor 2.0 mm and lid top 3.6 mm in all.
 
 | Extra variant | How it came about | Status |
 |---|---|---|
-| B2d14 | not one of the three planned variants: the plan named it as the fallback if B2 failed only on levering, which is what happened | the box now |
+| B2d14 | not one of the three planned variants: the plan named it as the fallback if B2 failed only on levering, which is what happened | the box from 2026-11-29 to 2026-12-01 ([safety-factor-3-to-5.md](safety-factor-3-to-5.md)) |
 | B3d14 (B3 with 1.4 mm dividers, lid lead-in 1.0 mm) | tested afterwards on request: it passes and is lighter | waits for a test print of the lid: its 1.2 mm lid walls leave a 0.2 mm rim and no rim at the four corners |
 
 Report: [`html/lga3647_cpu_box_lighter_option_and_queue_fix_report.html`](html/lga3647_cpu_box_lighter_option_and_queue_fix_report.html).
 
 ## Carrying cases, safety factor 1–2 mm from the peak (lower of both meshes)
 
-| Case | Before (until 2026-11-29) | B1 | B2 | B3 | B2d14 (the box now) | B3d14 (tested afterwards, not adopted) |
+| Case | Before (until 2026-11-29) | B1 | B2 | B3 | B2d14 (the box 2026-11-29 to 2026-12-01) | B3d14 (tested afterwards, not adopted) |
 |---|---|---|---|---|---|---|
 | LC1 on a table | 41,000× | not run | not run | not run | 43,333× | 164,000× |
 | LC2 bridged at both ends | 915× | not run | not run | not run | 492× | 563× |
@@ -66,7 +66,7 @@ Report: [`html/lga3647_cpu_box_lighter_option_and_queue_fix_report.html`](html/l
 - 'agreed' uses the largest value 1-2 mm from the place of the finer mesh's peak, where the two meshes usually agree (src/compare_printed_variants.py).
 - LC7 and LC8 are given as the force at which a limit is reached (10 N x factor; linear).
 
-## Stress pictures of the box now (standard mesh)
+## Stress pictures of B2d14 (standard mesh)
 
 | Standing on its end (LC4) | Divider levered, 10 N (LC7) |
 |---|---|
@@ -102,7 +102,7 @@ All seven cases: [`images/stress_printed_sf15/`](images/stress_printed_sf15/).
 - The lid is not load-tested; its 1.8 mm walls rest on this check and the generator's geometry checks.
 - B3's lid (LID_WALL 1.2 = LEAD_IN 1.2) has a zero-thickness rim edge at the bottom of the lead-in chamfer; it passed the generator's checks only because coincident vertices were not merged. Not relevant to the winner (lid walls 1.8 mm).
 
-## Tip-over of the box now
+## Tip-over of B2d14
 
 | Load | Mass | Over a long edge | Over a short edge |
 |---|---|---|---|

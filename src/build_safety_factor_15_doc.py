@@ -4,7 +4,7 @@ import os, json, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "docs", "data", "safety_factor_15_comparison.json"))); V = D["variants"]
 ORDER = ["before", "B1", "B2", "B3", "B2d14", "B3d14"]
-NAME = {"before": "Before (until 2026-11-29)", "B1": "B1", "B2": "B2", "B3": "B3", "B2d14": "**B2d14 (the box now)**", "B3d14": "B3d14 (tested afterwards, not adopted)"}
+NAME = {"before": "Before (until 2026-11-29)", "B1": "B1", "B2": "B2", "B3": "B3", "B2d14": "**B2d14 (the box 2026-11-29 to 2026-12-01)**", "B3d14": "B3d14 (tested afterwards, not adopted)"}
 CASES = [("LC1_base_on_table", "LC1 on a table"), ("LC2_base_carried_by_ends", "LC2 bridged at both ends"), ("LC3_base_held_one_end", "LC3 held by one end"),
          ("LC4_base_on_end_cpus_on_rails", "LC4 standing on its end"), ("LC4b_base_on_long_side", "LC4b lying on its long side")]
 
@@ -18,7 +18,7 @@ def bullets(t): return [f"- {x.rstrip(';')}" for x in sentences(t)]
 
 W = V[D["winner"]]
 L = ["# Thinner again: safety factor about 15×", "",
-     "![Load tests of the current box and of every variant](images/load_tests.png)", "",
+     "![Load tests of B2d14 and of every variant](images/load_tests_sf15.png)", "",
      "| | |", "|---|---|",
      f"| Comparison of | {D['date']} |",
      f"| Goal | {D['goal']} |",
@@ -38,7 +38,7 @@ L += ["", "Floor 2.0 mm and lid top 3.6 mm in all.", "", "**Verdict**", ""] + [f
 L += ["", "| Pass rule | Condition |", "|---|---|", f"| Carrying | {pr['carrying']} |", f"| Levering | {pr['levering']} |", f"| Print | {pr['print']} |",
       f"| Winner | {pr['winner']} |", f"| Lid | {pr['lid']} |", "",
       "| Extra variant | How it came about | Status |", "|---|---|---|",
-      "| B2d14 | not one of the three planned variants: the plan named it as the fallback if B2 failed only on levering, which is what happened | the box now |",
+      "| B2d14 | not one of the three planned variants: the plan named it as the fallback if B2 failed only on levering, which is what happened | the box from 2026-11-29 to 2026-12-01 ([safety-factor-3-to-5.md](safety-factor-3-to-5.md)) |",
       "| B3d14 (B3 with 1.4 mm dividers, lid lead-in 1.0 mm) | tested afterwards on request: it passes and is lighter | waits for a test print of the lid: its 1.2 mm lid walls leave a 0.2 mm rim and no rim at the four corners |", "",
       "Report: [`html/lga3647_cpu_box_lighter_option_and_queue_fix_report.html`](html/lga3647_cpu_box_lighter_option_and_queue_fix_report.html).", "",
       "## Carrying cases, safety factor 1–2 mm from the peak (lower of both meshes)", "",
@@ -53,7 +53,7 @@ for c, n in CASES:
 L += ["", "- LC1 and LC2 were run for the winner only (as for the earlier box, they are far from any limit).",
       "- The value at the peak itself (a sharp corner where a divider meets the top of the side wall) changes with the mesh and does not decide; it is in the data file for every run.", "",
       "**Safety factor**", ""] + bullets(D["safety_factor"])
-L += ["", "## Stress pictures of the box now (standard mesh)", "",
+L += ["", "## Stress pictures of B2d14 (standard mesh)", "",
       "| Standing on its end (LC4) | Divider levered, 10 N (LC7) |", "|---|---|",
       "| ![LC4](images/stress_printed_sf15/LC4_base_on_end_cpus_on_rails.png) | ![LC7](images/stress_printed_sf15/LC7_base_divider_lever_10N.png) |", "",
       "| One rail segment, 10 N (LC8) | Held by one end (LC3) |", "|---|---|",
@@ -62,7 +62,7 @@ L += ["", "## Stress pictures of the box now (standard mesh)", "",
       "## Print check (G-code against the STL)", "", "| Variant | Missing area, summed over all layers | Largest in one layer |", "|---|---|---|"]
 for k, h in D["gcode_holes"]["result"].items(): L.append(f"| {k} | {h['missing_mm2_summed']} mm² | {h['largest_layer_mm2']} mm² |")
 L += ["", "**Base**", ""] + bullets(D["gcode_holes"]["note"]) + ["", "**Lid**", ""] + bullets(D["lid_gcode_check_winner"]) + [f"- {D['lid_note']}"]
-L += ["", "## Tip-over of the box now", "", "| Load | Mass | Over a long edge | Over a short edge |", "|---|---|---|---|"]
+L += ["", "## Tip-over of B2d14", "", "| Load | Mass | Over a long edge | Over a short edge |", "|---|---|---|---|"]
 for k, t in D["tip_over_deg_winner"].items():
     if isinstance(t, dict) and "mass_g" in t: L.append(f"| {k} | {t['mass_g']:.0f} g | {t['tips_over_a_long_edge_at_deg']}° | {t['tips_over_a_short_edge_at_deg']}° |")
 L += ["", "## How it was run", "",

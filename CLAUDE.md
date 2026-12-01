@@ -19,6 +19,11 @@ the end walls 2.4 mm, the dividers 1.4 mm and the lid walls 1.8 mm, the lightest
 of four variants that passed the rules carrying ≥ 15× and levering ≥ 5 N
 (`docs/data/safety_factor_15_comparison.json`, `docs/safety-factor-15.md` by
 `src/build_safety_factor_15_doc.py`; G-code check `src/gcode_holes.py`).
+On 2026-12-01 the floor became 1.0 mm, the end walls 2.25 mm and the dividers
+1.0 mm (variant d10), the only one of seven that passed levering ≥ 3.2 N and the
+G-code check; the 3–5× carrying target was not reached (23.8×)
+(`docs/data/safety_factor_3_to_5_comparison.json`, `docs/safety-factor-3-to-5.md`
+by `src/build_safety_factor_3_to_5_doc.py`).
 `docs/as-printed-simulation.md` stays the record of the 3.0 mm base. The solid-plastic results in `docs/simulation.md`, `docs/images/stress/`
 and the visual HTML report are for the earlier layout; the upright lid was
 simulated in solid plastic on 2026-11-28 (`docs/data/upright_lid_solid.json`,

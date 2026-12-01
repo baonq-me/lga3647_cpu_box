@@ -1,6 +1,6 @@
 # docs/images/renders
 
-Renders of the current box (upright, 1.2 mm side walls, 2.4 mm end walls) with 12 CPUs, made by `src/render_box.py`.
+Renders of the current box (upright, 1.0 mm floor, 1.2 mm side walls, 2.25 mm end walls, 1.0 mm dividers) with 12 CPUs, made by `src/render_box.py`.
 
 | File | Content |
 |---|---|

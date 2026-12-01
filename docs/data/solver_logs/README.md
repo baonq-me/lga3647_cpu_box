@@ -20,5 +20,6 @@ Solver logs of the solid-plastic runs of the earlier layout (timestamped lines o
 | `label_points/` | raw output of the G-code labelling benchmark, one file per machine ([README](label_points/README.md)) |
 | `step_timing/` | log of the step-timed run of one load case on the RTX 4090 ([README](step_timing/README.md)) |
 | `safety_factor_15/` | logs of the as-printed runs of the 2026-11-29 comparison ([README](safety_factor_15/README.md)) |
+| `safety_factor_3_to_5/` | logs of the as-printed runs of the 2026-12-01 comparison ([README](safety_factor_3_to_5/README.md)) |
 | `thinner_walls/` | logs of the as-printed runs of the thinner-wall comparison ([README](thinner_walls/README.md)) |
 | `upright_lid/` | logs of the solid-plastic runs of the current upright lid ([README](upright_lid/README.md)) |

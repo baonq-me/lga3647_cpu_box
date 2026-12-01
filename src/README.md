@@ -39,7 +39,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `label_points_perf_chart.py` | CPU counters per phase from the raw perf output: `docs/data/label_points_perf_graviton4.json` and its figure |
 | `label_points_chart.py` | bar chart of that benchmark per machine, `docs/images/label_points_benchmark.png` |
 | `step_timing_chart.py` | timeline of one load case step by step on the RTX 4090, `docs/images/step_timing_rtx4090.png` |
-| `load_tests_chart.py` | chart of the as-printed load tests of the current base and the designs of 2026-11-29, `docs/images/load_tests.png` |
+| `load_tests_chart.py` | chart of the as-printed load tests of the current base and the designs of 2026-12-01, `docs/images/load_tests.png` |
 | `as_printed_mesh_chart.py` | standard against finer mesh for the 3.0 mm as-printed base (safety factor per case, LC7/LC8 stress near the corner), `docs/images/as_printed_mesh_comparison.png`; run before `build_as_printed_doc.py` |
 | `solid_before_after_chart.py` | solid-plastic safety factor before and after the reinforcement (earlier layout LC1–LC6, upright lid LC5/LC6), `docs/images/solid_safety_factor_before_after.png` |
 | `copy_back_chart.py` | time to copy the assembled matrix back to host memory per GPU, `docs/images/copy_back_time.png` |
@@ -49,6 +49,7 @@ Scripts, flat; they import their siblings. Run them through the venv from the re
 | `render_box.py` | renders in `docs/images/renders/` and the GLB in `models/` |
 | `build_as_printed_doc.py` | writes `docs/as-printed-simulation.md` from `docs/data` |
 | `build_safety_factor_15_doc.py` | writes `docs/safety-factor-15.md` from `docs/data/safety_factor_15_comparison.json` |
+| `build_safety_factor_3_to_5_doc.py` | writes `docs/safety-factor-3-to-5.md` from `docs/data/safety_factor_3_to_5_comparison.json` |
 | `build_thinner_walls_report.py` | writes `docs/html/lga3647_cpu_box_thinner_walls_report.html` from `docs/data/thinner_walls_comparison.json` |
 | `build_visual_report.py` | writes the static HTML report of the solid-plastic study, `docs/html/` |
 | `build_interactive_3d.py` | writes the interactive 3D page `docs/html/lga3647_cpu_box_interactive_3d.html` |
