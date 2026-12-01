@@ -29,7 +29,8 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px;overflow-wrap:anywhere}
 .q{border-left:4px solid var(--acc2)}
 </style></head><body><main>
 <h1>Lighter again: safety factor 3–5×</h1>
-<p class="sub">Plan, 2026-12-01. Goal from the owner: the lowest carrying safety factor only needs to be <b>about 3×, at most 5×</b>, to save filament and printing time. An Opus 5.5 agent edits the model; every variant is checked, sliced and load-tested as printed like the last two times. Nothing runs until the owner writes <b>"execute the plan"</b>.</p>
+<div class="card rec"><b>Owner's choice, 2026-12-01: option B.</b> Floor 1.2, side walls 0.85, end walls 2.25 mm, dividers between 1.0 and 1.2 mm found by the runs, lid unchanged; levering rule ≥ 3.3 N (3× one CPU). Round 1: dividers 1.0 / 1.1 / 1.2 mm. Not yet run.</div>
+<p class="sub">Plan, 2026-12-01 (updated: option B chosen). Goal from the owner: the lowest carrying safety factor only needs to be <b>about 3×, at most 5×</b>, to save filament and printing time. An Opus 5.5 agent edits the model; every variant is checked, sliced and load-tested as printed like the last two times. Nothing runs until the owner writes <b>"execute the plan"</b>.</p>
 
 <h2>1. Where the box stands now</h2>
 <div class="tiles">
@@ -98,7 +99,7 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px;overflow-wrap:anywhere}
 <h2>4. Pass rules (to confirm)</h2>
 <div class="card scroll"><table><tr><th>Rule</th><th>Today (2026-11-29)</th><th>This plan</th></tr>
 <tr><td>Carrying: lowest of LC3, LC4, LC4b, 1–2 mm from the peak, both meshes</td><td>≥ 15×</td><td><b>3–5×</b>; if no printable variant gets below 5×, the lightest one that passes wins</td></tr>
-<tr><td>Levering: LC7 and LC8 limit force, both meshes</td><td>≥ 5 N</td><td>A: ≥ 5 N · <b>B, C: ≥ 3.3 N</b> (3× one CPU)</td></tr>
+<tr><td>Levering: LC7 and LC8 limit force, both meshes</td><td>≥ 5 N</td><td><b>≥ 3.3 N</b> (3× one CPU, option B)</td></tr>
 <tr><td>Print</td><td colspan="2">every wall ≥ 0.85 mm; no hole in the G-code that the STL does not have (<code>src/gcode_holes.py</code>); no slicer errors, no supports</td></tr>
 <tr><td>Geometry</td><td colspan="2">all 15 generator checks pass, unchanged</td></tr>
 <tr><td>Lid</td><td colspan="2">not load-tested (owner's rule); lid changes rest on the generator's checks and, for C, a test print</td></tr></table>
@@ -139,6 +140,6 @@ ul{margin:6px 0;padding-left:20px} code{font-size:13px;overflow-wrap:anywhere}
 <h2>8. Recommendation</h2>
 <div class="card rec"><b>Option B</b>: floor 1.2, side walls 0.85, end walls 2.25 mm, dividers found between 1.0 and 1.2 mm, lid unchanged; levering rule ≥ 3.3 N (3× one CPU). About <b>176 g instead of 206 g</b> and <b>30 min less</b> printing, without printing an untested lid. Option C's lid can follow as a separate step after one lid is test-printed.</div>
 <div class="card q"><b>Decisions for the owner</b>
-<ol><li>Option A, B or C.</li><li>Levering rule: keep ≥ 5 N, or ≥ 3.3 N (3× one CPU)?</li><li>If no printable variant gets below 5×: accept the lightest passing one?</li></ol>
+<ol><li><s>Option A, B or C.</s> <b>B</b> (chosen 2026-12-01).</li><li><s>Levering rule.</s> ≥ 3.3 N (3× one CPU), part of option B.</li><li>If no printable variant gets below 5×: accept the lightest passing one? <i>Open: unless told otherwise, the plan does so.</i></li></ol>
 <p class="sub" style="margin-bottom:0">Then write <b>"execute the plan"</b>.</p></div>
 </main></body></html>
