@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety Factor 3–5 Plan</title><style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#c9c6bd;--card:#fff;--line:#e4e1d8;--acc:#257de0;--acc2:#f47230;--ok:#3f8f5a;--bad:#c0503a;--soft:#6b6f76;--gpu:#257de0;--cpu:#d49a3a;--mac:#7a5bc7;--pro:#1f9e8f;--doc:#9aa0a8;--band:#3f8f5a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--mac:#9a80e0;--pro:#3cbcaa;--doc:#6c7178;--band:#5fb37a}}
+:root[data-theme="dark"]{--bg:#16181b;--fg:#e8e6e1;--muted:#4a4d52;--card:#1f2226;--line:#33363b;--acc:#5b9be8;--acc2:#f48a52;--ok:#5fb37a;--bad:#e07a62;--soft:#a3a7ad;--gpu:#5b9be8;--cpu:#d9a54d;--mac:#9a80e0;--pro:#3cbcaa;--doc:#6c7178;--band:#5fb37a}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;margin:0;padding:24px 16px}
+main{max-width:1040px;margin:auto} h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:30px 0 8px} .sub{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle} th{color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto} .num{text-align:right;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px} .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px} .tile b{display:block;font-size:22px} .tile small{color:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .step{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:13.5px;max-width:210px} .step b{display:block} .arrow{color:var(--soft);font-size:18px}
+.rec{border-left:4px solid var(--acc)} .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:1px 8px;margin-left:6px;background:color-mix(in srgb,var(--acc) 18%,transparent)}
+ul{margin:6px 0;padding-left:20px} code{font-size:13px;overflow-wrap:anywhere}
+.pro li::marker{content:"+  ";color:var(--ok)} .con li::marker{content:"–  ";color:var(--bad)}
+.legend{font-size:13px;color:var(--soft);margin:2px 0 8px} .legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-1px}
+.brow{display:flex;align-items:center;margin:6px 0;font-size:13.5px} .blab{width:190px;flex:none} .blab small{display:block;color:var(--soft);font-size:11.5px}
+.btrack{position:relative;flex:1;height:22px;min-width:200px} .btrack span{position:absolute;left:0;top:2px;height:18px;border-radius:0 4px 4px 0} .btrack b{position:absolute;top:2px;font-size:12.5px;white-space:nowrap}
+.f{background:var(--acc)} .t{background:var(--acc2)} .now{background:var(--muted)}
+.scale{position:relative;height:56px;margin:30px 8px 8px;min-width:300px} .scale .axis{position:absolute;left:0;right:0;top:26px;height:2px;background:var(--line)}
+.scale .bandz{position:absolute;top:14px;height:26px;background:color-mix(in srgb,var(--band) 28%,transparent);border:1px solid var(--band);border-radius:4px}
+.scale .pt{position:absolute;top:16px;width:4px;height:22px;margin-left:-2px;border-radius:2px} .scale .lab{position:absolute;font-size:12px;white-space:nowrap;transform:translateX(-50%)} .scale .tk{position:absolute;top:44px;font-size:11px;color:var(--soft);transform:translateX(-50%)}
+.gantt{min-width:700px} .grow{display:flex;align-items:center;margin:6px 0} .glab{width:150px;flex:none;font-size:13px;font-weight:600} .glab small{display:block;font-weight:400;color:var(--soft)}
+.gtrack{position:relative;flex:1;height:28px;background:color-mix(in srgb,var(--muted) 25%,transparent);border-radius:5px}
+.seg{position:absolute;top:3px;height:22px;border-radius:4px;color:#fff;font-size:11px;line-height:22px;padding:0 4px;overflow:hidden;white-space:nowrap;box-sizing:border-box;border-right:1px solid var(--card)}
+.seg.mac{background:var(--mac)} .seg.gpu{background:var(--gpu)} .seg.pro{background:var(--pro)} .seg.doc{background:var(--doc)}
+.ticks{position:relative;height:18px;margin-left:150px;font-size:11px;color:var(--soft)} .ticks span{position:absolute;transform:translateX(-50%)}
+.q{border-left:4px solid var(--acc2)}
+</style></head><body><main>
+<h1>Lighter again: safety factor 3–5×</h1>
+<p class="sub">Plan, 2026-12-01. Goal from the owner: the lowest carrying safety factor only needs to be <b>about 3×, at most 5×</b>, to save filament and printing time. An Opus 5.5 agent edits the model; every variant is checked, sliced and load-tested as printed like the last two times. Nothing runs until the owner writes <b>"execute the plan"</b>.</p>
+
+<h2>1. Where the box stands now</h2>
+<div class="tiles">
+<div class="tile"><small>Lowest carrying safety factor (1–2 mm from the peak, both meshes)</small><b>21.2×</b><small>LC4, standing on its end; target 3–5×</small></div>
+<div class="tile"><small>Levering limit, divider (LC7) / rail (LC8)</small><b>9.2 / 7.5 N</b><small>rule today ≥ 5 N; one CPU weighs 1.1 N</small></div>
+<div class="tile"><small>Filament, base + lid</small><b>206.4 g</b><small>139.5 + 66.9 g</small></div>
+<div class="tile"><small>Print time, base + lid</small><b>6 h 19 min</b><small>4 h 33 + 1 h 46 (Bambu Studio)</small></div>
+</div>
+<div class="card scroll"><div class="legend"><span style="background:color-mix(in srgb,var(--band) 28%,transparent);border:1px solid var(--band)"></span>target band 3–5× <span style="background:var(--fg)"></span>today's box <span style="background:var(--bad)"></span>today's rule (15×)</div>
+<div class="scale">
+<div class="axis"></div>
+<div class="bandz" style="left:23.9%;width:11.0%"></div>
+<div class="pt" style="left:58.8%;background:var(--bad)"></div><div class="lab" style="left:58.8%;top:-4px;color:var(--bad)">rule today 15×</div>
+<div class="pt" style="left:66.3%;background:var(--fg)"></div><div class="lab" style="left:66.3%;top:-20px">today 21.2×</div>
+<div class="lab" style="left:29.5%;top:-4px;color:var(--band);font-weight:600">target 3–5×</div>
+<span class="tk" style="left:0%">1×</span><span class="tk" style="left:23.9%">3×</span><span class="tk" style="left:35%">5×</span><span class="tk" style="left:50%">10×</span><span class="tk" style="left:73.9%">30×</span><span class="tk" style="left:100%">100×</span>
+</div>
+<p class="sub" style="margin:0">Lowest carrying safety factor, logarithmic scale. Carrying cases: LC3 held by one end, LC4 standing on its end, LC4b lying on its long side (as printed, 1–2 mm from the peak, lower of both meshes).</p></div>
+<div class="card"><b>What the last comparisons showed</b>
+<ul><li>The carrying safety factor does not follow wall thickness simply: dividers 1.2 mm gave 43.7×, 1.4 mm gave 21.2× (the LC4 peak sits at the divider / side-wall corner and moves with the mesh). The values around 3–5× will have to be found by running variants, not by scaling.</li>
+<li><b>Levering is the binding rule, not carrying.</b> Rail levering (LC8) fell from 11.7 N (dividers 1.6) to 7.5 N (1.4) and 4.8 N (1.2), about ×0.64 per 0.2 mm. Dividers of 1.1 mm would give about 3.8 N and 1.0 mm about 3.1 N (extrapolated, not measured).</li>
+<li>Thinnest printable wall: 0.85 mm (two 0.42 mm lines). The end wall carries the last slot's 1.4 mm relief recess, so it stays at least 2.25 mm unless the recess is redesigned.</li></ul></div>
+
+<h2>2. Changes, measured on the generator (STL volume)</h2>
+<div class="card scroll"><table><tr><th>Change from today's box</th><th class="num">Base cm³</th><th class="num">Lid cm³</th><th class="num">Saved cm³</th></tr>
+<tr><td>none (today)</td><td class="num">120.6</td><td class="num">64.0</td><td class="num">–</td></tr>
+<tr><td>floor 2.0 → 1.2 mm (6 layers)</td><td class="num">114.8</td><td class="num">63.4</td><td class="num">6.4</td></tr>
+<tr><td>side walls 1.2 → 0.85 mm</td><td class="num">115.2</td><td class="num">63.5</td><td class="num">5.8</td></tr>
+<tr><td>end walls 2.4 → 1.2 mm (needs a new recess; not proposed)</td><td class="num">109.3</td><td class="num">62.9</td><td class="num">12.3</td></tr>
+<tr><td>dividers 1.4 → 1.0 mm (box 4.4 mm shorter)</td><td class="num">105.1</td><td class="num">62.1</td><td class="num">17.4</td></tr>
+<tr><td>dividers 1.4 → 0.85 mm</td><td class="num">99.3</td><td class="num">61.3</td><td class="num">24.0</td></tr>
+<tr><td>lid walls 1.8 → 1.2 mm (also narrows the plinth)</td><td class="num">115.6</td><td class="num">50.4</td><td class="num">18.5</td></tr>
+<tr><td>lid top 3.6 → 2.0 mm</td><td class="num">120.6</td><td class="num">51.2</td><td class="num">12.8</td></tr></table>
+<p class="sub" style="margin-bottom:0">Measured 2026-12-01 with <code>src/make_lga3647_box.py</code> (volume of the STL solids). Not changed: side-wall height (CPU grip), plinth height (lid fit), CPU gap and rails.</p></div>
+
+<h2>3. Options</h2>
+<div class="card scroll"><div class="legend"><span class="now"></span>today <span class="f"></span>filament, base + lid <span class="t"></span>print time, base + lid</div>
+<div class="brow"><div class="blab">Today<small>206.4 g · 6 h 19</small></div><div class="btrack"><span class="now" style="width:88%"></span><b style="left:89%">206 g</b></div></div>
+<div class="brow"><div class="blab">A: base walls + floor<small>dividers stay 1.4 mm</small></div><div class="btrack"><span class="f" style="width:81.4%"></span><b style="left:82.4%">191 g (−8%)</b></div></div>
+<div class="brow"><div class="blab">B: A + dividers 1.1 mm<small>lever rule ≥ 3.3 N</small></div><div class="btrack"><span class="f" style="width:75.2%"></span><b style="left:76.2%">176 g (−15%)</b></div></div>
+<div class="brow"><div class="blab">C: B + thinner lid<small>lid walls 1.2, top 2.0 mm</small></div><div class="btrack"><span class="f" style="width:61.8%"></span><b style="left:62.8%">145 g (−30%)</b></div></div>
+<div style="height:10px"></div>
+<div class="brow"><div class="blab">Today</div><div class="btrack"><span class="now" style="width:88%"></span><b style="left:89%">6 h 19</b></div></div>
+<div class="brow"><div class="blab">A</div><div class="btrack"><span class="t" style="width:84.5%"></span><b style="left:85.5%">6 h 04 (−15 min)</b></div></div>
+<div class="brow"><div class="blab">B</div><div class="btrack"><span class="t" style="width:81.0%"></span><b style="left:82%">5 h 49 (−30 min)</b></div></div>
+<div class="brow"><div class="blab">C</div><div class="btrack"><span class="t" style="width:76.5%"></span><b style="left:77.5%">5 h 29 (−50 min)</b></div></div>
+<p class="sub" style="margin-bottom:0">Estimates: STL volume × today's grams per cm³ (base 1.16, lid 1.05); print time from the slope of the six designs sliced on 2026-11-29 (about 1 min per gram on the base, 0.6 min on the lid). Bambu Studio gives the real numbers in step 3.</p></div>
+
+<div class="grid2">
+<div class="card"><b>A — base walls and floor only</b> <span class="tag">lever rule unchanged</span>
+<p class="sub" style="margin:4px 0">Floor 1.2, side walls 0.85, end walls 2.25 mm; dividers 1.4, lid unchanged.</p>
+<ul class="pro"><li>Levering stays ≥ 5 N (dividers untouched).</li><li>Least risk; lid untouched.</li></ul>
+<ul class="con"><li>Small saving: 15 g, 15 min.</li><li>Carrying factor probably stays far above 5× (the walls hold little stress).</li></ul></div>
+<div class="card rec"><b>B — A + dividers ~1.1 mm</b> <span class="tag">recommended</span>
+<p class="sub" style="margin:4px 0">Divider thickness found by the runs (1.0–1.2 mm); lid unchanged.</p>
+<ul class="pro"><li>Twice A's saving: 30 g, 30 min; box 3.3 mm shorter.</li><li>Lid untouched, so nothing untested is printed.</li></ul>
+<ul class="con"><li>Needs the levering rule set to 3× one CPU (≥ 3.3 N) instead of ≥ 5 N: a levered CPU bends a divider more.</li><li>1.1 mm dividers are under three 0.42 mm lines: print check needed.</li></ul></div>
+<div class="card"><b>C — B + thinner lid</b> <span class="tag">largest saving</span>
+<p class="sub" style="margin:4px 0">Lid walls 1.2, lead-in 1.0, top 2.0 mm on top of B.</p>
+<ul class="pro"><li>Most saved: 61 g, 50 min.</li><li>Lid walls of 1.2 mm were already built and checked once (B3d14).</li></ul>
+<ul class="con"><li>The lid is never load-tested (owner's rule); the 3.6 mm top was chosen because the solid-plastic run showed it as the lid's weakest member.</li><li>Not adopted without a test print of the lid.</li></ul></div>
+<div class="card"><b>Not proposed</b>
+<ul><li><b>Print settings</b> (0.28 mm layers, fewer solid layers): saves time, but changes the as-printed material, so every earlier result becomes stale.</li><li><b>Lower side walls or plinth</b>: change how a CPU is gripped and how the lid sits.</li><li><b>End walls below 2.25 mm</b>: the last slot's relief recess would break through.</li></ul></div>
+</div>
+
+<h2>4. Pass rules (to confirm)</h2>
+<div class="card scroll"><table><tr><th>Rule</th><th>Today (2026-11-29)</th><th>This plan</th></tr>
+<tr><td>Carrying: lowest of LC3, LC4, LC4b, 1–2 mm from the peak, both meshes</td><td>≥ 15×</td><td><b>3–5×</b>; if no printable variant gets below 5×, the lightest one that passes wins</td></tr>
+<tr><td>Levering: LC7 and LC8 limit force, both meshes</td><td>≥ 5 N</td><td>A: ≥ 5 N · <b>B, C: ≥ 3.3 N</b> (3× one CPU)</td></tr>
+<tr><td>Print</td><td colspan="2">every wall ≥ 0.85 mm; no hole in the G-code that the STL does not have (<code>src/gcode_holes.py</code>); no slicer errors, no supports</td></tr>
+<tr><td>Geometry</td><td colspan="2">all 15 generator checks pass, unchanged</td></tr>
+<tr><td>Lid</td><td colspan="2">not load-tested (owner's rule); lid changes rest on the generator's checks and, for C, a test print</td></tr></table>
+<p class="sub" style="margin-bottom:0">At 3–5× the sharp-corner peaks (mesh-dependent, about 4× higher than the 1–2 mm values today) will reach the strength limits locally. As before, they are reported but not ranked.</p></div>
+
+<h2>5. How the agent works</h2>
+<div class="card scroll"><div class="flow">
+<div class="step"><b>1. Opus 5.5 agent edits</b>a scratch copy (git worktree): constants in <code>make_lga3647_box.py</code>, <code>fea_mesh.py</code> if a feature changes</div><span class="arrow">→</span>
+<div class="step"><b>2. Checks</b>15 generator checks; walls ≥ 0.85 mm; render one picture</div><span class="arrow">→</span>
+<div class="step"><b>3. Slice + mesh</b>Bambu Studio on the Mac; G-code hole check; STL meshes 1.5/0.6 and 1.2/0.45 mm</div><span class="arrow">→</span>
+<div class="step"><b>4. Load test</b>LC3, LC4, LC4b, LC7+LC8 (one factorization), both meshes, cuDSS</div><span class="arrow">→</span>
+<div class="step"><b>5. Compare</b><code>compare_printed_variants.py</code>; next round aims at the 3–5× band</div><span class="arrow">→</span>
+<div class="step"><b>6. Adopt</b>winner into <code>src/</code> + <code>models/</code>, 3MF, renders, docs, changelog, commit</div>
+</div>
+<ul><li><b>Round 1:</b> three bracketing variants of the chosen option (e.g. for B: dividers 1.0 / 1.1 / 1.2 mm with the A walls).</li>
+<li><b>Round 2:</b> up to two variants interpolated from round 1 to land in the band; skipped if round 1 already has the winner.</li>
+<li>The agent never edits <code>main</code> directly; only the winner is merged, after its results are in.</li></ul></div>
+
+<h2>6. Timeline (own machines, no cost)</h2>
+<div class="card scroll"><div class="legend"><span style="background:var(--mac)"></span>Opus agent on the Mac (edit, checks, slice, mesh) <span style="background:var(--gpu)"></span>RTX 4090 (standard mesh) <span style="background:var(--pro)"></span>RTX PRO 6000 (finer mesh) <span style="background:var(--doc)"></span>adopt and publish</div>
+<div class="gantt">
+<div class="grow"><div class="glab">Mac<small>agent</small></div><div class="gtrack"><span class="seg mac" style="left:0;width:20%">round 1: 3 variants</span><span class="seg mac" style="left:42%;width:13%">round 2</span></div></div>
+<div class="grow"><div class="glab">RTX 4090<small>standard mesh</small></div><div class="gtrack"><span class="seg gpu" style="left:20%;width:8%">R1</span><span class="seg gpu" style="left:55%;width:6%">R2</span></div></div>
+<div class="grow"><div class="glab">RTX PRO 6000<small>finer mesh</small></div><div class="gtrack"><span class="seg pro" style="left:20%;width:20%">R1, 3 variants</span><span class="seg pro" style="left:55%;width:14%">R2</span></div></div>
+<div class="grow"><div class="glab">Publish</div><div class="gtrack"><span class="seg doc" style="left:72%;width:28%">adopt, docs, commit</span></div></div>
+<div class="ticks"><span style="left:0">0</span><span style="left:25%">1 h</span><span style="left:50%">2 h</span><span style="left:75%">3 h</span><span style="left:100%">4 h</span></div>
+</div>
+<p class="sub" style="margin-bottom:0">About 3.5–4 h. GPU times with the cuDSS solver (default since 2026-11-30): standard mesh a few minutes per variant; finer mesh on the 96 GB RTX PRO 6000, where the factors fit on the card (on the RTX 4090 they do not: about 5 min per case).</p></div>
+
+<h2>7. Risks</h2>
+<div class="card"><ul>
+<li><b>The band may be out of reach.</b> Carrying stresses sit in the plinth shoulder and the divider corner; with walls at the printing limit the factor may stay above 5×. Then the lightest passing variant wins and the report says so.</li>
+<li><b>Thin dividers flex.</b> A levered divider moved 0.5–0.6 mm per N on the box before 2026-11-29 (1.6 mm dividers); thinner ones move more (reported per variant).</li>
+<li><b>Printing 0.85–1.1 mm walls 76 mm tall</b>: two-line walls can wobble or show gaps; the G-code hole check catches gaps, not wobble.</li>
+<li><b>gmsh on new STLs</b> can fail; mesh again with another <code>SUBDIV</code> (2.0–3.5).</li>
+<li><b>Agent model:</b> the owner's standing rule names Fable for 3D design; this plan uses Opus 5.5 as asked.</li></ul></div>
+
+<h2>8. Recommendation</h2>
+<div class="card rec"><b>Option B</b>: floor 1.2, side walls 0.85, end walls 2.25 mm, dividers found between 1.0 and 1.2 mm, lid unchanged; levering rule ≥ 3.3 N (3× one CPU). About <b>176 g instead of 206 g</b> and <b>30 min less</b> printing, without printing an untested lid. Option C's lid can follow as a separate step after one lid is test-printed.</div>
+<div class="card q"><b>Decisions for the owner</b>
+<ol><li>Option A, B or C.</li><li>Levering rule: keep ≥ 5 N, or ≥ 3.3 N (3× one CPU)?</li><li>If no printable variant gets below 5×: accept the lightest passing one?</li></ol>
+<p class="sub" style="margin-bottom:0">Then write <b>"execute the plan"</b>.</p></div>
+</main></body></html>
